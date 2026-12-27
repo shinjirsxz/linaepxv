@@ -7,12 +7,12 @@ import { seo, webPageLd, breadcrumbLd, graph } from "../lib/seo";
 export const Route = createFileRoute("/faq")({
   head: () =>
     seo({
-      title: "FAQ — Pertanyaan yang Sering Ditanyakan",
+      title: "FAQ: Pertanyaan yang Sering Ditanyakan",
       description:
         "Jawaban atas pertanyaan yang paling sering ditanyakan tentang Five Fail: generasi, seleksi, syarat, dan change name (CN).",
       path: "/faq",
       jsonLd: graph(
-        webPageLd("WebPage", { name: "FAQ — Pertanyaan yang Sering Ditanyakan", description: "Jawaban atas pertanyaan yang paling sering ditanyakan tentang Five Fail: generasi, seleksi, syarat, dan change name (CN).", path: "/faq" }),
+        webPageLd("WebPage", { name: "FAQ: Pertanyaan yang Sering Ditanyakan", description: "Jawaban atas pertanyaan yang paling sering ditanyakan tentang Five Fail: generasi, seleksi, syarat, dan change name (CN).", path: "/faq" }),
         breadcrumbLd([{ name: "Beranda", path: "/" }, { name: "FAQ", path: "/faq" }]),
       ),
     }),
