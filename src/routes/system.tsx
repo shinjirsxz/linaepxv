@@ -79,7 +79,7 @@ function useElapsedSeconds() {
 /* ── Realistic tick generator with occasional spikes ────────── */
 function useRealisticTicks(seed: number, min: number, max: number, interval = 1400) {
   // Nilai awal HARUS deterministik (tanpa Math.random) supaya sama persis
-  // antara render di server (SSR) dan render pertama di client — kalau beda,
+  // antara render di server (SSR) dan render pertama di client, kalau beda,
   // React akan gagal hydrate dan itu bisa memicu error boundary root.
   const [vals, setVals] = useState<number[]>(() =>
     Array.from({ length: TICKS }, (_, i) =>
@@ -317,7 +317,7 @@ function SystemPage() {
           icon={Zap}
           label="Ping Realtime"
           tint="#1f7a5c"
-          value={ping !== null ? `${ping} ms` : "—"}
+          value={ping !== null ? `${ping} ms` : "-"}
         />
         <StatTile
           icon={Clock}
