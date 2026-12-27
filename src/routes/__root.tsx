@@ -26,8 +26,8 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="font-display text-8xl font-bold">404</h1>
-        <h2 className="mt-4 text-xl font-bold">Halaman tidak ditemukan</h2>
+        <h1 className="font-display text-6xl font-bold">404</h1>
+        <h2 className="mt-4 text-base font-bold">Halaman tidak ditemukan</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           Alamat yang kamu buka tidak ada atau sudah dipindah.
         </p>
@@ -70,7 +70,7 @@ function ErrorComponent({ error }: { error: unknown; reset: () => void }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="font-display text-3xl font-bold">Halaman gagal dimuat</h1>
+        <h1 className="font-display text-xl font-bold">Halaman gagal dimuat</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Terjadi kesalahan. Kembali ke halaman sebelumnya atau ke beranda.
         </p>
@@ -120,7 +120,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:title", content: `${SITE_NAME} | ${SITE_TAGLINE}` },
       { name: "twitter:description", content: SITE_DESCRIPTION },
       { name: "twitter:image", content: OG_IMAGE_URL },
-      { name: "theme-color", content: "#000000" },
+      { name: "theme-color", content: "#ffffff" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -131,7 +131,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap",
       },
     ],
   }),
@@ -143,12 +143,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="id" className="dark" suppressHydrationWarning>
+    <html lang="id" suppressHydrationWarning>
       <head>
-        {/* Terapkan tema tersimpan sebelum halaman digambar supaya tidak berkedip. Default gelap. */}
+        {/* Terapkan tema tersimpan sebelum halaman digambar supaya tidak berkedip. Default terang ala shikimori.cloud. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem('fivefail-theme')==='light'){document.documentElement.classList.remove('dark')}}catch(e){}`,
+            __html: `try{if(localStorage.getItem('fivefail-theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}`,
           }}
         />
         <HeadContent />
