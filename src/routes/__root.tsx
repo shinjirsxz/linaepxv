@@ -48,7 +48,7 @@ function ErrorComponent({ error }: { error: unknown; reset: () => void }) {
   }, [error]);
 
   function handleTryAgain() {
-    // Navigate back if possible, otherwise go home — avoids re-triggering
+    // Navigate back if possible, otherwise go home, avoids re-triggering
     // the same broken route that caused this error boundary to fire.
     if (router.history.length > 1) {
       router.history.back();
@@ -60,8 +60,8 @@ function ErrorComponent({ error }: { error: unknown; reset: () => void }) {
   function handleReload() {
     // Muat ulang penuh (bukan navigasi SPA): mengambil HTML + chunk JS
     // terbaru dari server. Ini pemulihan yang benar bila penyebabnya
-    // adalah deploy yang baru selesai — HTML lama + chunk JS lama yang
-    // sudah tidak ada lagi — karena "Kembali" / "Ke beranda" hanya
+    // adalah deploy yang baru selesai, HTML lama + chunk JS lama yang
+    // sudah tidak ada lagi, karena "Kembali" / "Ke beranda" hanya
     // bernavigasi di dalam SPA tanpa memuat ulang JS.
     window.location.reload();
   }
@@ -100,11 +100,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: `${SITE_NAME} — ${SITE_TAGLINE}` },
+      { title: `${SITE_NAME} | ${SITE_TAGLINE}` },
       { name: "description", content: SITE_DESCRIPTION },
       { property: "og:site_name", content: SITE_NAME },
       { property: "og:locale", content: "id_ID" },
-      { property: "og:title", content: `${SITE_NAME} — ${SITE_TAGLINE}` },
+      { property: "og:title", content: `${SITE_NAME} | ${SITE_TAGLINE}` },
       { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:url", content: SITE_URL },
       { property: "og:image", content: OG_IMAGE_URL },
@@ -112,11 +112,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content: `${SITE_NAME} — ${SITE_TAGLINE}`,
+        content: `${SITE_NAME} | ${SITE_TAGLINE}`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: `${SITE_NAME} — ${SITE_TAGLINE}` },
+      { name: "twitter:title", content: `${SITE_NAME} | ${SITE_TAGLINE}` },
       { name: "twitter:description", content: SITE_DESCRIPTION },
       { name: "twitter:image", content: OG_IMAGE_URL },
       { name: "theme-color", content: "#000000" },
@@ -165,7 +165,7 @@ const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : use
 
 /**
  * Kembali ke atas setiap pindah halaman (TanStack Router tidak melakukannya
- * sendiri). Ini PERILAKU, bukan animasi — dulu logika ini hidup di dalam
+ * sendiri). Ini PERILAKU, bukan animasi, dulu logika ini hidup di dalam
  * PageTransition, yang sudah dihapus karena animasi masuk tiap pindah
  * halaman tidak lagi diinginkan (hanya landing yang punya animasi masuk).
  */
@@ -181,7 +181,7 @@ function ScrollToTop() {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  // Animasi loading (SplashScreen) DIHAPUS total atas permintaan user —
+  // Animasi loading (SplashScreen) DIHAPUS total atas permintaan user,
   // website langsung tampil tanpa intro apa pun.
 
   return (
