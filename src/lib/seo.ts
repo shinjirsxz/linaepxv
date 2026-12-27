@@ -85,7 +85,7 @@ export function seo({
       { property: "og:description", content: description },
       { property: "og:image", content: imageUrl },
       { property: "og:image:secure_url", content: imageUrl },
-      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: imageAlt },
