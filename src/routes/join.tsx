@@ -116,7 +116,7 @@ function StepHeader({
       <p className="font-mono text-[0.65rem] font-bold text-muted-foreground ">
         Langkah {step} / {total}
       </p>
-      <h2 className="font-display mt-1.5 text-balance text-xl leading-snug font-bold">{title}</h2>
+      <h2 className="font-display mt-1.5 text-balance text-base leading-snug font-bold">{title}</h2>
       {desc && <p className="mt-1.5 text-pretty text-sm leading-relaxed text-muted-foreground">{desc}</p>}
     </div>
   );
@@ -275,14 +275,14 @@ function JoinPage() {
   }
 
   return (
-    <main className="relative min-h-[calc(100vh-64px)] px-4 pb-20">
+    <main className="relative min-h-[calc(100vh-64px)] px-4 pb-12">
       {/* ── Hero ───────────────────────────────────────────────── */}
       <section className="mx-auto max-w-4xl pt-4 text-center">
         <span className="chip">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           {j.badge}
         </span>
-        <h1 className="font-display mt-5 text-balance text-4xl font-bold tracking-tight md:text-5xl">
+        <h1 className="font-display mt-5 text-balance text-2xl font-bold tracking-tight md:text-3xl">
           {j.title}
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-pretty leading-relaxed text-muted-foreground">
@@ -306,8 +306,8 @@ function JoinPage() {
       </section>
 
       {/* ── Wizard seleksi ─────────────────────────────────────── */}
-      <section className="mx-auto mt-12 max-w-xl">
-        <article className="glass-card p-6 md:p-8">
+      <section className="mx-auto mt-8 max-w-xl">
+        <article className="glass-card p-4 md:p-5">
           {/* Step 1: Verifikasi OTP */}
           {step === 1 && (
             <>
@@ -674,10 +674,10 @@ function JoinPage() {
           {/* Step 7: Hasil */}
           {step === 7 && result && (
             <div className="text-center">
-              <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-accent text-accent-foreground">
+              <div className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-accent text-accent-foreground">
                 <PartyPopper className="h-7 w-7" />
               </div>
-              <h2 className="font-display mt-4 text-2xl font-bold text-balance">Yayy, Kamu Lolos!</h2>
+              <h2 className="font-display mt-4 text-lg font-bold text-balance">Yayy, Kamu Lolos!</h2>
               <p className="mt-2 text-pretty text-sm leading-relaxed text-muted-foreground">
                 Kamu diterima di Five Fail sebagai{" "}
                 <span className="font-bold text-foreground">{result.gen}</span>: {result.label}.
