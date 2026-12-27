@@ -1,3 +1,4 @@
+import { DocPage } from "../components/DocPage";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import {
@@ -25,7 +26,6 @@ import {
 import { CN_TAGS } from "../lib/cn-check";
 import { GEN_RULES, SELECTION_HASHTAG, SELECTION_OTP_TTL_MS } from "../lib/site-config";
 import { seo, webPageLd, breadcrumbLd, graph } from "../lib/seo";
-import { WordReveal } from "../components/WordReveal";
 
 export const Route = createFileRoute("/panduan")({
   head: () =>
@@ -429,23 +429,14 @@ function PanduanPage() {
   const Scene = current.Scene;
 
   return (
-    <main className="mx-auto max-w-5xl px-4 pb-20 pt-8">
-      <header className="mx-auto max-w-2xl text-center">
-        <span className="chip">
-          <ScrollText className="h-3.5 w-3.5" aria-hidden /> Panduan
-        </span>
-        <WordReveal as="h1" className="mt-4 font-display text-3xl font-bold tracking-tight md:text-4xl">
-          Panduan Seleksi Five Fail
-        </WordReveal>
-        <p className="mt-3 text-pretty text-muted-foreground">
-          Tujuh langkah dari minta OTP sampai masuk grup. Animasi di bawah berjalan otomatis, klik langkah mana saja
-          untuk melihatnya.
-        </p>
-      </header>
-
-      <section className="mt-10 grid gap-6 md:grid-cols-[1fr_1.05fr] md:items-start" aria-label="Animasi langkah seleksi">
+    <DocPage
+      title="Panduan Seleksi"
+      intro="Tujuh langkah dari minta OTP sampai masuk grup. Animasi berjalan otomatis, klik langkah mana saja untuk melihatnya."
+      sections={[
+        { title: "Langkah seleksi", body: (
+      <section className="grid gap-6" aria-label="Animasi langkah seleksi">
         {/* Layar animasi */}
-        <div className="md:sticky md:top-6 md:order-2">
+        <div className="">
           <div className="glass-card overflow-hidden">
             <div className="flex items-center gap-1.5 border-b border-border bg-secondary/60 px-3 py-2">
               <span className="h-2.5 w-2.5 rounded-full bg-border" aria-hidden />
@@ -485,7 +476,7 @@ function PanduanPage() {
         </div>
 
         {/* Daftar langkah */}
-        <ol className="space-y-2 md:order-1">
+        <ol className="space-y-2">
           {STEPS.map((s, i) => {
             const active = i === step;
             const done = i < step;
@@ -532,13 +523,9 @@ function PanduanPage() {
           })}
         </ol>
       </section>
-
-      {/* Catatan penting */}
-      <section className="mt-16">
-        <Reveal>
-          <h2 className="font-display text-2xl font-bold">Yang perlu kamu siapkan</h2>
-        </Reveal>
-        <div className="mt-4 grid gap-3 md:grid-cols-3">
+        ) },
+        { title: "Yang perlu kamu siapkan", body: (
+        <div className="mt-4 grid gap-3 ">
           <Reveal>
             <div className="glass-card h-full p-5">
               <Clock className="h-5 w-5" aria-hidden />
@@ -568,14 +555,9 @@ function PanduanPage() {
             </div>
           </Reveal>
         </div>
-      </section>
-
-      <section className="mt-12">
-        <Reveal>
-          <h2 className="font-display text-2xl font-bold">Penempatan generasi</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Ditentukan otomatis dari caption dan jumlah followers.</p>
-        </Reveal>
-        <div className="mt-4 grid gap-3 md:grid-cols-3">
+        ) },
+        { title: "Penempatan generasi", body: (
+        <div className="mt-4 grid gap-3 ">
           {GEN_RULES.map((g, i) => (
             <Reveal key={g.gen} delay={i * 90}>
               <div className="glass-card h-full p-5">
@@ -586,8 +568,9 @@ function PanduanPage() {
             </Reveal>
           ))}
         </div>
-      </section>
-
+        ) },
+      ]}
+    >
       <Reveal>
         <div className="glass-card mt-12 p-8 text-center">
           <p className="font-display text-xl font-bold">Siap mulai?</p>
@@ -597,6 +580,6 @@ function PanduanPage() {
           </Link>
         </div>
       </Reveal>
-    </main>
+    </DocPage>
   );
-       }
+}
