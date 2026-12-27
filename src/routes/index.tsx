@@ -14,7 +14,7 @@ export const Route = createFileRoute("/")({
     seo({
       title: "Five Fail",
       description:
-        "Five Fail: marga editor & kreator anime di TikTok. Selalu open member — gabung Gen 1, Gen 2, atau Gen 3 lewat seleksi terbuka.",
+        "Five Fail: marga editor & kreator anime di TikTok. Selalu open member, gabung Gen 1, Gen 2, atau Gen 3 lewat seleksi terbuka.",
       path: "/",
       jsonLd: graph(organizationLd, websiteLd, webPageLd("WebPage", {
         name: "Five Fail Marga Editor & Kreator Anime",
@@ -53,7 +53,7 @@ function Index() {
 
       {/* ── Tentang komunitas: banner 1600x727, hitam ──
           Hitam polos #000 tanpa pola/gradien (lihat .about-banner di styles.css).
-          Isi teks TIDAK diubah — hanya wadahnya yang jadi banner. */}
+          Isi teks TIDAK diubah, hanya wadahnya yang jadi banner. */}
       <section className="about-banner mt-6">
         <div className="about-banner-inner">
           <div className="section-head ff-enter" style={{ "--d": "0ms" } as CSSProperties}>
