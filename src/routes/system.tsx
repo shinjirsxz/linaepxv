@@ -213,7 +213,7 @@ const StatTile = memo(function StatTile({ icon: Icon, label, value, sub, tint = 
           <Icon className="h-4 w-4" />
         </span>
       </div>
-      <p className="font-display mt-3 text-2xl font-bold md:text-3xl" style={{ color: tint }}>{value}</p>
+      <p className="font-display mt-3 text-lg font-bold md:text-xl" style={{ color: tint }}>{value}</p>
       {sub && <p className="mt-1 text-xs text-muted-foreground">{sub}</p>}
     </div>
   );
@@ -229,7 +229,7 @@ const GaugePanel = memo(function GaugePanel({
   const vmax = Math.max(...values);
 
   return (
-    <section className="glass-card p-6 md:p-7">
+    <section className="glass-card p-4 md:p-5">
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <span
@@ -243,7 +243,7 @@ const GaugePanel = memo(function GaugePanel({
             {sub && <p className="text-xs text-muted-foreground">{sub}</p>}
           </div>
         </div>
-        <p className="font-display text-2xl font-bold md:text-3xl" style={{ color }}>{Math.round(percent)}%</p>
+        <p className="font-display text-lg font-bold md:text-xl" style={{ color }}>{Math.round(percent)}%</p>
       </div>
       <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-secondary">
         <div
@@ -291,16 +291,16 @@ function SystemPage() {
   const slotPct = slotTicks[slotTicks.length - 1];
 
   return (
-    <main className="mx-auto max-w-5xl px-4 pt-8 pb-24">
+    <main className="mx-auto max-w-4xl px-4 pt-5 pb-12">
       {/* ── Hero Banner (hitam polos, tanpa foto latar) ──────── */}
-      <div className="glass-card hero-dark overflow-hidden p-8 md:p-12">
+      <div className="glass-card hero-dark overflow-hidden p-5 md:p-7">
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <span className="chip chip-glass text-[0.65rem]">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               System Metrics
             </span>
-            <h1 className="font-display  mt-4 text-4xl font-bold tracking-tight md:text-5xl">
+            <h1 className="font-display  mt-4 text-2xl font-bold tracking-tight md:text-3xl">
               Status Server
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -365,10 +365,10 @@ function SystemPage() {
       </div>
 
       {/* ── Live Recruitment Metric ─── */}
-      <div className="mt-10">
+      <div className="mt-6">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="font-display text-2xl font-bold md:text-3xl">
+            <h2 className="font-display text-lg font-bold md:text-xl">
               Live Recruitment Metric
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -384,7 +384,7 @@ function SystemPage() {
           </span>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <GaugePanel
             icon={Activity}
             title="Recruitment Activity"
