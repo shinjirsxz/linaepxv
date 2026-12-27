@@ -58,8 +58,8 @@ export function seo({
 
   const ogPage = ogPageFor(path);
   const imageAlt = ogPage
-    ? `${SITE_NAME} — ${ogPage.title.replace(/\n/g, " ")}`
-    : `${SITE_NAME} — ${SITE_TAGLINE}`;
+    ? `${SITE_NAME} | ${ogPage.title.replace(/\n/g, " ")}`
+    : `${SITE_NAME} | ${SITE_TAGLINE}`;
 
   const blocks = jsonLd
     ? Array.isArray(jsonLd)
@@ -131,7 +131,7 @@ export const websiteLd: JsonLd = {
   "@id": `${SITE_URL}/#website`,
   url: SITE_URL,
   name: SITE_NAME,
-  alternateName: `${SITE_NAME} — ${SITE_TAGLINE}`,
+  alternateName: `${SITE_NAME} | ${SITE_TAGLINE}`,
   description: SITE_DESCRIPTION,
   inLanguage: "id-ID",
   publisher: {
