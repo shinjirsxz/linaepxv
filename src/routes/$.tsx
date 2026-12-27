@@ -35,9 +35,9 @@ function NotFoundPage() {
   const { t } = useI18n();
 
   return (
-    <main className="mx-auto max-w-xl px-4 py-20 text-center">
-      <p className="font-display text-accent-soft text-7xl font-bold md:text-8xl">404</p>
-      <h1 className="mt-3 text-2xl font-bold md:text-3xl">{t.notFound.title}</h1>
+    <main className="mx-auto max-w-xl px-4 py-10 text-center">
+      <p className="font-display text-accent-soft text-5xl font-bold md:text-6xl">404</p>
+      <h1 className="mt-3 text-lg font-bold md:text-xl">{t.notFound.title}</h1>
       <p className="mt-3 text-muted-foreground">{t.notFound.desc}</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link to="/" className="btn-primary inline-flex items-center gap-2">
