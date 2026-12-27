@@ -85,8 +85,8 @@ const formatDate = (d: string | null) =>
 
 /* Podium: tampil 2 - 1 - 3, juara 1 di tengah dan paling tinggi */
 const DISPLAY_ORDER = [1, 0, 2];
-const BLOCK_HEIGHT = ["h-32", "h-24", "h-[4.5rem]"];
-const AVATAR_SIZE = [84, 64, 64];
+const BLOCK_HEIGHT = ["h-24", "h-16", "h-12"];
+const AVATAR_SIZE = [64, 48, 48];
 
 const Podium = memo(function Podium({ entries, mode }: { entries: Ranked[]; mode: Mode }) {
   return (
@@ -109,7 +109,7 @@ const Podium = memo(function Podium({ entries, mode }: { entries: Ranked[]; mode
               style={{ background: TIERS[idx], ...cssVars({ "--i": idx === 0 ? 2 : idx === 1 ? 1 : 0 }) }}
             >
               <div className="text-center leading-none">
-                <span className="block font-display text-4xl font-bold text-foreground sm:text-5xl">{e.r}</span>
+                <span className="block font-display text-2xl font-bold text-foreground sm:text-3xl">{e.r}</span>
                 <span className="mt-1 block text-xs font-semibold text-muted-foreground">
                   Juara {e.r}
                 </span>
@@ -154,7 +154,7 @@ const RankRow = memo(function RankRow({
         >
           {e.r}
         </span>
-        <RankAvatar name={e.name} avatarUrl={e.avatarUrl} size={44} rank={e.r} plain />
+        <RankAvatar name={e.name} avatarUrl={e.avatarUrl} size={36} rank={e.r} plain />
         <div className="min-w-0 flex-1">
           <p className="truncate text-[15px]">
             <RankName name={e.name} rank={e.r} />
@@ -165,7 +165,7 @@ const RankRow = memo(function RankRow({
           </p>
         </div>
         <p className="shrink-0 text-right leading-tight">
-          <span className="font-display text-xl font-bold">{e.value}</span>
+          <span className="font-display text-base font-bold">{e.value}</span>
           <span className="block text-[11px] text-muted-foreground">{MODES[mode].suffix}</span>
         </p>
       </div>
@@ -183,7 +183,7 @@ function Stat({ icon, value, label }: { icon: ReactNode; value: number; label: s
   return (
     <div className="flex flex-col items-center gap-1 px-2 py-4 text-center">
       <span className="grid h-9 w-9 place-items-center rounded-full border border-border text-foreground">{icon}</span>
-      <span className="font-display text-2xl font-bold leading-none">{value.toLocaleString("id-ID")}</span>
+      <span className="font-display text-lg font-bold leading-none">{value.toLocaleString("id-ID")}</span>
       <span className="text-xs text-muted-foreground">{label}</span>
     </div>
   );
@@ -195,7 +195,7 @@ function Skeleton() {
       <div className="grid grid-cols-3 items-end gap-3">
         {[128, 96, 72].map((h, i) => (
           <div key={i} className="flex flex-col items-center gap-2">
-            <div className="h-14 w-14 rounded-full bg-secondary" />
+            <div className="h-11 w-11 rounded-full bg-secondary" />
             <div className="h-3 w-16 rounded bg-secondary" />
             <div className="w-full rounded-t-2xl bg-secondary" style={{ height: h }} />
           </div>
@@ -257,7 +257,7 @@ function LeaderboardPage() {
   const found = useMemo(() => (q ? ranked.filter((e) => e.name.toLowerCase().includes(q)) : []), [ranked, q]);
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-12">
+    <main className="mx-auto max-w-3xl px-4 py-6">
       <header
         className="-mx-4 rounded-none px-4 pb-8 sm:mx-0 sm:rounded-2xl sm:px-6"
         style={{
@@ -270,7 +270,7 @@ function LeaderboardPage() {
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-border bg-card text-primary">
             <Trophy className="h-5 w-5" aria-hidden />
           </span>
-          <WordReveal as="h1" className="font-display text-3xl font-bold tracking-tight md:text-4xl">
+          <WordReveal as="h1" className="font-display text-xl font-bold tracking-tight md:text-2xl">
             Leaderboard Absen
           </WordReveal>
         </div>
@@ -289,7 +289,7 @@ function LeaderboardPage() {
       {entries === null && !error && <Skeleton />}
 
       {entries === null && error && (
-        <div className="glass-card mt-8 p-6 text-center">
+        <div className="glass-card mt-8 p-4 text-center">
           <p className="font-semibold">Leaderboard belum bisa dimuat</p>
           <p className="mt-1 break-words text-sm text-muted-foreground">{error}</p>
           <button onClick={() => void load()} className="btn-primary mt-4">
@@ -299,7 +299,7 @@ function LeaderboardPage() {
       )}
 
       {entries && entries.length === 0 && (
-        <div className="glass-card mt-8 p-8 text-center">
+        <div className="glass-card mt-8 p-5 text-center">
           <p className="text-lg font-semibold">Belum ada yang absen</p>
           <p className="mt-1 text-sm text-muted-foreground">Jadi yang pertama: ketik .absen di grup.</p>
         </div>
@@ -338,7 +338,7 @@ function LeaderboardPage() {
           </div>
 
           {ranked.length === 0 ? (
-            <div className="glass-card mt-6 p-8 text-center">
+            <div className="glass-card mt-6 p-5 text-center">
               <p className="font-semibold">{MODES[mode].empty}</p>
               <p className="mt-1 text-sm text-muted-foreground">Ketik .absen di grup untuk masuk ke daftar.</p>
             </div>
@@ -366,7 +366,7 @@ function LeaderboardPage() {
 
               {q ? (
                 <>
-                  <h2 className="mt-8 font-display text-xl font-bold">Hasil pencarian ({found.length})</h2>
+                  <h2 className="mt-8 font-display text-base font-bold">Hasil pencarian ({found.length})</h2>
                   {found.length === 0 ? (
                     <p className="mt-3 text-sm text-muted-foreground">Tidak ada member dengan nama itu.</p>
                   ) : (
@@ -379,7 +379,7 @@ function LeaderboardPage() {
                 </>
               ) : (
                 <>
-                  <h2 className="mt-8 font-display text-xl font-bold">Top {Math.min(TOP_N, ranked.length)}</h2>
+                  <h2 className="mt-8 font-display text-base font-bold">Top {Math.min(TOP_N, ranked.length)}</h2>
                   <ol className="mt-3 space-y-2">
                     {top.map((e, i) => (
                       <RankRow key={`${e.r}-${e.name}`} e={e} max={max} mode={mode} today={today} i={i} />
@@ -388,7 +388,7 @@ function LeaderboardPage() {
 
                   {rest.length > 0 && (
                     <>
-                      <h2 className="mt-8 font-display text-xl font-bold">Peringkat lainnya</h2>
+                      <h2 className="mt-8 font-display text-base font-bold">Peringkat lainnya</h2>
                       {showAll && (
                         <ol className="mt-3 space-y-2">
                           {rest.map((e, i) => (
