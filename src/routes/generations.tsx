@@ -50,33 +50,33 @@ function GenPage() {
   const { t } = useI18n();
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12">
-      <WordReveal as="h1" className="font-display text-3xl font-bold tracking-tight md:text-4xl">
+    <main className="mx-auto max-w-5xl px-4 py-6">
+      <WordReveal as="h1" className="font-display text-xl font-bold tracking-tight md:text-2xl">
         {t.gens.title}
       </WordReveal>
       <p className="mt-2 text-muted-foreground">{t.gens.desc}</p>
 
-      <div className="mt-10 grid gap-5 md:grid-cols-3">
+      <div className="mt-6 grid gap-3 md:grid-cols-3">
         {genData.map((g, i) => (
           <article
             key={g.title}
-            className="glass-card glass-card-hover reveal-skip flex flex-col items-center p-6 text-center"
+            className="glass-card glass-card-hover reveal-skip flex flex-col items-center p-4 text-center"
           >
             <img
               src={img(g.image)}
               alt={g.title}
-              className="h-28 w-28 rounded-2xl object-cover ring-1 ring-border"
+              className="h-20 w-20 rounded-2xl object-cover ring-1 ring-border"
               loading="lazy"
               width={512}
               height={512}
               onError={onImgError}
             />
-            <h2 className="mt-4 text-xl font-bold">Five Fail {g.title}</h2>
+            <h2 className="mt-4 text-base font-bold">Five Fail {g.title}</h2>
             <p className="text-accent-soft mt-1 text-xs ">
               {t.gens.items[i]?.subtitle}
             </p>
             <p className="mt-3 flex-1 text-sm text-muted-foreground">{t.gens.items[i]?.body}</p>
-            <p className="font-display mt-4 text-3xl font-bold">
+            <p className="font-display mt-4 text-xl font-bold">
               <AnimatedCounter value={g.count} />
               <span className="font-sans text-sm font-normal text-muted-foreground">
                 {" "}
@@ -87,7 +87,7 @@ function GenPage() {
         ))}
       </div>
 
-      <div className="mt-10 text-center">
+      <div className="mt-6 text-center">
         <Link to="/join" className="btn-primary">
           {t.common.joinNow}
         </Link>
