@@ -1121,3 +1121,48 @@ html.lenis, html.lenis body { height: auto; }
 .ff-faq summary::after { content: "+"; }
 .ff-faq details[open] summary::after { content: "\2212"; }
 .ff-faq p { margin-top: .6rem; font-size: .9rem; color: var(--ink-soft); }
+
+/* ══ Tema ringkas (acuan shikimori.cloud). Berlaku di semua halaman.
+   Ubah ukuran atau warna cukup di blok ini. ══ */
+html { font-size: 14.5px; }
+body { line-height: 1.55; }
+main h1:not(.sr-only) { font-size: clamp(1.5rem, 6vw, 2.25rem); line-height: 1.2; letter-spacing: -.01em; }
+main h2 { font-size: clamp(1.25rem, 4.6vw, 1.7rem); line-height: 1.25; }
+main h3 { font-size: 1rem; line-height: 1.35; }
+
+.glass-card, .about-card, .step-item, .ff-doc, .ff-faq details, .ff-stats, .ff-hero {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: none;
+}
+.about-banner { background: transparent; border: 0; box-shadow: none; }
+.about-banner-inner { padding-inline: 0; }
+.about-card { padding: 1.15rem; text-align: left; }
+.about-icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 10px;
+  background: var(--accent); color: var(--primary); border: 0; }
+.about-badge { display: inline-block; padding: .3rem .8rem; border-radius: 999px; border: 0;
+  background: var(--accent); color: var(--primary); font-size: .8rem; font-weight: 600; }
+.section-head { text-align: center; }
+.section-kicker { background: none; border: 0; padding: 0; color: var(--primary); font-size: .75rem;
+  font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+.ff-hero { margin-top: 1.25rem; padding: 2.5rem 1.25rem; text-align: center; }
+.ff-hero h1 { margin: 1rem auto .75rem; max-width: 20ch; font-weight: 700; }
+.ff-hero p { margin: 0 auto; max-width: 34rem; color: var(--ink-soft); }
+.ff-hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.5rem; }
+
+.btn-primary, .btn-ghost { min-height: 2.75rem; padding: .6rem 1.15rem; border-radius: 10px; font-size: .9rem; font-weight: 600; box-shadow: none; }
+
+.step-list { display: grid; gap: .75rem; padding: 0; }
+.step-list::before, .step-list::after, .step-item::before, .step-item::after { display: none; }
+.step-item { position: relative; display: block; margin: 0; padding: 1.25rem 3.5rem 1.25rem 1.25rem; }
+.step-num { position: absolute; top: 1rem; right: 1.25rem; width: auto; height: auto; background: none;
+  border: 0; box-shadow: none; color: var(--ink-soft); opacity: .45; font-size: 1.6rem; font-weight: 700; }
+
+.ff-stats strong { font-size: 1.35rem; }
+.ff-doc { padding: 1.5rem 1.15rem; }
+.ff-top { padding-block: .65rem; }
+.ff-brand img { width: 32px; height: 32px; }
+.ff-iconbtn { min-width: 38px; height: 38px; border-radius: 10px; }
+.ff-bottom { grid-template-columns: repeat(5, 1fr); background: var(--background); border-top: 1px solid var(--line); }
+.ff-bottom a { font-size: .7rem; min-width: 0; }
+.ff-bottom a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.site-footer { background: var(--background); border-top: 1px solid var(--line); }
