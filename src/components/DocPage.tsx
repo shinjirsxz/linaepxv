@@ -10,7 +10,7 @@ export function DocPage({ title, intro, sections, children }: {
   children?: ReactNode;
 }) {
   return (
-    <main className="px-4 pb-20 pt-8">
+    <main className="px-4 pb-12 pt-5">
       <article className="ff-doc">
         <h1>{title}</h1>
         <p className="ff-doc-date">Terakhir diperbarui 28 Desember 2026</p>
