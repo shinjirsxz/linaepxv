@@ -94,14 +94,14 @@ export const VISIT_COUNTER_NAME = "visit-fivefail";
 /* ── SEO ─────────────────────────────────────────────────────────────── */
 
 /** Domain produksi (tanpa trailing slash). Dipakai untuk canonical, og:url, sitemap & JSON-LD. */
-export const SITE_URL = "https://limaep.eu.cc";
+export const SITE_URL = "https://fivepail.my.id";
 
 /**
- * Gambar OG (1200×630) di-host sendiri di /public/og-image.png.
+ * Gambar OG (1200×630) di-host sendiri di /public/og/home.jpg.
  * Sebelumnya memakai URL microlink yang sudah mati (403) sehingga preview
  * share WhatsApp/Telegram/Discord tampil kosong. Self-hosted = permanen.
  */
-export const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
+export const OG_IMAGE_URL = `${SITE_URL}/og/home.jpg?v=3`;
 export const SITE_NAME = "Five Fail";
 export const SITE_TAGLINE = "Marga Editor & Kreator Anime";
 export const SITE_DESCRIPTION =
