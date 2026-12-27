@@ -75,15 +75,15 @@ export function HashtagSection() {
   }, [tags.length]);
 
   return (
-    <section className="mt-16">
+    <section className="mt-10">
       <div className="mb-6">
-        <h2 className="text-2xl font-bold">{t.tiktok.hashtagTitle}</h2>
+        <h2 className="text-lg font-bold">{t.tiktok.hashtagTitle}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{t.tiktok.hashtagDesc}</p>
       </div>
 
       <div className="grid gap-4">
         {tags.map((h) => (
-          <div key={h.name} className="glass-card glass-card-hover p-6">
+          <div key={h.name} className="glass-card glass-card-hover p-4">
             <a
               href={`https://www.tiktok.com/tag/${h.name}`}
               target="_blank"
@@ -95,7 +95,7 @@ export function HashtagSection() {
             </a>
             <div className="mt-5 grid grid-cols-2 gap-4">
               <div>
-                <p className="font-display text-3xl font-bold">
+                <p className="font-display text-xl font-bold">
                   {h.loading ? (
                     <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
                   ) : (
@@ -105,7 +105,7 @@ export function HashtagSection() {
                 <p className="mt-1 text-sm text-muted-foreground">{t.tiktok.views}</p>
               </div>
               <div>
-                <p className="font-display text-3xl font-bold">
+                <p className="font-display text-xl font-bold">
                   {h.loading ? (
                     <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
                   ) : (
@@ -217,9 +217,9 @@ export function TikTokSearchSection() {
     : [];
 
   return (
-    <section className="mt-16">
+    <section className="mt-10">
       <div className="mb-6">
-        <h2 className="text-2xl font-bold">{t.tiktok.searchTitle}</h2>
+        <h2 className="text-lg font-bold">{t.tiktok.searchTitle}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{t.tiktok.searchDesc}</p>
       </div>
 
@@ -247,14 +247,14 @@ export function TikTokSearchSection() {
       {/* Hasil pencarian berisi foto avatar, dikecualikan dari animasi
           reveal (reveal-skip) supaya foto tidak ikut teranimasi. */}
       {user && (
-        <div className="lego-block lego-block-hover reveal-skip mt-6 p-6">
-          <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-start">
+        <div className="lego-block lego-block-hover reveal-skip mt-6 p-4">
+          <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start">
             {user.avatar && (
               <div className="relative shrink-0">
                 <img
                   src={user.avatar}
                   alt={user.nickname}
-                  className="h-24 w-24 rounded-2xl object-cover"
+                  className="h-12 w-12 rounded-2xl object-cover"
                   referrerPolicy="no-referrer"
                 />
                 <span
@@ -318,7 +318,7 @@ export function TikTokSearchSection() {
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {stats.map((s) => (
               <div key={s.label} className="lego-stat">
-                <p className="font-display text-xl font-bold">{formatNum(s.value)}</p>
+                <p className="font-display text-base font-bold">{formatNum(s.value)}</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">{s.label}</p>
               </div>
             ))}
