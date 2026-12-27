@@ -7,7 +7,7 @@ import { TopLeaderboard } from "../components/TopLeaderboard";
 import { WordReveal } from "../components/WordReveal";
 import { useI18n } from "../lib/i18n";
 import { seo, webPageLd, graph, organizationLd, websiteLd } from "../lib/seo";
-import { SITE_DESCRIPTION } from "../lib/site-config";
+import { SITE_DESCRIPTION, GEN_MEMBER_COUNTS } from "../lib/site-config";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -79,6 +79,19 @@ function Index() {
         </div>
       </section>
 
+      <div className="ff-stats">
+        <div>
+          <strong>{GEN_MEMBER_COUNTS.reduce((n, g) => n + g.count, 0)}</strong>
+          <span>{t.common.members}</span>
+        </div>
+        {GEN_MEMBER_COUNTS.map((g) => (
+          <div key={g.gen}>
+            <strong>{g.count}</strong>
+            <span>{g.gen}</span>
+          </div>
+        ))}
+      </div>
+
       {/* ── Top 3 leaderboard absen ──────────────────────────── */}
       <TopLeaderboard />
 
@@ -111,6 +124,16 @@ function Index() {
             {t.common.joinNow}
           </Link>
         </div>
+      </section>
+
+      <section className="ff-faq mx-auto mt-20 grid max-w-3xl gap-3">
+        <h2 className="text-center text-2xl font-bold">{t.readme.faqTitle}</h2>
+        {t.readme.faqs.map((f) => (
+          <details key={f.q}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
       </section>
 
       {/* ── CTA penutup ────────────────────────────────────────
