@@ -263,12 +263,12 @@ function SceneResult() {
   return (
     <div className="text-center">
       <div
-        className="pg-tick mx-auto grid h-14 w-14 place-items-center rounded-full border border-border bg-card text-primary"
+        className="pg-tick mx-auto grid h-11 w-11 place-items-center rounded-full border border-border bg-card text-primary"
         style={{ animationDelay: "150ms" }}
       >
         <PartyPopper className="h-7 w-7" aria-hidden />
       </div>
-      <p className="pg-pop mt-3 font-display text-xl font-bold" style={{ animationDelay: "450ms" }}>
+      <p className="pg-pop mt-3 font-display text-base font-bold" style={{ animationDelay: "450ms" }}>
         Yayy, Kamu Lolos!
       </p>
       <p className="pg-pop mt-1 text-xs text-muted-foreground" style={{ animationDelay: "700ms" }}>
@@ -434,7 +434,7 @@ function PanduanPage() {
       intro="Tujuh langkah dari minta OTP sampai masuk grup. Animasi berjalan otomatis, klik langkah mana saja untuk melihatnya."
       sections={[
         { title: "Langkah seleksi", body: (
-      <section className="grid gap-6" aria-label="Animasi langkah seleksi">
+      <section className="grid gap-4" aria-label="Animasi langkah seleksi">
         {/* Layar animasi */}
         <div className="">
           <div className="glass-card overflow-hidden">
@@ -572,8 +572,8 @@ function PanduanPage() {
       ]}
     >
       <Reveal>
-        <div className="glass-card mt-12 p-8 text-center">
-          <p className="font-display text-xl font-bold">Siap mulai?</p>
+        <div className="glass-card mt-8 p-5 text-center">
+          <p className="font-display text-base font-bold">Siap mulai?</p>
           <p className="mt-1 text-sm text-muted-foreground">Ketik .seleksi di grup, lalu lanjut ke halaman Join.</p>
           <Link to="/join" className="btn-primary mt-5 inline-flex">
             Mulai seleksi <ArrowRight className="h-4 w-4" aria-hidden />
