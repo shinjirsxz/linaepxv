@@ -35,17 +35,24 @@ export function SiteNav() {
     <>
       <header className="ff-top">
         <Link to="/" className="ff-brand">
-          <img src={FAVICON_URL} alt="" width={36} height={36} />
+          <img src={FAVICON_URL} alt="" width={28} height={28} />
           {SITE_NAME}
         </Link>
+        <nav className="ff-nav-desktop" aria-label="Menu utama">
+          {[...main, ...info].map(({ to, label, Icon }) => (
+            <Link key={to} to={to} className={pathname === to ? "is-active" : ""}>
+              <Icon size={15} /> {label}
+            </Link>
+          ))}
+        </nav>
         <button type="button" className="ff-iconbtn ml-auto" onClick={() => setLang(lang === "id" ? "en" : "id")} aria-label="Ganti bahasa">
           {lang.toUpperCase()}
         </button>
         <button type="button" className="ff-iconbtn" onClick={() => toggleTheme()} aria-label="Ganti tema">
-          <Sun size={18} />
+          <Sun size={16} />
         </button>
-        <button type="button" className="ff-iconbtn" onClick={() => setOpen(true)} aria-label={t.nav.menu} aria-expanded={open}>
-          <Menu size={20} />
+        <button type="button" className="ff-iconbtn ff-menu-btn" onClick={() => setOpen(true)} aria-label={t.nav.menu} aria-expanded={open}>
+          <Menu size={18} />
         </button>
       </header>
 
@@ -55,14 +62,14 @@ export function SiteNav() {
             <div className="ff-drawer-head">
               <strong>{t.nav.menu}</strong>
               <button type="button" className="ff-iconbtn" onClick={() => setOpen(false)} aria-label="Tutup menu">
-                <X size={18} />
+                <X size={16} />
               </button>
             </div>
             {[main, info].map((group, i) => (
               <nav key={i} className="ff-group">
                 {group.map(({ to, label, Icon }) => (
                   <Link key={to} to={to} onClick={() => setOpen(false)} className={pathname === to ? "is-active" : ""}>
-                    <Icon size={18} /> {label}
+                    <Icon size={16} /> {label}
                   </Link>
                 ))}
               </nav>
@@ -74,7 +81,7 @@ export function SiteNav() {
       <nav className="ff-bottom">
         {[...main, info[3]].map(({ to, label, Icon }) => (
           <Link key={to} to={to} className={pathname === to ? "is-active" : ""}>
-            <Icon size={20} />
+            <Icon size={18} />
             <span>{label}</span>
           </Link>
         ))}
