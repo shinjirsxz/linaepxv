@@ -13,7 +13,7 @@ type TagInfo = {
 };
 
 function formatNum(n?: number) {
-  if (n == null) return "—";
+  if (n == null) return "-";
   if (n >= 1_000_000_000) return (n / 1_000_000_000).toFixed(1) + "B";
   if (n >= 1_000_000) return (n / 1_000_000).toFixed(1) + "M";
   if (n >= 1_000) return (n / 1_000).toFixed(1) + "K";
@@ -244,7 +244,7 @@ export function TikTokSearchSection() {
 
       {error && <p className="mt-4 font-mono text-sm text-destructive">{error}</p>}
 
-      {/* Hasil pencarian berisi foto avatar — dikecualikan dari animasi
+      {/* Hasil pencarian berisi foto avatar, dikecualikan dari animasi
           reveal (reveal-skip) supaya foto tidak ikut teranimasi. */}
       {user && (
         <div className="lego-block lego-block-hover reveal-skip mt-6 p-6">
@@ -266,7 +266,7 @@ export function TikTokSearchSection() {
                       : "var(--color-muted-foreground)",
                   }}
                 >
-                  {isMember ? "5F" : "—"}
+                  {isMember ? "5F" : "-"}
                 </span>
               </div>
             )}
