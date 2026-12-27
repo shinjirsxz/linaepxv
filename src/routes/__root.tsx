@@ -1,3 +1,4 @@
+import { SiteNav } from "../components/SiteNav";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -190,6 +191,7 @@ function RootComponent() {
         <ScrollToTop />
         <ParallaxBackground />
         <div className="site-shell">
+          <SiteNav />
           <div className="site-content">
             <Outlet />
           </div>
