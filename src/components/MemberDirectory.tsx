@@ -17,7 +17,7 @@ import { RankAvatar } from "./RankAvatar";
  *
  * 1. Daftar anggota (roster): leaderboard absen (Supabase `absen_users`
  *    lewat server function fetchPublicLeaderboard). Field yang tersedia
- *    hanya: nama (nama WhatsApp — BUKAN @username TikTok), foto avatar,
+ *    hanya: nama (nama WhatsApp, BUKAN @username TikTok), foto avatar,
  *    total absen, streak, dan tanggal terakhir absen. TIDAK ada
  *    @username TikTok, bio, atau followers di dataset ini, jadi kartu
  *    + popup anggota absen hanya menampilkan field yang memang ada
@@ -26,14 +26,14 @@ import { RankAvatar } from "./RankAvatar";
  *    dengan syarat CN di seleksi (lib/cn-check.ts).
  *
  * 2. Lookup TikTok live: pengunjung mengetik @username di kolom search
- *    lalu tekan Enter — profil TikTok diambil langsung (server-side,
+ *    lalu tekan Enter, profil TikTok diambil langsung (server-side,
  *    lewat server function lookupTikTokProfile di lib/tiktok-lookup.ts)
  *    dan ditampilkan sebagai kartu "Hasil TikTok" lengkap dengan
  *    @username, nickname, foto, bio, followers, dan penanda member
  *    (detectCnTag pada nickname). Klik kartu → popup profil TikTok
  *    lengkap. Daftar lengkap member dengan data TikTok TIDAK bisa
  *    dibangun tanpa sumber username (mis. kolom `tiktok_username` di
- *    `absen_users` atau tabel member) — itu pekerjaan susulan bila
+ *    `absen_users` atau tabel member), itu pekerjaan susulan bila
  *    datanya sudah ada.
  *
  * Angka "574 kreator terdaftar" adalah angka contoh dari user yang
@@ -62,8 +62,8 @@ type LookupState =
   | { state: "error"; message: string };
 
 function formatLastDate(lastDate: string | null, lang: string): string {
-  if (!lastDate) return "—";
-  // lastDate adalah tanggal WIB (YYYY-MM-DD) — parse per komponen supaya
+  if (!lastDate) return "-";
+  // lastDate adalah tanggal WIB (YYYY-MM-DD), parse per komponen supaya
   // tidak bergeser satu hari di zona waktu browser yang berbeda.
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(lastDate);
   if (!m) return lastDate;
@@ -77,14 +77,14 @@ function formatLastDate(lastDate: string | null, lang: string): string {
 }
 
 function formatNum(n?: number): string {
-  if (n == null) return "—";
+  if (n == null) return "-";
   if (n >= 1_000_000_000) return `${(n / 1_000_000_000).toFixed(1)}B`;
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
   if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`;
   return String(n);
 }
 
-/** Foto avatar TikTok — kalau CDN TikTok memblokir gambar, ganti tile inisial. */
+/** Foto avatar TikTok, kalau CDN TikTok memblokir gambar, ganti tile inisial. */
 function TikTokAvatar({ profile, size }: { profile: TikTokProfile; size: number }) {
   const [broken, setBroken] = useState(false);
   if (!profile.avatarUrl || broken) {
@@ -168,7 +168,7 @@ export function MemberDirectory() {
 
   // Lookup TikTok live (server-side) untuk @username yang diketik.
   // Hanya jalan saat form di-submit (Enter / tombol), bukan tiap
-  // ketikan — supaya scraper tidak dihantam berulang kali.
+  // ketikan, supaya scraper tidak dihantam berulang kali.
   const runLookup = async (raw: string) => {
     const username = raw.trim().replace(/^@/, "");
     if (!/^[a-zA-Z0-9._]{2,24}$/.test(username)) {
@@ -245,7 +245,7 @@ export function MemberDirectory() {
         <p>{t.members.desc}</p>
       </div>
 
-      {/* Search username TikTok — memfilter daftar secara live + lookup profil TikTok saat di-submit */}
+      {/* Search username TikTok, memfilter daftar secara live + lookup profil TikTok saat di-submit */}
       <form
         onSubmit={onSubmit}
         className="mx-auto flex max-w-md items-center gap-2 rounded-xl border border-border bg-card px-3 py-2"
@@ -285,7 +285,7 @@ export function MemberDirectory() {
         <p className="mt-4 text-center font-mono text-sm text-destructive">{lookup.message}</p>
       )}
 
-      {/* Kartu hasil lookup TikTok live — klik untuk popup profil lengkap */}
+      {/* Kartu hasil lookup TikTok live, klik untuk popup profil lengkap */}
       {lookup.state === "done" && lookupProfile && (
         <div className="relative mx-auto mt-6 w-full max-w-2xl">
           <p className="mb-2 text-center text-xs font-bold tracking-widest text-muted-foreground uppercase">
@@ -413,7 +413,7 @@ export function MemberDirectory() {
         </ul>
       )}
 
-      {/* Popup detail — hanya tampil saat kartu diklik */}
+      {/* Popup detail, hanya tampil saat kartu diklik */}
       {selected && (
         <div
           className="fixed inset-0 z-50 grid place-items-center p-4"
