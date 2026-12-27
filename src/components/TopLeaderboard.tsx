@@ -26,8 +26,8 @@ const cssVars = (v: Record<string, string | number>) => v as CSSProperties;
 // Podium sama persis dengan /leaderboard: balok polos, tampil 2 - 1 - 3
 const TIERS = ["var(--muted)", "var(--secondary)", "var(--secondary)"];
 const DISPLAY_ORDER = [1, 0, 2];
-const BLOCK_HEIGHT = ["h-32", "h-24", "h-[4.5rem]"];
-const AVATAR_SIZE = [84, 64, 64];
+const BLOCK_HEIGHT = ["h-24", "h-16", "h-12"];
+const AVATAR_SIZE = [64, 48, 48];
 
 export function TopLeaderboard() {
   const [all, setAll] = useState<Entry[] | null>(null);
@@ -63,10 +63,10 @@ export function TopLeaderboard() {
   const SHOWN_TODAY = 24;
 
   return (
-    <section className="mt-16">
+    <section className="mt-10">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <WordReveal as="h2" className="font-display text-3xl font-bold md:text-4xl">
+          <WordReveal as="h2" className="font-display text-xl font-bold md:text-2xl">
             Top 3 Absen
           </WordReveal>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -83,7 +83,7 @@ export function TopLeaderboard() {
 
       {/* Kartu berisi foto avatar (RankAvatar) — dikecualikan dari animasi
           reveal (reveal-skip) supaya foto tidak ikut teranimasi. */}
-      <div className="glass-card reveal-skip p-6 md:p-8">
+      <div className="glass-card reveal-skip p-4 md:p-5">
         {top === null && !failed && (
           <div className="grid animate-pulse grid-cols-3 items-end gap-3" role="status" aria-label="Memuat top 3">
             {[96, 64, 48].map((h, i) => (
@@ -134,7 +134,7 @@ export function TopLeaderboard() {
                     style={{ background: TIERS[idx], ...cssVars({ "--i": idx === 0 ? 2 : idx === 1 ? 1 : 0 }) }}
                   >
                     <div className="text-center leading-none">
-                      <span className="block font-display text-4xl font-bold text-foreground sm:text-5xl">{idx + 1}</span>
+                      <span className="block font-display text-2xl font-bold text-foreground sm:text-3xl">{idx + 1}</span>
                       <span className="mt-1 block text-xs font-semibold text-muted-foreground">
                         Juara {idx + 1}
                       </span>
@@ -151,7 +151,7 @@ export function TopLeaderboard() {
         {all !== null && all.length > 0 && (
           <div className="mt-8 border-t border-border pt-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-display text-xl font-bold">Sudah absen hari ini</h3>
+              <h3 className="font-display text-base font-bold">Sudah absen hari ini</h3>
               <span className="text-sm text-muted-foreground">{doneToday.length} member</span>
             </div>
             {doneToday.length === 0 ? (
