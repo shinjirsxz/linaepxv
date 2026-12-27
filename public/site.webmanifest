@@ -1,0 +1,14 @@
+{
+  "name": "Five Fail",
+  "short_name": "Five Fail",
+  "description": "Marga editor & kreator anime di TikTok.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1e1e1f",
+  "theme_color": "#1e1e1f",
+  "icons": [
+    { "src": "https://cdn.nekohime.site/file/je5hnhcb.jpeg", "sizes": "any", "type": "image/jpeg" }
+  ]
+}

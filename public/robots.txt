@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_serverFn/
+
+Sitemap: https://limaep.eu.cc/sitemap.xml

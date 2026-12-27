@@ -1,0 +1,65 @@
+[
+  {
+    "path": "/",
+    "slug": "home",
+    "badge": "Marga Anime TikTok",
+    "title": "Five Fail",
+    "subtitle": "Marga Editor & Kreator Anime · Open member"
+  },
+  {
+    "path": "/generations",
+    "slug": "generations",
+    "badge": "Gen 1 · Gen 2 · Gen 3",
+    "title": "Tiga Generasi\nFive Fail",
+    "subtitle": "Dari sepuh sampai newbie, cari gen yang cocok"
+  },
+  {
+    "path": "/join",
+    "slug": "join",
+    "badge": "Open Recruitment",
+    "title": "Gabung ke\nFive Fail",
+    "subtitle": "Seleksi ID + OTP dan verifikasi akun TikTok"
+  },
+  {
+    "path": "/panduan",
+    "slug": "panduan",
+    "badge": "Panduan Seleksi",
+    "title": "Cara Lolos Seleksi\nFive Fail",
+    "subtitle": "Dari minta OTP sampai masuk grup WhatsApp"
+  },
+  {
+    "path": "/tentang",
+    "slug": "readme",
+    "badge": "Tentang Kami",
+    "title": "Apa Itu\nFive Fail?",
+    "subtitle": "Tujuan, divisi, peran, dan aturan marga"
+  },
+  {
+    "path": "/faq",
+    "slug": "readme",
+    "badge": "FAQ",
+    "title": "Pertanyaan yang\nSering Ditanyakan",
+    "subtitle": "Jawaban seputar seleksi dan marga Five Fail"
+  },
+  {
+    "path": "/leaderboard",
+    "slug": "leaderboard",
+    "badge": "Leaderboard Absen",
+    "title": "Member Paling\nRajin Absen",
+    "subtitle": "Peringkat streak dan total kehadiran"
+  },
+  {
+    "path": "/system",
+    "slug": "system",
+    "badge": "Status Sistem",
+    "title": "Status Server\nFive Fail",
+    "subtitle": "Metrik sistem dan slot recruitment"
+  },
+  {
+    "path": "/$",
+    "slug": "notfound",
+    "badge": "Error 404",
+    "title": "Halaman Tidak\nDitemukan",
+    "subtitle": "Alamat yang kamu buka tidak ada atau sudah dipindah"
+  }
+]
