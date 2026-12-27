@@ -1121,3 +1121,21 @@ html.lenis, html.lenis body { height: auto; }
 .ff-faq summary::after { content: "+"; }
 .ff-faq details[open] summary::after { content: "\2212"; }
 .ff-faq p { margin-top: .6rem; font-size: .9rem; color: var(--ink-soft); }
+
+/* ── Halaman dokumen (FAQ, Tentang, Panduan) ─────────────────── */
+.ff-doc { max-width: 48rem; margin: 0 auto; padding: 2rem 1.5rem; background: var(--card);
+  border: 1px solid var(--line); border-radius: 24px; }
+.ff-doc h1 { font-size: 1.9rem; font-weight: 800; }
+.ff-doc-date { margin-top: .5rem; padding-bottom: 1.5rem; font-size: .85rem; color: var(--ink-soft); border-bottom: 1px solid var(--line); }
+.ff-doc-toc { margin-top: 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: 14px; }
+.ff-doc-toc summary { cursor: pointer; font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.ff-doc-toc li { margin-top: .6rem; font-size: .9rem; }
+.ff-doc-intro { padding: 2rem 1.5rem; color: var(--ink-soft); }
+.ff-doc > section { padding: 1.75rem 0; border-top: 1px solid var(--line); scroll-margin-top: 5rem; }
+.ff-doc > section:first-of-type { border-top: 0; padding-top: 0; }
+.ff-doc h2 { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; font-size: 1.2rem; font-weight: 700; }
+.ff-doc h2 > span { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 12px;
+  background: var(--ink); color: var(--card); font-size: .9rem; }
+.ff-doc section p, .ff-doc section li { line-height: 1.75; color: var(--ink-soft); }
+.ff-doc section ul { list-style: disc; padding-left: 1.25rem; }
+.ff-doc section strong { color: var(--ink); }
