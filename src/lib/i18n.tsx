@@ -61,7 +61,7 @@ const dictionaries = {
     },
     members: {
       title: "Anggota FIVEFAIL",
-      desc: "Daftar anggota marga yang terdeteksi dari nama TikTok — memakai tag 𝟓𝐅, 火, 𝐅𝐢𝐯𝐞𝐅𝐚𝐢𝐥, 5F, atau FiveFail.",
+      desc: "Daftar anggota marga yang terdeteksi dari nama TikTok, yaitu yang memakai tag 𝟓𝐅, 火, 𝐅𝐢𝐯𝐞𝐅𝐚𝐢𝐥, 5F, atau FiveFail.",
       total: "574 kreator terdaftar",
       showing: "Menampilkan {shown} dari {total} anggota",
       searchLabel: "Cari anggota",
@@ -83,7 +83,7 @@ const dictionaries = {
       lookupSearching: "Mencari di TikTok…",
       lookupResult: "Hasil TikTok",
       lookupHint:
-        "Daftar di bawah berasal dari data absen (nama WhatsApp). Untuk profil TikTok lengkap — @username, nickname, bio, followers — ketik @username lalu tekan Enter.",
+        "Daftar di bawah berasal dari data absen (nama WhatsApp). Untuk profil TikTok lengkap (@username, nickname, bio, followers), ketik @username lalu tekan Enter.",
       lookupInvalid: "Format username TikTok tidak valid.",
       openProfile: "Buka profil TikTok",
       bio: "Bio",
@@ -130,7 +130,7 @@ const dictionaries = {
         badge: "Tanpa Seleksi",
         title: "Jalur Langsung",
         audience: "Khusus creator anime, manga, manhwa, manhua, dan konten sejenis (Gen 2).",
-        desc: "Tidak perlu seleksi rumit. Gen 2 khusus untuk creator konten anime, manga, manhwa, manhua — langsung masuk dan onboarding tanpa syarat followers.",
+        desc: "Tidak perlu seleksi rumit. Gen 2 khusus untuk creator konten anime, manga, manhwa, manhua. Langsung masuk dan onboarding tanpa syarat followers.",
         cta: "Gabung Langsung",
       },
       reqTitle: "Syarat Umum",
@@ -258,7 +258,7 @@ const dictionaries = {
         },
         {
           q: "Apa bedanya Gen 1, Gen 2, dan Gen 3?",
-          a: "Gen 1 khusus creator preset, AMV, L2D, dan edit video dengan minimal 500 followers. Gen 2 khusus creator konten anime, manga, manhwa, dan manhua tanpa syarat followers. Gen 3 sama seperti Gen 1 tapi bebas followers — cocok untuk yang baru mulai.",
+          a: "Gen 1 khusus creator preset, AMV, L2D, dan edit video dengan minimal 500 followers. Gen 2 khusus creator konten anime, manga, manhwa, dan manhua tanpa syarat followers. Gen 3 sama seperti Gen 1 tapi bebas followers, cocok untuk yang baru mulai.",
         },
         {
           q: "Bagaimana AI menentukan generasi saya?",
@@ -266,7 +266,7 @@ const dictionaries = {
         },
         {
           q: "Apakah wajib seleksi untuk semua gen?",
-          a: "Gen 1 dan Gen 3 wajib seleksi lewat wizard di halaman /join. Gen 2 bisa langsung bergabung tanpa seleksi ketat — cukup ikuti jalur langsung.",
+          a: "Gen 1 dan Gen 3 wajib seleksi lewat wizard di halaman /join. Gen 2 bisa langsung bergabung tanpa seleksi ketat, cukup ikuti jalur langsung.",
         },
         {
           q: "Apa saja syarat seleksi?",
@@ -274,7 +274,7 @@ const dictionaries = {
         },
         {
           q: "Apakah ada syarat followers untuk Gen 2 dan Gen 3?",
-          a: "Tidak ada. Gen 2 dan Gen 3 bebas followers — bahkan akun baru pun bisa masuk. Hanya Gen 1 yang mensyaratkan minimal 500 followers.",
+          a: "Tidak ada. Gen 2 dan Gen 3 bebas followers, bahkan akun baru pun bisa masuk. Hanya Gen 1 yang mensyaratkan minimal 500 followers.",
         },
         {
           q: "Berapa lama proses seleksinya?",
@@ -286,7 +286,7 @@ const dictionaries = {
         },
         {
           q: "Saya creator preset tapi followers masih 100, masuk Gen berapa?",
-          a: "Masuk Gen 3 — khusus creator preset/AMV/edit tanpa syarat followers minimal. Gen 3 adalah jalur masuk yang tepat untuk kamu.",
+          a: "Masuk Gen 3, khusus creator preset/AMV/edit tanpa syarat followers minimal. Gen 3 adalah jalur masuk yang tepat untuk kamu.",
         },
         {
           q: "Apakah ada biaya?",
@@ -371,7 +371,7 @@ const dictionaries = {
     },
     members: {
       title: "FIVEFAIL Members",
-      desc: "Clan members detected from their TikTok names — using the 𝟓𝐅, 火, 𝐅𝐢𝐯𝐞𝐅𝐚𝐢𝐥, 5F, or FiveFail tag.",
+      desc: "Clan members detected from their TikTok names, using the 𝟓𝐅, 火, 𝐅𝐢𝐯𝐞𝐅𝐚𝐢𝐥, 5F, or FiveFail tag.",
       total: "574 registered creators",
       showing: "Showing {shown} of {total} members",
       searchLabel: "Search members",
@@ -393,7 +393,7 @@ const dictionaries = {
       lookupSearching: "Searching TikTok…",
       lookupResult: "TikTok result",
       lookupHint:
-        "The list below comes from attendance data (WhatsApp names). For a full TikTok profile — @username, nickname, bio, followers — type a @username and press Enter.",
+        "The list below comes from attendance data (WhatsApp names). For a full TikTok profile (@username, nickname, bio, followers), type a @username and press Enter.",
       lookupInvalid: "Invalid TikTok username format.",
       openProfile: "Open TikTok profile",
       bio: "Bio",
@@ -440,7 +440,7 @@ const dictionaries = {
         badge: "No Selection",
         title: "Direct Path",
         audience: "For anime, manga, manhwa, manhua content creators (Gen 2).",
-        desc: "No strict selection needed. Gen 2 is dedicated to anime, manga, manhwa, manhua creators — join directly with no follower requirements.",
+        desc: "No strict selection needed. Gen 2 is dedicated to anime, manga, manhwa, manhua creators. Join directly with no follower requirements.",
         cta: "Join Directly",
       },
       reqTitle: "General Requirements",
@@ -568,7 +568,7 @@ const dictionaries = {
         },
         {
           q: "What's the difference between Gen 1, Gen 2, and Gen 3?",
-          a: "Gen 1 is for preset, AMV, L2D, and video edit creators with at least 500 followers. Gen 2 is for anime, manga, manhwa, and manhua content creators with no follower requirement. Gen 3 is the same as Gen 1 but with no follower requirement — perfect for beginners.",
+          a: "Gen 1 is for preset, AMV, L2D, and video edit creators with at least 500 followers. Gen 2 is for anime, manga, manhwa, and manhua content creators with no follower requirement. Gen 3 is the same as Gen 1 but with no follower requirement, perfect for beginners.",
         },
         {
           q: "How does AI determine my generation?",
@@ -584,19 +584,19 @@ const dictionaries = {
         },
         {
           q: "Is there a follower requirement for Gen 2 and Gen 3?",
-          a: "No. Gen 2 and Gen 3 have no follower requirements — even brand new accounts are welcome. Only Gen 1 requires a minimum of 500 followers.",
+          a: "No. Gen 2 and Gen 3 have no follower requirements, so even brand new accounts are welcome. Only Gen 1 requires a minimum of 500 followers.",
         },
         {
           q: "How long does the selection take?",
           a: "The process on the website is fully automatic and takes just minutes. Once you pass, you have 5 minutes to join the WhatsApp group.",
         },
         {
-          q: "I make anime content but have 1,000 followers — which gen am I?",
+          q: "I make anime content but have 1,000 followers. Which gen am I?",
           a: "Gen 2. Anime/manga content creators always go to Gen 2 regardless of follower count.",
         },
         {
-          q: "I make preset content but only have 100 followers — which gen am I?",
-          a: "Gen 3 — specifically for preset/AMV/edit creators with no minimum follower requirement. Gen 3 is the right path for you.",
+          q: "I make preset content but only have 100 followers. Which gen am I?",
+          a: "Gen 3, which is specifically for preset/AMV/edit creators with no minimum follower requirement. Gen 3 is the right path for you.",
         },
         {
           q: "Is there any fee?",
