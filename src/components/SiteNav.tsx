@@ -72,7 +72,7 @@ export function SiteNav() {
       )}
 
       <nav className="ff-bottom">
-        {main.map(({ to, label, Icon }) => (
+        {[...main, info[3]].map(({ to, label, Icon }) => (
           <Link key={to} to={to} className={pathname === to ? "is-active" : ""}>
             <Icon size={20} />
             <span>{label}</span>
