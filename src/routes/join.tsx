@@ -150,23 +150,23 @@ function JoinPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Step 1 — OTP
+  // Step 1, OTP
   const [selectionId, setSelectionId] = useState("");
   const [otp, setOtp] = useState("");
 
-  // Step 3 — TikTok profile + cek CN
+  // Step 3, TikTok profile + cek CN
   const [username, setUsername] = useState("");
   const [profile, setProfile] = useState<TikTokProfile | null>(null);
   // CN = nama tampilan (yang di atas @username), bukan @username-nya
   const cn = useMemo(() => (profile ? detectCnTag(profile.nickname) : null), [profile]);
 
-  // Step 4 — persiapan video (salin hashtag)
+  // Step 4, persiapan video (salin hashtag)
   const [copied, setCopied] = useState(false);
 
-  // Step 5 — link video
+  // Step 5, link video
   const [videoUrl, setVideoUrl] = useState("");
 
-  // Step 7 — result
+  // Step 7, result
   const [result, setResult] = useState<GenResult | null>(null);
 
   // Jumlah kunjungan halaman (null = belum termuat / counter belum dikonfigurasi)
@@ -242,7 +242,7 @@ function JoinPage() {
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // clipboard tidak tersedia — abaikan, hashtag tetap terlihat di layar
+      // clipboard tidak tersedia, abaikan, hashtag tetap terlihat di layar
     }
   }
 
@@ -365,7 +365,7 @@ function JoinPage() {
                 <li className="flex gap-2.5">
                   <Users className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                   <span>
-                    Wajib aktif posting konten — preset/AMV/edit (Gen 1 & 3) atau konten anime/manga/manhwa (Gen 2).
+                    Wajib aktif posting konten: preset/AMV/edit (Gen 1 & 3) atau konten anime/manga/manhwa (Gen 2).
                   </span>
                 </li>
                 <li className="flex gap-2.5">
@@ -680,7 +680,7 @@ function JoinPage() {
               <h2 className="font-display mt-4 text-2xl font-bold text-balance">Yayy, Kamu Lolos!</h2>
               <p className="mt-2 text-pretty text-sm leading-relaxed text-muted-foreground">
                 Kamu diterima di Five Fail sebagai{" "}
-                <span className="font-bold text-foreground">{result.gen}</span> — {result.label}.
+                <span className="font-bold text-foreground">{result.gen}</span>: {result.label}.
               </p>
               <p className="mx-auto mt-2 max-w-sm text-pretty text-xs leading-relaxed text-muted-foreground">
                 {result.desc}
