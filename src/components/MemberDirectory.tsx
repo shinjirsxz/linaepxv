@@ -238,10 +238,10 @@ export function MemberDirectory() {
     lookup.state === "done" ? lookup.result.profile : null;
 
   return (
-    <section className="mt-20" aria-label={t.members.title}>
+    <section className="mt-10" aria-label={t.members.title}>
       <div className="section-head">
         <span className="section-kicker">{t.members.title}</span>
-        <h2 className="font-display text-3xl font-bold md:text-4xl">{t.members.total}</h2>
+        <h2 className="font-display text-xl font-bold md:text-2xl">{t.members.total}</h2>
         <p>{t.members.desc}</p>
       </div>
 
@@ -297,9 +297,9 @@ export function MemberDirectory() {
             className="glass-card glass-card-hover flex w-full items-center gap-4 p-4 text-left"
           >
             {lookupProfile.avatarUrl ? (
-              <TikTokAvatar profile={lookupProfile} size={64} />
+              <TikTokAvatar profile={lookupProfile} size={48} />
             ) : (
-              <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-secondary font-display text-xl font-bold">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-secondary font-display text-base font-bold">
                 {(lookupProfile.nickname || "?").charAt(0).toUpperCase()}
               </span>
             )}
@@ -337,7 +337,7 @@ export function MemberDirectory() {
             type="button"
             onClick={() => setLookup({ state: "idle" })}
             aria-label={t.members.close}
-            className="absolute top-8 right-2 grid h-7 w-7 place-items-center rounded-full border border-border bg-card hover:bg-secondary"
+            className="absolute top-5 right-2 grid h-7 w-7 place-items-center rounded-full border border-border bg-card hover:bg-secondary"
           >
             <X className="h-3.5 w-3.5" aria-hidden />
           </button>
@@ -356,7 +356,7 @@ export function MemberDirectory() {
         <div className="mt-6 grid animate-pulse grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" role="status" aria-label={t.members.loading}>
           {Array.from({ length: 8 }).map((_, i) => (
             <div key={i} className="glass-card flex flex-col items-center gap-2 p-4">
-              <div className="h-16 w-16 rounded-full bg-secondary" />
+              <div className="h-12 w-12 rounded-full bg-secondary" />
               <div className="h-3 w-24 rounded bg-secondary" />
               <div className="h-3 w-16 rounded bg-secondary" />
             </div>
@@ -399,7 +399,7 @@ export function MemberDirectory() {
                 className="glass-card glass-card-hover flex w-full flex-col items-center gap-2 p-4 text-center"
                 aria-label={m.name}
               >
-                <RankAvatar name={m.name} avatarUrl={m.avatarUrl} size={64} rank={m.rank} plain />
+                <RankAvatar name={m.name} avatarUrl={m.avatarUrl} size={48} rank={m.rank} plain />
                 <span className="w-full truncate text-sm font-bold">{m.name}</span>
                 <span className="rounded-full border border-border bg-secondary/50 px-2 py-0.5 font-mono text-[11px] font-bold">
                   {m.tag}
@@ -428,7 +428,7 @@ export function MemberDirectory() {
             className="absolute inset-0 cursor-default bg-black/70"
           />
           {selected.kind === "absen" ? (
-            <div className="glass-card relative w-full max-w-sm p-6 text-center">
+            <div className="glass-card relative w-full max-w-sm p-4 text-center">
               <button
                 type="button"
                 onClick={() => setSelected(null)}
@@ -441,12 +441,12 @@ export function MemberDirectory() {
                 <RankAvatar
                   name={selected.member.name}
                   avatarUrl={selected.member.avatarUrl}
-                  size={96}
+                  size={72}
                   rank={selected.member.rank}
                   plain
                 />
               </div>
-              <h3 className="mt-4 truncate text-xl font-bold">{selected.member.name}</h3>
+              <h3 className="mt-4 truncate text-base font-bold">{selected.member.name}</h3>
               <p className="mt-1">
                 <span className="rounded-full border border-border bg-secondary/50 px-2.5 py-0.5 font-mono text-xs font-bold">
                   {selected.member.tag}
@@ -472,7 +472,7 @@ export function MemberDirectory() {
               </dl>
             </div>
           ) : (
-            <div className="glass-card relative w-full max-w-sm p-6 text-center">
+            <div className="glass-card relative w-full max-w-sm p-4 text-center">
               <button
                 type="button"
                 onClick={() => setSelected(null)}
@@ -482,9 +482,9 @@ export function MemberDirectory() {
                 <X className="h-4 w-4" aria-hidden />
               </button>
               <div className="flex justify-center">
-                <TikTokAvatar profile={selected.result.profile} size={96} />
+                <TikTokAvatar profile={selected.result.profile} size={72} />
               </div>
-              <h3 className="mt-4 truncate text-xl font-bold">{selected.result.profile.nickname}</h3>
+              <h3 className="mt-4 truncate text-base font-bold">{selected.result.profile.nickname}</h3>
               <p className="mt-1">
                 <a
                   href={`https://www.tiktok.com/@${selected.result.profile.username}`}
