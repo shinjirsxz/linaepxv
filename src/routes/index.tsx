@@ -48,8 +48,15 @@ function Index() {
 
   return (
     <main className="home-mono mx-auto max-w-6xl px-4 pb-24">
-      {/* Hero banner dihapus; h1 tetap ada (tersembunyi) untuk SEO & aksesibilitas */}
-      <h1 className="sr-only">Five Fail</h1>
+      <section className="ff-hero">
+        <span className="about-badge">Marga editor & kreator anime</span>
+        <h1>Gabung Five Fail, berkarya bareng tanpa ribet</h1>
+        <p>{t.home.heroDesc}</p>
+        <div className="ff-hero-actions">
+          <Link to="/join" className="btn-primary">{t.common.joinNow}</Link>
+          <Link to="/panduan" className="btn-ghost">Baca panduan</Link>
+        </div>
+      </section>
 
       {/* ── Tentang komunitas: banner 1600x727, hitam ──
           Hitam polos #000 tanpa pola/gradien (lihat .about-banner di styles.css).
