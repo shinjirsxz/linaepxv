@@ -29,7 +29,7 @@ export const Route = createFileRoute("/generations")({
           itemListElement: GEN_RULES.map((g, i) => ({
             "@type": "ListItem",
             position: i + 1,
-            name: `${g.gen} — ${g.label}`,
+            name: `${g.gen}: ${g.label}`,
             description: g.desc,
           })),
         },
