@@ -25,7 +25,7 @@ export const GEN_FOLLOWER_REQUIREMENTS = [
 ];
 
 /**
- * Tipe konten per generasi — digunakan oleh AI untuk mendeteksi
+ * Tipe konten per generasi, digunakan oleh AI untuk mendeteksi
  * gen yang tepat berdasarkan caption/bio TikTok pengguna.
  *
  * Gen 1 → creator preset, AMV, L2D, edit video (wajib 500+ followers)
@@ -61,7 +61,7 @@ export const GEN_RULES = [
     contentType: "anime" as const,
     minFollowers: 0,
     label: "Creator Anime & Manga",
-    desc: "Khusus creator konten anime, manga, manhwa, manhua, dan sejenisnya. Bebas followers — langsung masuk tanpa seleksi ketat.",
+    desc: "Khusus creator konten anime, manga, manhwa, manhua, dan sejenisnya. Bebas followers, langsung masuk tanpa seleksi ketat.",
   },
   {
     gen: "Gen 3",
