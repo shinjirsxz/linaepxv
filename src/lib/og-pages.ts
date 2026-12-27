@@ -26,5 +26,5 @@ export function ogImagePath(path: string): string {
     ogPageFor(path) ??
     ogPages.find((item) => item.path === "/$");
 
-  return `/og/${page?.slug ?? "notfound"}.png`;
+  return `/og/${page?.slug ?? "notfound"}.jpg?v=3`;
                       }
