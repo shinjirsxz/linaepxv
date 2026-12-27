@@ -47,7 +47,7 @@ function Index() {
   const { t } = useI18n();
 
   return (
-    <main className="home-mono mx-auto max-w-6xl px-4 pb-24">
+    <main className="home-mono mx-auto max-w-5xl px-4 pb-12">
       <section className="ff-hero">
         <span className="about-badge">Marga editor & kreator anime</span>
         <h1>Gabung Five Fail, berkarya bareng tanpa ribet</h1>
@@ -76,7 +76,7 @@ function Index() {
                 style={{ "--d": `${100 + i * 90}ms` } as CSSProperties}
               >
                 <span className="about-icon" aria-hidden>
-                  <f.icon size={22} />
+                  <f.icon size={18} />
                 </span>
                 <h3>{f.title}</h3>
                 <p>{f.desc}</p>
@@ -106,7 +106,7 @@ function Index() {
       <MemberDirectory />
 
       {/* ── Alur seleksi (7 langkah, sama dengan halaman /join) ─ */}
-      <section className="mt-20">
+      <section className="mt-10">
         <div className="section-head">
           <span className="section-kicker">{t.home.flowTitle}</span>
           <WordReveal as="h2" shine>Cara bergabung</WordReveal>
@@ -133,8 +133,8 @@ function Index() {
         </div>
       </section>
 
-      <section className="ff-faq mx-auto mt-20 grid max-w-3xl gap-3">
-        <h2 className="text-center text-2xl font-bold">{t.readme.faqTitle}</h2>
+      <section className="ff-faq mx-auto mt-10 grid max-w-3xl gap-3">
+        <h2 className="text-center text-lg font-bold">{t.readme.faqTitle}</h2>
         {t.readme.faqs.map((f) => (
           <details key={f.q}>
             <summary>{f.q}</summary>
@@ -145,9 +145,9 @@ function Index() {
 
       {/* ── CTA penutup ────────────────────────────────────────
           Hitam polos (tanpa foto latar) + teks putih. */}
-      <section className="glass-card hero-dark reveal-skip mt-20 overflow-hidden p-8 text-center md:p-12">
+      <section className="glass-card hero-dark reveal-skip mt-10 overflow-hidden p-5 text-center md:p-7">
         <div className="relative">
-          <WordReveal as="h2" className="font-display text-3xl font-bold text-white md:text-5xl">
+          <WordReveal as="h2" className="font-display text-xl font-bold text-white md:text-3xl">
             Siap gabung Five Fail?
           </WordReveal>
           <p className="mx-auto mt-3 max-w-md text-sm text-white/80 md:text-base">
