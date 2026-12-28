@@ -1,122 +1,67 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { seo } from "../lib/seo";
-import { fetchSystemStatus, type SystemStatus } from "../lib/system-status";
+import { createServerFn } from "@tanstack/react-start";
+import { getRequest } from "@tanstack/react-start/server";
 
-export const Route = createFileRoute("/system")({
-  head: () =>
-    seo({
-      title: "Status Sistem",
-      description: "Status server & metrik sistem Five Fail.",
-      path: "/system",
-      noindex: true,
-    }),
-  component: SystemPage,
-});
+import { getLeaderboard } from "./absen-store";
+import { requireSameOrigin } from "./absen-guard";
 
+/** Data status asli: kondisi server dan database absen. Tidak ada angka acak. */
+export interface SystemStatus {
+  platform: string;
+  region: string | null;
+  runtime: string | null;
+  memoryMb: number | null;
+  database: { ok: boolean; latencyMs: number | null; members: number; absen: number; bestStreak: number };
+}
 
-const INTERVAL_MS = 10_000;
-const SAMPLES = 30;
+const CACHE_MS = 5_000;
+let cache: { at: number; data: SystemStatus } | null = null;
 
-function useStatus() {
-  const [data, setData] = useState<SystemStatus | null>(null);
-  const [failed, setFailed] = useState(false);
-  const [times, setTimes] = useState<number[]>([]);
-  const [checkedAt, setCheckedAt] = useState<string | null>(null);
+function host() {
+  const e = process.env;
+  if (e.VERCEL) return { platform: "Vercel", region: e.VERCEL_REGION ?? null };
+  if (e.NETLIFY) return { platform: "Netlify", region: e.AWS_REGION ?? null };
+  if (typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers") {
+    return { platform: "Cloudflare", region: null };
+  }
+  return { platform: "Tidak dikenali", region: null };
+}
 
-  useEffect(() => {
-    let alive = true;
-    async function check() {
-      if (document.visibilityState !== "visible") return;
-      const t0 = performance.now();
-      try {
-        const next = await fetchSystemStatus();
-        if (!alive) return;
-        const ms = Math.round(performance.now() - t0);
-        setData(next);
-        setFailed(false);
-        setTimes((prev) => [...prev, ms].slice(-SAMPLES));
-      } catch {
-        if (alive) setFailed(true);
-      }
-      if (alive) setCheckedAt(new Date().toLocaleTimeString("id-ID"));
-    }
-    check();
-    const id = setInterval(check, INTERVAL_MS);
-    return () => {
-      alive = false;
-      clearInterval(id);
+async function database(): Promise<SystemStatus["database"]> {
+  const t0 = Date.now();
+  try {
+    const rows = await getLeaderboard(1000);
+    return {
+      ok: true,
+      latencyMs: Date.now() - t0,
+      members: rows.length,
+      absen: rows.reduce((n, r) => n + r.total, 0),
+      bestStreak: rows.reduce((n, r) => Math.max(n, r.streak), 0),
     };
-  }, []);
-
-  return { data, failed, times, checkedAt };
+  } catch (error) {
+    console.error("[status] database gagal:", error);
+    return { ok: false, latencyMs: null, members: 0, absen: 0, bestStreak: 0 };
+  }
 }
 
-function Rows({ title, rows }: { title: string; rows: [string, string][] }) {
-  return (
-    <section className="mt-8">
-      <h2 className="text-lg font-bold">{title}</h2>
-      <dl className="st-rows">
-        {rows.map(([label, value]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  );
-}
+export const fetchSystemStatus = createServerFn({ method: "GET" }).handler(
+  async (): Promise<SystemStatus> => {
+    if (requireSameOrigin(getRequest())) throw new Error("Tidak diizinkan");
+    if (cache && Date.now() - cache.at < CACHE_MS) return cache.data;
 
-function SystemPage() {
-  const { data, failed, times, checkedAt } = useStatus();
-  const db = data?.database;
-  const num = (n: number | undefined) => (db?.ok && n !== undefined ? n.toLocaleString("id-ID") : "-");
-  const last = times.at(-1);
-  const max = Math.max(1, ...times);
-  const headline = failed
-    ? "Server tidak bisa dihubungi"
-    : !data
-      ? "Memeriksa status"
-      : db?.ok
-        ? "Semua layanan berjalan"
-        : "Database sedang bermasalah";
-
-  return (
-    <main className="mx-auto max-w-3xl px-4 pt-8 pb-12">
-      <h1 className="text-2xl font-bold">{headline}</h1>
-      <p className="mt-2 text-sm text-muted-foreground">
-        {checkedAt ? `Diperiksa ${checkedAt}, diperbarui tiap 10 detik.` : "Menghubungi server."}
-      </p>
-
-      <Rows
-        title="Server"
-        rows={[
-          ["Waktu respons", last !== undefined && !failed ? `${last} ms` : "-"],
-          ["Platform", data?.platform ?? "-"],
-          ["Region", data?.region ?? "-"],
-          ["Runtime", data?.runtime ?? "-"],
-          ["Memori proses", data?.memoryMb ? `${data.memoryMb} MB` : "-"],
-        ]}
-      />
-
-      {times.length > 1 && (
-        <div className="st-bars" role="img" aria-label={`Riwayat waktu respons, tertinggi ${max} ms`}>
-          {times.map((ms, i) => (
-            <span key={i} style={{ height: `${(ms / max) * 100}%` }} title={`${ms} ms`} />
-          ))}
-        </div>
-      )}
-
-      <Rows
-        title="Database absen"
-        rows={[
-          ["Koneksi", !db ? "-" : db.ok ? `Tersambung (${db.latencyMs} ms)` : "Gagal"],
-          ["Member yang pernah absen", num(db?.members)],
-          ["Total absen", num(db?.absen)],
-          ["Streak tertinggi", db?.ok ? `${db.bestStreak} hari` : "-"],
-        ]}
-      />
-    </main>
-  );
-}
+    let memoryMb: number | null = null;
+    try {
+      const rss = process.memoryUsage().rss;
+      if (rss > 0) memoryMb = Math.round(rss / 1048576);
+    } catch {
+      /* runtime tanpa info memori */
+    }
+    const data: SystemStatus = {
+      ...host(),
+      runtime: process.versions?.node ? `Node ${process.versions.node}` : null,
+      memoryMb,
+      database: await database(),
+    };
+    cache = { at: Date.now(), data };
+    return data;
+  },
+);
