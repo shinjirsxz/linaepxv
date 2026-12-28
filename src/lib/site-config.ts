@@ -7,9 +7,9 @@ export const WA_URL_SELECTION = "https://chat.whatsapp.com/KOI5vyHlE9p5UU9shDt4H
  * berbeda per generasi karena tiap gen punya grup WA sendiri.
  */
 export const WA_URL_BY_GEN: Record<"Gen 1" | "Gen 2" | "Gen 3", string> = {
-  "Gen 1": "https://chat.whatsapp.com/KEddP7Y5U24KC9lzo4MHEt?s=cl&p=a&iam=2",
-  "Gen 2": "https://chat.whatsapp.com/KM07rVDnmBKDNGaNAenCpL?s=cl&p=a&iam=2",
-  "Gen 3": "https://chat.whatsapp.com/LADOQeayeab8wWMCTqVThy?s=cl&p=a&iam=2",
+  "Gen 1": "https://chat.whatsapp.com/FXLKx8b5QWK6bBgCptRDmI?s=cl&p=a&iam=2",
+  "Gen 2": "https://chat.whatsapp.com/HxYPx1jhVVXDrjHL2YMDmt?s=cl&p=a&iam=2",
+  "Gen 3": "https://chat.whatsapp.com/CO86TktXunUFoiwFIgj00k?s=cl&p=a&mlu=4&ilr=4",
 };
 
 export const GEN_MEMBER_COUNTS = [
@@ -74,6 +74,24 @@ export const GEN_RULES = [
 
 /** Hashtag wajib yang harus ada di caption video verifikasi. */
 export const SELECTION_HASHTAG = "5fcreator";
+
+/**
+ * ROSTER ANGGOTA — daftar @username TikTok member yang tampil di
+ * "Daftar Anggota" (beranda). Data yang tampil (nickname, avatar, bio,
+ * followers, likes, jumlah video) diambil LANGSUNG dari TikTok lewat
+ * server (lib/member-tiktok.ts), jadi selalu data asli, bukan dummy.
+ *
+ * WAJIB diisi: tambahkan satu username per anggota, tanpa tanda "@".
+ * Contoh: ["kyunaaajh", "zyypejeje_", "prsttfanz_77"]
+ *
+ * Kalau masih kosong, halaman anggota akan menampilkan daftar dari
+ * data absen (nama WhatsApp) seperti sebelumnya.
+ */
+export const MEMBER_TIKTOK_USERNAMES: string[] = [
+  // isi username member di sini, contoh:
+  // "username_anggota1",
+  // "username_anggota2",
+];
 
 /** Masa berlaku ID + OTP seleksi (harus sama dengan yang dipakai bot WA). */
 export const SELECTION_OTP_TTL_MS = 5 * 60 * 1000; // 5 menit
