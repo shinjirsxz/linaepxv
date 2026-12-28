@@ -1333,3 +1333,21 @@ main h1:not(.sr-only), main h2 { font-stretch: 100%; font-weight: 800; letter-sp
   --particle-4: #737373; --particle-5: #ffffff; --particle-6: #404040;
 }
 html { color-scheme: dark; }
+
+/* ══ Penyesuaian: tidak ada putih terang, hanya hitam dan abu-abu ══ */
+:root {
+  --ink: #d4d4d4; --text-1: #d4d4d4; --accent-foreground: #d4d4d4;
+  --ink-soft: #a3a3a3; --text-2: #a3a3a3; --muted-foreground: #a3a3a3;
+  --brand: #a3a3a3; --brand-hover: #8a8a8a; --brand-border: #525252;
+  --primary: #a3a3a3; --primary-foreground: #000000; --ring: #737373;
+  --btn-bg: #27272a; --btn-bg-hover: #3f3f46; --btn-fg: #d4d4d4;
+  --particle-1: #a3a3a3; --particle-2: #8a8a8a; --particle-3: #737373;
+  --particle-4: #525252; --particle-5: #a3a3a3; --particle-6: #404040;
+}
+.hero-dark, .ff-top, .home-mono .ff-hero, .home-mono .ff-stats,
+.home-mono .step-item, .st-rows { border-color: var(--line); }
+.glass-card-hover:hover, .gen-card:hover, .lego-block-hover:hover,
+.btn-primary:hover, .btn-ghost:hover { border-color: #525252; }
+.st-bars span { background: #737373; }
+.step-num { color: var(--ink-soft); }
+.home-mono .step-num { background: none; color: var(--ink-soft); }
