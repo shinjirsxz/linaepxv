@@ -4,7 +4,6 @@ import { Crown, Trophy } from "lucide-react";
 
 import { fetchPublicLeaderboard } from "../lib/absen-public";
 import { RankAvatar, RankName } from "./RankAvatar";
-import { WordReveal } from "./WordReveal";
 
 /**
  * Top 3 leaderboard absen untuk halaman beranda.
@@ -66,9 +65,9 @@ export function TopLeaderboard() {
     <section className="mt-10">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <WordReveal as="h2" className="font-display text-xl font-bold md:text-2xl">
+          <h2 className="font-display text-xl font-bold md:text-2xl">
             Top 3 Absen
-          </WordReveal>
+          </h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Member paling rajin absen di grup WhatsApp.
           </p>
