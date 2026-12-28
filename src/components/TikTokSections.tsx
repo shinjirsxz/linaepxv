@@ -1,78 +1,45 @@
 import { useEffect, useState } from "react";
 import { Loader2, Search, ExternalLink } from "lucide-react";
 import { useI18n } from "../lib/i18n";
+import { fetchHashtagInfo, type HashtagInfo } from "../lib/tiktok-hashtag";
+import { lookupTikTokProfile } from "../lib/tiktok-lookup";
 
 const DEFAULT_TAGS = ["5fcreator"];
 
-type TagInfo = {
-  name: string;
-  views?: number;
-  videos?: number;
-  loading: boolean;
-  error?: "notFound" | "loadFail" | "rateLimit";
-};
-
-function formatNum(n?: number) {
-  if (n == null) return "-";
-  if (n >= 1_000_000_000) return (n / 1_000_000_000).toFixed(1) + "B";
-  if (n >= 1_000_000) return (n / 1_000_000).toFixed(1) + "M";
-  if (n >= 1_000) return (n / 1_000).toFixed(1) + "K";
-  return String(n);
-}
-
-async function fetchHashtag(name: string): Promise<Partial<TagInfo>> {
-  const url = `https://www.tikwm.com/api/challenge/info?challenge_name=${encodeURIComponent(name)}`;
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    try {
-      const res = await fetch(url);
-      const json = await res.json();
-      const d = json?.data?.ch_info ?? json?.data;
-      if (!d) {
-        const msg = String(json?.msg ?? "").toLowerCase();
-        if (msg.includes("free api limit") || msg.includes("rate limit")) {
-          await new Promise((r) => setTimeout(r, 1100 * attempt));
-          continue;
-        }
-        return { error: "notFound" };
-      }
-      return {
-        views: Number(d.view_count ?? 0),
-        videos: Number(d.user_count ?? 0),
-      };
-    } catch {
-      return { error: "loadFail" };
-    }
-  }
-  return { error: "rateLimit" };
-}
-
+/**
+ * Hashtag stats & pencarian akun TikTok — semuanya lewat SERVER FUNCTION
+ * (server-side scrape), bukan fetch tikwm langsung dari browser.
+ * Sebelumnya browser memanggil tikwm.com langsung → sering kena
+ * CORS/rate limit sehingga data tampil "-" (dummy). Sekarang data
+ * diambil server dan di-cache, jadi angka yang tampil adalah data asli.
+ */
 export function HashtagSection() {
   const { t } = useI18n();
-  const [tags, setTags] = useState<TagInfo[]>(DEFAULT_TAGS.map((n) => ({ name: n, loading: true })));
+  const [tags, setTags] = useState<HashtagInfo[]>(
+    DEFAULT_TAGS.map((n) => ({ name: n, views: null, videos: null, desc: null })),
+  );
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
-    async function loadAll() {
-      for (let idx = 0; idx < tags.length; idx++) {
-        const tag = tags[idx];
-        if (!tag.loading || cancelled) return;
-        if (idx > 0) await new Promise((r) => setTimeout(r, 1200));
-        if (cancelled) return;
-        const d = await fetchHashtag(tag.name);
-        if (cancelled) return;
-        setTags((prev) => {
-          const next = [...prev];
-          if (next[idx]?.name === tag.name) next[idx] = { ...next[idx], ...d, loading: false };
-          return next;
-        });
+    void (async () => {
+      try {
+        const info = await fetchHashtagInfo({ data: { names: DEFAULT_TAGS } });
+        if (!cancelled) {
+          setTags(info.length > 0 ? info : DEFAULT_TAGS.map((n) => ({ name: n, views: null, videos: null, desc: null, error: "loadFail" as const })));
+        }
+      } catch {
+        if (!cancelled) {
+          setTags(DEFAULT_TAGS.map((n) => ({ name: n, views: null, videos: null, desc: null, error: "loadFail" as const })));
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
       }
-    }
-    loadAll();
+    })();
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tags.length]);
+  }, []);
 
   return (
     <section className="mt-10">
@@ -96,7 +63,7 @@ export function HashtagSection() {
             <div className="mt-5 grid grid-cols-2 gap-4">
               <div>
                 <p className="font-display text-xl font-bold">
-                  {h.loading ? (
+                  {loading ? (
                     <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
                   ) : (
                     formatNum(h.views)
@@ -106,7 +73,7 @@ export function HashtagSection() {
               </div>
               <div>
                 <p className="font-display text-xl font-bold">
-                  {h.loading ? (
+                  {loading ? (
                     <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
                   ) : (
                     formatNum(h.videos)
@@ -123,17 +90,27 @@ export function HashtagSection() {
   );
 }
 
+function formatNum(n?: number | null) {
+  if (n == null) return "-";
+  if (n >= 1_000_000_000) return (n / 1_000_000_000).toFixed(1) + "B";
+  if (n >= 1_000_000) return (n / 1_000_000).toFixed(1) + "M";
+  if (n >= 1_000) return (n / 1_000).toFixed(1) + "K";
+  return String(n);
+}
+
 // ───────────────────────────────────────────────────────────────────────────
 
+/** Bentuk profil yang dipakai tampilan hasil pencarian (data asli TikTok). */
 type TikTokUser = {
   unique_id: string;
   nickname: string;
   avatar: string;
   signature: string;
   follower_count: number;
-  following_count: number;
-  heart_count: number;
-  video_count: number;
+  following_count?: number;
+  heart_count?: number;
+  video_count?: number;
+  verified?: boolean;
 };
 
 // Keywords in a TikTok profile that indicate a Five Fail member.
@@ -178,28 +155,22 @@ export function TikTokSearchSection() {
     setError(null);
     setUser(null);
     try {
-      const res = await fetch(
-        `https://www.tikwm.com/api/user/info?unique_id=${encodeURIComponent(name)}`,
-      );
-      const json = await res.json();
-      const u = json?.data?.user;
-      const s = json?.data?.stats;
-      if (!u) {
-        setError(t.tiktok.accountNotFound);
-      } else {
-        setUser({
-          unique_id: u.uniqueId ?? u.unique_id ?? name,
-          nickname: u.nickname ?? name,
-          avatar: u.avatarLarger ?? u.avatarMedium ?? u.avatar ?? "",
-          signature: u.signature ?? "",
-          follower_count: Number(s?.followerCount ?? s?.follower_count ?? 0),
-          following_count: Number(s?.followingCount ?? s?.following_count ?? 0),
-          heart_count: Number(s?.heartCount ?? s?.heart_count ?? 0),
-          video_count: Number(s?.videoCount ?? s?.video_count ?? 0),
-        });
-      }
-    } catch {
-      setError(t.tiktok.searchFail);
+      // Lookup lewat server function (scrape TikTok di server, cache 10 menit).
+      const result = await lookupTikTokProfile({ data: { username: name } });
+      const p = result.profile;
+      setUser({
+        unique_id: p.username,
+        nickname: p.nickname,
+        avatar: p.avatarUrl,
+        signature: p.bio,
+        follower_count: p.followerCount,
+        following_count: p.followingCount,
+        heart_count: p.heartCount,
+        video_count: p.videoCount,
+        verified: p.verified,
+      });
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : t.tiktok.searchFail);
     } finally {
       setLoading(false);
     }
