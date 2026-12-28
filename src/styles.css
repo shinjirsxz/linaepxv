@@ -144,83 +144,6 @@
 }
 
 /* ── Mode GELAP (default, Seika dark) ──────────────────────────── */
-.dark {
-  --ink:        #f4f6fa;
-  --ink-soft:   #b6bdcb;
-  --line:       #24242b;
-  --surface:    #18181d;
-
-  --surface-2: #18181d;
-  --surface-3: #232329;
-  --page-bg: #000000;
-  --text-1: #f4f6fa;
-  --text-2: #b6bdcb;
-  --text-3: #8e98ab;
-  --border-1: #24242b;
-  --brand: #3b82f6;
-  --brand-hover: #60a5fa;
-  --brand-subtle: rgba(59, 130, 246, .12);
-  --brand-border: rgba(59, 130, 246, .28);
-  /* Tombol: abu-abu monokrom (bukan biru), dipakai .btn-primary. */
-  --btn-bg: #e4e4e7;
-  --btn-bg-hover: #f4f4f5;
-  --btn-fg: #0b0b0c;
-  --accent-warm: #f5813a;
-  --accent-warm-ink: #ffc08a;
-  /* Latar badan mode gelap: HITAM POLOS ala Seika semula (#000000).
-     Lapisan navy sebelumnya (gradien biru + glow radial + pola titik)
-     dihapus atas permintaan user, latar belakang kembali hitam polos. */
-  --body-bg-image: none;
-  --body-bg-size: auto;
-
-  --background: #000000;
-  --black-1:    #000000;
-  --black-2:    #0a0a0b;
-  --card-solid: #101013;
-  --glass-bg:   #101013;
-  --glass-bg-strong: #18181d;
-  --glass-edge: inset 0 0 0 1px rgba(255, 255, 255, .03);
-  --glass-shadow: 0 0 0 1px rgba(255, 255, 255, .03);
-  --foreground: var(--ink);
-
-  --card:               #101013;
-  --card-foreground:    var(--ink);
-  --popover:            #101013;
-  --popover-foreground: var(--ink);
-
-  --primary:            #3b82f6;
-  --primary-foreground: #ffffff;
-
-  --secondary:            #18181d;
-  --secondary-foreground: var(--ink);
-
-  --muted:            var(--surface);
-  --muted-foreground: #b6bdcb;
-
-  --accent:            rgba(59, 130, 246, .12);
-  --accent-foreground: var(--ink);
-
-  --accent-2:            #b6bdcb;
-  --accent-2-foreground: #ffffff;
-  --accent-3:            #8e98ab;
-  --accent-3-foreground: #ffffff;
-  --accent-4:            #64748b;
-  --accent-4-foreground: #ffffff;
-  --accent-5:            #94a3b8;
-  --success:             #4ade80;
-
-  --destructive:            #ef4444;
-  --destructive-foreground: #ffffff;
-
-  --border: var(--line);
-  --input:  var(--line);
-  --ring:   #3b82f6;
-
-  --grid-line: rgba(255, 255, 255, .05);
-
-  --shadow-card: var(--glass-shadow);
-  --shadow-hover: 0 0 0 1px rgba(255, 255, 255, .06), 0 18px 40px -18px rgba(0, 0, 0, .6);
-}
 
 @layer base {
   :root { color-scheme: light; }
@@ -1082,14 +1005,7 @@ html.lenis, html.lenis body { height: auto; }
   .ff-enter { animation: none; }
 }
 
-/* ── Tampilan baru: kartu netral gelap + aksen ungu ───────────── */
-.dark {
-  --background: #0e0e11; --page-bg: #0e0e11; --black-1: #0e0e11;
-  --card: #161619; --card-solid: #161619; --glass-bg: #161619; --popover: #161619;
-  --line: #26262c; --border-1: #26262c;
-  --primary: #a78bfa; --ring: #a78bfa; --brand: #a78bfa; --brand-hover: #c4b5fd;
-  --accent: rgba(167, 139, 250, .14); --brand-subtle: rgba(167, 139, 250, .14);
-}
+/* ── Tampilan baru: kartu netral gelap + aksen hitam ───────────── */
 .ff-top { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: .5rem;
   padding: .75rem 1rem; background: var(--background); border-bottom: 1px solid var(--line); }
 .ff-brand { display: flex; align-items: center; gap: .65rem; font-weight: 700; }
@@ -1168,8 +1084,7 @@ main h3 { font-size: 1rem; line-height: 1.35; }
 .site-footer { background: var(--background); border-top: 1px solid var(--line); }
 
 /* ── Token warna ala shikimori.cloud (menimpa token Seika lama di atas) ──
-   Terang (default): putih, teks nyaris hitam, border #e5e5e5, aksen ungu
-   violet, tombol primer hitam. Gelap: #09090b, kartu #141416, border
+   Terang (default): putih, teks nyaris hitam, border #e5e5e5, aksen hitam, tombol primer hitam. Gelap: #09090b, kartu #141416, border
    #27272a, tombol primer putih, ungu tetap aksen. */
 :root {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -1177,35 +1092,19 @@ main h3 { font-size: 1rem; line-height: 1.35; }
   --ink: #0a0a0a; --ink-soft: #525252; --line: #e5e5e5; --surface: #fafafa;
   --surface-2: #fafafa; --surface-3: #f5f5f5; --page-bg: #ffffff;
   --text-1: #0a0a0a; --text-2: #525252; --text-3: #737373; --border-1: #e5e5e5;
-  --brand: #7c3aed; --brand-hover: #6d28d9;
-  --brand-subtle: #ede9fe; --brand-border: rgba(124, 58, 237, .35);
+  --brand: #0a0a0a; --brand-hover: #000000;
+  --brand-subtle: #ececec; --brand-border: rgba(10, 10, 10, .35);
   --btn-bg: #0a0a0a; --btn-bg-hover: #262626; --btn-fg: #ffffff;
   --background: #ffffff; --black-1: #ffffff; --black-2: #fafafa;
   --card-solid: #ffffff; --glass-bg: #ffffff; --glass-bg-strong: #fafafa;
   --glass-shadow: none; --shadow-card: none; --shadow-hover: none;
   --card: #ffffff; --popover: #ffffff;
-  --primary: #7c3aed; --primary-foreground: #ffffff; --ring: #7c3aed;
+  --primary: #0a0a0a; --primary-foreground: #ffffff; --ring: #0a0a0a;
   --secondary: #f5f5f5; --muted: #fafafa; --muted-foreground: #525252;
-  --accent: #ede9fe; --accent-foreground: #0a0a0a;
+  --accent: #ececec; --accent-foreground: #0a0a0a;
   --border: #e5e5e5; --input: #e5e5e5;
-  --particle-1: #7c3aed; --particle-2: #8b5cf6; --particle-3: #a78bfa;
-  --particle-4: #c4b5fd; --particle-5: #6d28d9; --particle-6: #ede9fe;
-}
-.dark {
-  --ink: #fafafa; --ink-soft: #a1a1aa; --line: #27272a; --surface: #18181b;
-  --surface-2: #18181b; --surface-3: #27272a; --page-bg: #09090b;
-  --text-1: #fafafa; --text-2: #a1a1aa; --text-3: #71717a; --border-1: #27272a;
-  --brand: #a78bfa; --brand-hover: #c4b5fd;
-  --brand-subtle: rgba(139, 92, 246, .16); --brand-border: rgba(167, 139, 250, .4);
-  --btn-bg: #fafafa; --btn-bg-hover: #e4e4e7; --btn-fg: #09090b;
-  --background: #09090b; --black-1: #09090b; --black-2: #111113;
-  --card-solid: #141416; --glass-bg: #141416; --glass-bg-strong: #18181b;
-  --glass-shadow: none; --shadow-card: none; --shadow-hover: none;
-  --card: #141416; --popover: #141416;
-  --primary: #a78bfa; --primary-foreground: #09090b; --ring: #a78bfa;
-  --secondary: #18181b; --muted: #18181b; --muted-foreground: #a1a1aa;
-  --accent: rgba(139, 92, 246, .16); --accent-foreground: #fafafa;
-  --border: #27272a; --input: #27272a;
+  --particle-1: #0a0a0a; --particle-2: #262626; --particle-3: #404040;
+  --particle-4: #737373; --particle-5: #000000; --particle-6: #ececec;
 }
 
 /* Navbar ala shikimori: bar putih/gelap border bawah, menu tengah di desktop */
@@ -1374,3 +1273,44 @@ main h3 { font-size: .98rem; line-height: 1.35; }
 .rk-row-top, .rk-row-solid, .rk-row-flat { border-radius: 12px; }
 .hero-chip { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .6rem;
   border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: .74rem; }
+
+/* ══ Hitam-putih editorial: garis tegas, sudut kecil, rata kiri ══ */
+:root {
+  --font-sans: "Archivo", system-ui, sans-serif; --font-display: "Archivo", system-ui, sans-serif;
+  --line: #d6d6d6; --border-1: #d6d6d6; --surface: #f4f4f4; --surface-2: #f4f4f4;
+  --accent: #ececec; --radius: .375rem;
+}
+body, h1, h2, h3, h4, .font-display, .site-brand-name, .ff-brand { font-family: var(--font-sans); }
+main h1:not(.sr-only), main h2 { font-stretch: 115%; font-weight: 800; letter-spacing: -.02em; }
+.glass-card, .lego-block, .feature-card, .gen-card, .step-item, .ff-doc, .ff-stats, .about-card,
+.btn-primary, .btn-ghost, .ff-iconbtn, .ann-card, .ann-close, .rk-row-top, .rk-row-solid, .rk-row-flat { border-radius: 6px; }
+.glass-card-hover:hover, .gen-card:hover, .lego-block-hover:hover, .btn-primary:hover, .btn-ghost:hover { transform: none; border-color: var(--ink); }
+.section-kicker { display: none; }
+.hero-dark { background: var(--card); border: 2px solid var(--ink); }
+.ff-top { border-bottom: 2px solid var(--ink); }
+
+.home-mono .ff-hero { background: none; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; margin: 0; padding: 2.75rem 0 2rem; text-align: left; }
+.home-mono .ff-hero h1 { margin: 0 0 .9rem; max-width: 16ch; font-size: clamp(2.2rem, 9vw, 4.25rem); font-stretch: 122%; font-weight: 900; line-height: 1.02; letter-spacing: -.035em; }
+.home-mono .ff-hero p { margin: 0; font-size: 1.05rem; max-width: 34rem; }
+.home-mono .ff-hero-actions { justify-content: flex-start; }
+.home-mono .ff-stats { margin-top: 0; background: none; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; gap: 0; }
+.home-mono .ff-stats div { background: none; padding: 1.1rem 0; }
+.home-mono .ff-stats strong { font-size: 1.9rem; font-stretch: 120%; font-weight: 850; font-variant-numeric: tabular-nums; }
+.ff-why { margin: 3rem 0; }
+.ff-why dl { margin-top: 1rem; border-top: 1px solid var(--line); }
+.ff-why dl > div { display: grid; gap: .3rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.ff-why dt { font-size: 1.15rem; font-weight: 800; font-stretch: 115%; }
+.ff-why dd { color: var(--ink-soft); max-width: 36rem; }
+@media (min-width: 768px) { .ff-why dl > div { grid-template-columns: 14rem 1fr; } }
+.home-mono .section-head { text-align: left; }
+.home-mono .section-head p { margin-inline: 0; }
+.home-mono .step-num { color: var(--ink); opacity: 1; background: none; }
+.home-mono .step-item { border-width: 1px 0 0; border-top: 2px solid var(--ink); border-radius: 0; padding-inline: 0 2.5rem; }
+.home-mono .step-num { right: 0; }
+
+.st-rows { margin-top: .6rem; border-top: 2px solid var(--ink); }
+.st-rows > div { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.st-rows dt { color: var(--ink-soft); }
+.st-rows dd { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.st-bars { display: flex; align-items: flex-end; gap: 3px; height: 4rem; margin-top: 1rem; }
+.st-bars span { flex: 1; max-width: 1rem; min-height: 2px; background: var(--ink); }
