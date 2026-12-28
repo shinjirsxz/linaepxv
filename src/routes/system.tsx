@@ -1,8 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 
-import { getLeaderboard } from "./absen-store";
-import { requireSameOrigin } from "./absen-guard";
+import { getLeaderboard } from "../lib/absen-store";
+import { requireSameOrigin } from "../lib/absen-guard";
 
 /** Data status asli: kondisi server dan database absen. Tidak ada angka acak. */
 export interface SystemStatus {
