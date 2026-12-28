@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Home, Layers, UserPlus, Trophy, Menu, X, Sun, BookOpen, Info, CircleHelp, Activity } from "lucide-react";
+import { Home, Layers, UserPlus, Trophy, Menu, X, BookOpen, Info, CircleHelp, Activity } from "lucide-react";
 import { useI18n } from "../lib/i18n";
-import { toggleTheme } from "../lib/theme";
 import { FAVICON_URL, SITE_NAME } from "../lib/site-config";
 
 export function SiteNav() {
-  const { t, lang, setLang } = useI18n();
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
@@ -45,13 +44,7 @@ export function SiteNav() {
             </Link>
           ))}
         </nav>
-        <button type="button" className="ff-iconbtn ml-auto" onClick={() => setLang(lang === "id" ? "en" : "id")} aria-label="Ganti bahasa">
-          {lang.toUpperCase()}
-        </button>
-        <button type="button" className="ff-iconbtn" onClick={() => toggleTheme()} aria-label="Ganti tema">
-          <Sun size={16} />
-        </button>
-        <button type="button" className="ff-iconbtn ff-menu-btn" onClick={() => setOpen(true)} aria-label={t.nav.menu} aria-expanded={open}>
+        <button type="button" className="ff-iconbtn ff-menu-btn ml-auto" onClick={() => setOpen(true)} aria-label={t.nav.menu} aria-expanded={open}>
           <Menu size={18} />
         </button>
       </header>
