@@ -21,7 +21,7 @@ interface Tier {
 }
 
 const TIERS: Tier[] = [
-  { min: 30, from: "#000000", to: "#525252", core: "#ffffff", text: "#0a0a0a", bg: "rgba(0,0,0,.08)", glow: "10,10,10", speed: 0.5 },
+  { min: 30, from: "#000000", to: "#525252", core: "#ffffff", text: "#f5f5f5", bg: "rgba(255,255,255,.08)", glow: "245,245,245", speed: 0.5 },
   { min: 7, from: "#2563eb", to: "#22d3ee", core: "#e0f7ff", text: "#60a5fa", bg: "rgba(37,99,235,.14)", glow: "56,189,248", speed: 0.65 },
   { min: 3, from: "#0891b2", to: "#67e8f9", core: "#ecfeff", text: "#22d3ee", bg: "rgba(6,182,212,.14)", glow: "34,211,238", speed: 0.85 },
   { min: 0, from: "#94a3b8", to: "#cbd5e1", core: "#f1f5f9", text: "#94a3b8", bg: "transparent", glow: "148,163,184", speed: 0 },
