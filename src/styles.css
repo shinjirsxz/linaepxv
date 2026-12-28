@@ -1078,7 +1078,7 @@ main h3 { font-size: 1rem; line-height: 1.35; }
 .ff-top { padding-block: .65rem; }
 .ff-brand img { width: 32px; height: 32px; }
 .ff-iconbtn { min-width: 38px; height: 38px; border-radius: 10px; }
-.ff-bottom { grid-template-columns: repeat(5, 1fr); background: var(--background); border-top: 1px solid var(--line); }
+.ff-bottom { grid-template-columns: repeat(4, 1fr); background: var(--background); border-top: 1px solid var(--line); }
 .ff-bottom a { font-size: .7rem; min-width: 0; }
 .ff-bottom a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .site-footer { background: var(--background); border-top: 1px solid var(--line); }
