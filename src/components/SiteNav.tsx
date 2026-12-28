@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Home, Layers, UserPlus, Trophy, Menu, X, BookOpen, Info, CircleHelp, Activity } from "lucide-react";
+import { Home, Layers, UserPlus, Trophy, Menu, X, BookOpen, Info, CircleHelp } from "lucide-react";
 import { useI18n } from "../lib/i18n";
 import { FAVICON_URL, SITE_NAME } from "../lib/site-config";
 
@@ -27,7 +27,6 @@ export function SiteNav() {
     { to: "/panduan", label: t.nav.guide, Icon: BookOpen },
     { to: "/tentang", label: t.nav.readme, Icon: Info },
     { to: "/faq", label: t.nav.faq, Icon: CircleHelp },
-    { to: "/system", label: "Status", Icon: Activity },
   ] as const;
 
   return (
@@ -72,7 +71,7 @@ export function SiteNav() {
       )}
 
       <nav className="ff-bottom">
-        {[...main, info[3]].map(({ to, label, Icon }) => (
+        {main.map(({ to, label, Icon }) => (
           <Link key={to} to={to} className={pathname === to ? "is-active" : ""}>
             <Icon size={18} />
             <span>{label}</span>
