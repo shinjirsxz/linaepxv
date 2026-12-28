@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Home, Layers, UserPlus, Trophy, Menu, X, BookOpen, Info, CircleHelp } from "lucide-react";
 import { useI18n } from "../lib/i18n";
-import { FAVICON_URL, SITE_NAME } from "../lib/site-config";
+import { SITE_NAME } from "../lib/site-config";
 
 export function SiteNav() {
   const { t } = useI18n();
@@ -33,7 +33,6 @@ export function SiteNav() {
     <>
       <header className="ff-top">
         <Link to="/" className="ff-brand">
-          <img src={FAVICON_URL} alt="" width={28} height={28} />
           {SITE_NAME}
         </Link>
         <nav className="ff-nav-desktop" aria-label="Menu utama">
