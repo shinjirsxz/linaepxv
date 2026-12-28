@@ -4,6 +4,7 @@ import { ExternalLink, Loader2, Search, ShieldCheck, Users, X } from "lucide-rea
 import { fetchPublicLeaderboard } from "../lib/absen-public";
 import { detectCnTag } from "../lib/cn-check";
 import { useI18n } from "../lib/i18n";
+import { fetchMemberTikTokData, type MemberTikTokEntry } from "../lib/member-tiktok";
 import { cleanName } from "../lib/rank-colors";
 import type { TikTokProfile } from "../lib/tiktok";
 import { lookupTikTokProfile, type TikTokLookupResult } from "../lib/tiktok-lookup";
@@ -53,6 +54,7 @@ interface Member {
 
 type Selected =
   | { kind: "absen"; member: Member }
+  | { kind: "roster"; entry: MemberTikTokEntry }
   | { kind: "tiktok"; result: TikTokLookupResult };
 
 type LookupState =
@@ -131,14 +133,148 @@ function loadMembers(entries: Awaited<ReturnType<typeof fetchPublicLeaderboard>>
   return members;
 }
 
+/** Popup profil TikTok lengkap — dipakai hasil lookup & kartu roster member. */
+function TikTokProfilePopup({
+  profile,
+  cnValid,
+  onClose,
+}: {
+  profile: TikTokProfile;
+  cnValid: boolean;
+  onClose: () => void;
+}) {
+  const { t } = useI18n();
+  return (
+    <div className="glass-card relative w-full max-w-sm p-4 text-center">
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label={t.members.close}
+        className="absolute top-3 right-3 grid h-8 w-8 place-items-center rounded-full border border-border bg-card hover:bg-secondary"
+      >
+        <X className="h-4 w-4" aria-hidden />
+      </button>
+      <div className="flex justify-center">
+        <TikTokAvatar profile={profile} size={72} />
+      </div>
+      <h3 className="mt-4 truncate text-base font-bold">{profile.nickname}</h3>
+      <p className="mt-1">
+        <a
+          href={`https://www.tiktok.com/@${profile.username}`}
+          target="_blank"
+          rel="noopener"
+          className="font-mono text-sm opacity-80 hover:underline"
+        >
+          @{profile.username}
+          <ExternalLink className="ml-1 inline h-3.5 w-3.5" aria-hidden />
+        </a>
+      </p>
+      <p className="mt-2">
+        <span
+          className="inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-[11px] font-bold"
+          style={{
+            background: cnValid
+              ? "color-mix(in oklab, var(--color-accent) 85%, transparent)"
+              : "var(--color-muted)",
+            color: cnValid
+              ? "var(--color-accent-foreground)"
+              : "var(--color-muted-foreground)",
+          }}
+          title={cnValid ? t.tiktok.memberDesc : t.tiktok.notMemberDesc}
+        >
+          <span
+            className="inline-block h-2 w-2 rounded-full"
+            style={{
+              background: cnValid
+                ? "var(--color-accent-foreground)"
+                : "var(--color-muted-foreground)",
+            }}
+          />
+          {cnValid ? t.tiktok.member : t.tiktok.notMember}
+        </span>
+        {profile.verified && (
+          <span className="ml-2 inline-flex items-center gap-1 text-xs font-bold">
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
+            {t.admin.verified}
+          </span>
+        )}
+      </p>
+      {profile.bio && (
+        <p className="mt-3 text-left text-sm whitespace-pre-line text-muted-foreground">
+          <span className="mb-0.5 block text-xs font-bold text-foreground">
+            {t.members.bio}
+          </span>
+          {profile.bio}
+        </p>
+      )}
+      <dl className="mt-5 grid grid-cols-2 gap-3 text-left">
+        <div className="rounded-xl border border-border bg-secondary/50 p-3">
+          <dt className="text-xs text-muted-foreground">{t.tiktok.followers}</dt>
+          <dd className="mt-0.5 font-display text-lg font-bold">
+            {formatNum(profile.followerCount)}
+          </dd>
+        </div>
+        <div className="rounded-xl border border-border bg-secondary/50 p-3">
+          <dt className="text-xs text-muted-foreground">{t.tiktok.following}</dt>
+          <dd className="mt-0.5 font-display text-lg font-bold">
+            {formatNum(profile.followingCount)}
+          </dd>
+        </div>
+        <div className="rounded-xl border border-border bg-secondary/50 p-3">
+          <dt className="text-xs text-muted-foreground">{t.tiktok.likes}</dt>
+          <dd className="mt-0.5 font-display text-lg font-bold">
+            {formatNum(profile.heartCount)}
+          </dd>
+        </div>
+        <div className="rounded-xl border border-border bg-secondary/50 p-3">
+          <dt className="text-xs text-muted-foreground">{t.tiktok.videosLabel}</dt>
+          <dd className="mt-0.5 font-display text-lg font-bold">
+            {formatNum(profile.videoCount)}
+          </dd>
+        </div>
+      </dl>
+      <a
+        href={`https://www.tiktok.com/@${profile.username}`}
+        target="_blank"
+        rel="noopener"
+        className="btn-primary mt-5 flex w-full items-center justify-center gap-2"
+      >
+        {t.members.openProfile}
+        <ExternalLink className="h-4 w-4" aria-hidden />
+      </a>
+    </div>
+  );
+}
+
 export function MemberDirectory() {
   const { t, lang } = useI18n();
   const [all, setAll] = useState<Member[] | null>(null);
   const [failed, setFailed] = useState(false);
+  // Roster member dari TikTok (data asli). Kalau roster kosong, daftar
+  // fallback dari data absen yang dipakai seperti sebelumnya.
+  const [roster, setRoster] = useState<MemberTikTokEntry[] | null>(null);
+  const [rosterFailed, setRosterFailed] = useState(false);
   const [query, setQuery] = useState("");
   const [lookup, setLookup] = useState<LookupState>({ state: "idle" });
   const [selected, setSelected] = useState<Selected | null>(null);
   const lookupSeq = useRef(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const { entries } = await fetchMemberTikTokData();
+        if (cancelled) return;
+        setRoster(entries);
+        setRosterFailed(false);
+      } catch {
+        if (!cancelled) setRosterFailed(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -158,13 +294,25 @@ export function MemberDirectory() {
   }, []);
 
   const q = query.trim().toLowerCase();
+  const rosterShown = useMemo(() => {
+    if (!roster) return [];
+    if (!q) return roster;
+    return roster.filter(
+      (e) =>
+        (e.profile?.nickname ?? "").toLowerCase().includes(q) ||
+        e.username.toLowerCase().includes(q) ||
+        (e.profile?.bio ?? "").toLowerCase().includes(q),
+    );
+  }, [roster, q]);
+  const hasRoster = (roster?.length ?? 0) > 0;
   const shown = useMemo(() => {
+    if (hasRoster) return [];
     if (!all) return [];
     if (!q) return all;
     return all.filter(
       (m) => m.name.toLowerCase().includes(q) || m.tag.toLowerCase().includes(q),
     );
-  }, [all, q]);
+  }, [all, q, hasRoster]);
 
   // Lookup TikTok live (server-side) untuk @username yang diketik.
   // Hanya jalan saat form di-submit (Enter / tombol), bukan tiap
@@ -345,14 +493,18 @@ export function MemberDirectory() {
       )}
 
       <p className="mt-4 text-center text-sm text-muted-foreground">
-        {all === null && !failed
-          ? t.members.loading
-          : t.members.showing
-              .replace("{shown}", String(shown.length))
-              .replace("{total}", String(all?.length ?? 0))}
+        {hasRoster
+          ? t.members.showing
+              .replace("{shown}", String(rosterShown.length))
+              .replace("{total}", String(roster?.length ?? 0))
+          : all === null && !failed
+            ? t.members.loading
+            : t.members.showing
+                .replace("{shown}", String(shown.length))
+                .replace("{total}", String(all?.length ?? 0))}
       </p>
 
-      {all === null && !failed && (
+      {!hasRoster && all === null && !failed && (
         <div className="mt-6 grid animate-pulse grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" role="status" aria-label={t.members.loading}>
           {Array.from({ length: 8 }).map((_, i) => (
             <div key={i} className="glass-card flex flex-col items-center gap-2 p-4">
@@ -364,7 +516,7 @@ export function MemberDirectory() {
         </div>
       )}
 
-      {failed && all === null && (
+      {!hasRoster && failed && all === null && (
         <div className="mt-6 py-4 text-center">
           <Users className="mx-auto h-6 w-6 text-muted-foreground" aria-hidden />
           <p className="mt-2 font-semibold">{t.members.loadFail}</p>
@@ -374,7 +526,7 @@ export function MemberDirectory() {
         </div>
       )}
 
-      {all !== null && all.length === 0 && (
+      {!hasRoster && all !== null && all.length === 0 && (
         <div className="mt-6 py-4 text-center">
           <Users className="mx-auto h-6 w-6 text-muted-foreground" aria-hidden />
           <p className="mt-2 font-semibold">{t.members.empty}</p>
@@ -382,11 +534,58 @@ export function MemberDirectory() {
         </div>
       )}
 
-      {all !== null && all.length > 0 && shown.length === 0 && (
+      {!hasRoster && all !== null && all.length > 0 && shown.length === 0 && (
         <div className="mt-6 py-4 text-center">
           <Search className="mx-auto h-6 w-6 text-muted-foreground" aria-hidden />
           <p className="mt-2 font-semibold">{t.members.noResults}</p>
         </div>
+      )}
+
+      {/* GRID ROSTER — data TikTok asli per username (site-config). */}
+      {hasRoster && rosterShown.length > 0 && (
+        <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {rosterShown.map((e) => (
+            <li key={e.username}>
+              <button
+                type="button"
+                onClick={() => setSelected({ kind: "roster", entry: e })}
+                className="glass-card glass-card-hover flex w-full flex-col items-center gap-2 p-4 text-center"
+                aria-label={e.profile?.nickname ?? e.username}
+              >
+                {e.profile ? (
+                  <TikTokAvatar profile={e.profile} size={48} />
+                ) : (
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-secondary font-display font-bold">
+                    {e.username.charAt(0).toUpperCase()}
+                  </span>
+                )}
+                <span className="w-full truncate text-sm font-bold">
+                  {e.profile?.nickname ?? e.username}
+                </span>
+                <span className="w-full truncate font-mono text-xs text-muted-foreground">
+                  @{e.username}
+                </span>
+                {e.profile ? (
+                  <>
+                    <span
+                      className="rounded-full border border-border bg-secondary/50 px-2 py-0.5 font-mono text-[11px] font-bold"
+                      style={
+                        detectCnTag(`${e.profile.nickname} ${e.profile.bio} ${e.profile.username}`).valid
+                          ? { color: "var(--color-accent)" }
+                          : undefined
+                      }
+                    >
+                      {e.profile.verified ? "✓ " : ""}
+                      {formatNum(e.profile.followerCount)} {t.tiktok.followers}
+                    </span>
+                  </>
+                ) : (
+                  <span className="text-xs text-destructive">{t.members.loadFail}</span>
+                )}
+              </button>
+            </li>
+          ))}
+        </ul>
       )}
 
       {shown.length > 0 && (
@@ -419,7 +618,13 @@ export function MemberDirectory() {
           className="fixed inset-0 z-50 grid place-items-center p-4"
           role="dialog"
           aria-modal="true"
-          aria-label={selected.kind === "absen" ? selected.member.name : selected.result.profile.nickname}
+          aria-label={
+            selected.kind === "absen"
+              ? selected.member.name
+              : selected.kind === "roster"
+                ? (selected.entry.profile?.nickname ?? selected.entry.username)
+                : selected.result.profile.nickname
+          }
         >
           <button
             type="button"
@@ -427,7 +632,28 @@ export function MemberDirectory() {
             onClick={() => setSelected(null)}
             className="absolute inset-0 cursor-default bg-black/70"
           />
-          {selected.kind === "absen" ? (
+          {selected.kind === "roster" && !selected.entry.profile ? (
+            <div className="glass-card relative w-full max-w-sm p-4 text-center">
+              <button
+                type="button"
+                onClick={() => setSelected(null)}
+                aria-label={t.members.close}
+                className="absolute top-3 right-3 grid h-8 w-8 place-items-center rounded-full border border-border bg-card hover:bg-secondary"
+              >
+                <X className="h-4 w-4" aria-hidden />
+              </button>
+              <h3 className="mt-4 truncate text-base font-bold">@{selected.entry.username}</h3>
+              <p className="mt-3 font-mono text-sm text-destructive">
+                {selected.entry.error || t.members.loadFail}
+              </p>
+            </div>
+          ) : selected.kind === "roster" && selected.entry.profile ? (
+            <TikTokProfilePopup
+              profile={selected.entry.profile}
+              cnValid={detectCnTag(`${selected.entry.profile.nickname} ${selected.entry.profile.bio} ${selected.entry.profile.username}`).valid}
+              onClose={() => setSelected(null)}
+            />
+          ) : selected.kind === "absen" ? (
             <div className="glass-card relative w-full max-w-sm p-4 text-center">
               <button
                 type="button"
@@ -471,108 +697,13 @@ export function MemberDirectory() {
                 </div>
               </dl>
             </div>
-          ) : (
-            <div className="glass-card relative w-full max-w-sm p-4 text-center">
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                aria-label={t.members.close}
-                className="absolute top-3 right-3 grid h-8 w-8 place-items-center rounded-full border border-border bg-card hover:bg-secondary"
-              >
-                <X className="h-4 w-4" aria-hidden />
-              </button>
-              <div className="flex justify-center">
-                <TikTokAvatar profile={selected.result.profile} size={72} />
-              </div>
-              <h3 className="mt-4 truncate text-base font-bold">{selected.result.profile.nickname}</h3>
-              <p className="mt-1">
-                <a
-                  href={`https://www.tiktok.com/@${selected.result.profile.username}`}
-                  target="_blank"
-                  rel="noopener"
-                  className="font-mono text-sm opacity-80 hover:underline"
-                >
-                  @{selected.result.profile.username}
-                  <ExternalLink className="ml-1 inline h-3.5 w-3.5" aria-hidden />
-                </a>
-              </p>
-              <p className="mt-2">
-                <span
-                  className="inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-[11px] font-bold"
-                  style={{
-                    background: selected.result.cn.valid
-                      ? "color-mix(in oklab, var(--color-accent) 85%, transparent)"
-                      : "var(--color-muted)",
-                    color: selected.result.cn.valid
-                      ? "var(--color-accent-foreground)"
-                      : "var(--color-muted-foreground)",
-                  }}
-                  title={
-                    selected.result.cn.valid ? t.tiktok.memberDesc : t.tiktok.notMemberDesc
-                  }
-                >
-                  <span
-                    className="inline-block h-2 w-2 rounded-full"
-                    style={{
-                      background: selected.result.cn.valid
-                        ? "var(--color-accent-foreground)"
-                        : "var(--color-muted-foreground)",
-                    }}
-                  />
-                  {selected.result.cn.valid ? t.tiktok.member : t.tiktok.notMember}
-                </span>
-                {selected.result.profile.verified && (
-                  <span className="ml-2 inline-flex items-center gap-1 text-xs font-bold">
-                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
-                    {t.admin.verified}
-                  </span>
-                )}
-              </p>
-              {selected.result.profile.bio && (
-                <p className="mt-3 text-left text-sm whitespace-pre-line text-muted-foreground">
-                  <span className="mb-0.5 block text-xs font-bold text-foreground">
-                    {t.members.bio}
-                  </span>
-                  {selected.result.profile.bio}
-                </p>
-              )}
-              <dl className="mt-5 grid grid-cols-2 gap-3 text-left">
-                <div className="rounded-xl border border-border bg-secondary/50 p-3">
-                  <dt className="text-xs text-muted-foreground">{t.tiktok.followers}</dt>
-                  <dd className="mt-0.5 font-display text-lg font-bold">
-                    {formatNum(selected.result.profile.followerCount)}
-                  </dd>
-                </div>
-                <div className="rounded-xl border border-border bg-secondary/50 p-3">
-                  <dt className="text-xs text-muted-foreground">{t.tiktok.following}</dt>
-                  <dd className="mt-0.5 font-display text-lg font-bold">
-                    {formatNum(selected.result.profile.followingCount)}
-                  </dd>
-                </div>
-                <div className="rounded-xl border border-border bg-secondary/50 p-3">
-                  <dt className="text-xs text-muted-foreground">{t.tiktok.likes}</dt>
-                  <dd className="mt-0.5 font-display text-lg font-bold">
-                    {formatNum(selected.result.profile.heartCount)}
-                  </dd>
-                </div>
-                <div className="rounded-xl border border-border bg-secondary/50 p-3">
-                  <dt className="text-xs text-muted-foreground">{t.tiktok.videosLabel}</dt>
-                  <dd className="mt-0.5 font-display text-lg font-bold">
-                    {formatNum(selected.result.profile.videoCount)}
-                  </dd>
-                </div>
-              </dl>
-              <a
-                href={`https://www.tiktok.com/@${selected.result.profile.username}`}
-                target="_blank"
-                rel="noopener"
-                className="btn-primary mt-5 flex w-full items-center justify-center gap-2"
-              >
-                {t.members.openProfile}
-                <ExternalLink className="h-4 w-4" aria-hidden />
-              </a>
-            </div>
-          )}
+          ) : selected.kind === "tiktok" ? (
+            <TikTokProfilePopup
+              profile={selected.result.profile}
+              cnValid={selected.result.cn.valid}
+              onClose={() => setSelected(null)}
+            />
+          ) : null}
         </div>
       )}
     </section>
