@@ -61,7 +61,7 @@ const dictionaries = {
     },
     members: {
       title: "Anggota FIVEFAIL",
-      desc: "Daftar anggota marga yang terdeteksi dari nama TikTok, yaitu yang memakai tag 𝟓𝐅, 火, 𝐅𝐢𝐯𝐞𝐅𝐚𝐢𝐥, 5F, atau FiveFail.",
+      desc: "Daftar anggota marga dengan data profil TikTok asli (nickname, avatar, bio, followers) yang diambil langsung dari TikTok.",
       total: "574 kreator terdaftar",
       showing: "Menampilkan {shown} dari {total} anggota",
       searchLabel: "Cari anggota",
@@ -83,7 +83,7 @@ const dictionaries = {
       lookupSearching: "Mencari di TikTok…",
       lookupResult: "Hasil TikTok",
       lookupHint:
-        "Daftar di bawah berasal dari data absen (nama WhatsApp). Untuk profil TikTok lengkap (@username, nickname, bio, followers), ketik @username lalu tekan Enter.",
+        "Daftar anggota memakai data TikTok asli dari roster di site-config. Profil siapa pun juga bisa dicari: ketik @username lalu tekan Enter.",
       lookupInvalid: "Format username TikTok tidak valid.",
       openProfile: "Buka profil TikTok",
       bio: "Bio",
@@ -371,7 +371,7 @@ const dictionaries = {
     },
     members: {
       title: "FIVEFAIL Members",
-      desc: "Clan members detected from their TikTok names, using the 𝟓𝐅, 火, 𝐅𝐢𝐯𝐞𝐅𝐚𝐢𝐥, 5F, or FiveFail tag.",
+      desc: "Clan members with real TikTok profile data (nickname, avatar, bio, followers) fetched live from TikTok.",
       total: "574 registered creators",
       showing: "Showing {shown} of {total} members",
       searchLabel: "Search members",
@@ -393,7 +393,7 @@ const dictionaries = {
       lookupSearching: "Searching TikTok…",
       lookupResult: "TikTok result",
       lookupHint:
-        "The list below comes from attendance data (WhatsApp names). For a full TikTok profile (@username, nickname, bio, followers), type a @username and press Enter.",
+        "The member list uses real TikTok data from the roster in site-config. You can also look up any profile: type a @username and press Enter.",
       lookupInvalid: "Invalid TikTok username format.",
       openProfile: "Open TikTok profile",
       bio: "Bio",
