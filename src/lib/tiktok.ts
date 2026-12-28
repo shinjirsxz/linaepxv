@@ -228,16 +228,68 @@ async function scrapeCaptionTikwm(videoUrl: string): Promise<string> {
 }
 
 /**
- * Ambil caption video TikTok dengan scrape. Kedua scraper (savetik & tikwm)
- * dijalankan BERSAMAAN dan yang pertama berhasil dipakai — jadi total waktu
- * ≈ scraper tercepat, bukan penjumlahan semua timeout (penyebab utama
- * request kena timeout platform dan user melihat "Terjadi kesalahan").
- * Kalau keduanya gagal, ulang sekali setelah jeda singkat.
+ * Scrape #3 — halaman video www.tiktok.com langsung. Caption ada di
+ * JSON embedded `__UNIVERSAL_DATA_FOR_REHYDRATION__` → itemStruct.desc
+ * (fallback: SIGI_STATE → ItemModule). Sering kena WAF dari IP datacenter,
+ * tapi tetap berguna kalau savetik/tikwm mati bersamaan.
+ */
+async function scrapeCaptionTikTokPage(videoUrl: string): Promise<string> {
+  const res = await fetchWithTimeout(videoUrl, {
+    headers: {
+      "user-agent": DESKTOP_UA,
+      accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      "accept-language": "en-US,en;q=0.9,id;q=0.8",
+    },
+  }, 10000);
+  if (!res.ok) throw new Error(`tiktok.com HTTP ${res.status}`);
+  const html = await res.text();
+  if (html.length < 5000) throw new Error("tiktok.com: halaman WAF/verifikasi");
+
+  // Cari field `desc` di JSON embedded video (itemStruct / ItemModule).
+  const universal = extractEmbeddedJson(html, "__UNIVERSAL_DATA_FOR_REHYDRATION__");
+  const sigi = universal ?? extractEmbeddedJson(html, "SIGI_STATE");
+  const desc = findDescDeep(sigi);
+  if (desc) return desc.trim();
+  throw new Error("tiktok.com: caption video tidak ditemukan");
+}
+
+/** Cari field `desc` dari item video di struktur JSON embedded secara rekursif. */
+function findDescDeep(node: unknown, depth = 0): string | null {
+  if (depth > 8 || node == null) return null;
+  if (Array.isArray(node)) {
+    for (const child of node) {
+      const found = findDescDeep(child, depth + 1);
+      if (found) return found;
+    }
+    return null;
+  }
+  if (typeof node !== "object") return null;
+  const obj = node as Record<string, unknown>;
+  if (
+    typeof obj.desc === "string" &&
+    obj.desc.length > 0 &&
+    (obj.id || obj.video || obj.author)
+  ) {
+    return obj.desc;
+  }
+  for (const value of Object.values(obj)) {
+    const found = findDescDeep(value, depth + 1);
+    if (found) return found;
+  }
+  return null;
+}
+
+/**
+ * Ambil caption video TikTok dengan scrape. SEMUA scraper (savetik, tikwm,
+ * halaman TikTok langsung) dijalankan BERSAMAAN dan yang pertama berhasil
+ * dipakai — jadi total waktu ≈ scraper tercepat, bukan penjumlahan semua
+ * timeout. Kalau semuanya gagal, ulang sekali setelah jeda singkat.
  */
 async function scrapeTikTokCaption(videoUrl: string): Promise<string> {
   const scrapers: Array<[string, (u: string) => Promise<string>]> = [
     ["savetik", scrapeCaptionSavetik],
     ["tikwm", scrapeCaptionTikwm],
+    ["tiktok.com", scrapeCaptionTikTokPage],
   ];
   const errors: string[] = [];
 
@@ -349,28 +401,41 @@ async function scrapeProfileTikTokPage(username: string): Promise<TikTokProfile>
 }
 
 /**
- * Scrape #2 (cadangan) — tikwm.com. Tidak punya jumlah followers, jadi
- * followerCount diisi 0; dipakai hanya agar fitur tetap jalan saat
- * halaman TikTok disajikan WAF ke IP server.
+ * Scrape #2 (cadangan) — tikwm.com /api/user/info. Endpoint ini menyediakan
+ * statistik lengkap (followers, following, likes, jumlah video), dipakai
+ * hanya saat halaman TikTok disajikan WAF ke IP server.
  */
 async function scrapeProfileTikwm(username: string): Promise<TikTokProfile> {
-  const res = await fetchWithTimeout(`${TIKWM_USER_URL}?unique_id=${encodeURIComponent(username)}&count=1`, {
-    headers: { "user-agent": "Mozilla/5.0", accept: "application/json" },
-  });
+  const res = await fetchWithTimeout(
+    `${TIKWM_URL}user/info?unique_id=${encodeURIComponent(username)}`,
+    { headers: { "user-agent": "Mozilla/5.0", accept: "application/json" } },
+  );
   if (!res.ok) throw new Error(`tikwm HTTP ${res.status}`);
 
-  const json = (await res.json()) as TikwmUserResponse;
+  const json = (await res.json()) as TikwmUserResponse & {
+    data?: {
+      user?: { unique_id?: string; nickname?: string; signature?: string; avatar?: string };
+      stats?: {
+        follower_count?: number;
+        following_count?: number;
+        heart_count?: number;
+        video_count?: number;
+      };
+    };
+  };
   const u = json.data?.user;
-  const author = json.data?.videos?.[0]?.author;
-  const uniqueId = u?.unique_id || author?.unique_id;
-  if (json.code !== 0 || !uniqueId) throw new Error(json.msg || "tikwm: profil tidak ditemukan");
+  const s = json.data?.stats;
+  if (json.code !== 0 || !u?.unique_id) throw new Error(json.msg || "tikwm: profil tidak ditemukan");
 
   return {
-    username: uniqueId,
-    nickname: u?.nickname || author?.nickname || uniqueId,
-    avatarUrl: u?.avatar || author?.avatar || "",
-    bio: u?.signature ?? "",
-    followerCount: 0,
+    username: u.unique_id,
+    nickname: u.nickname || u.unique_id,
+    avatarUrl: u.avatar || "",
+    bio: u.signature ?? "",
+    followerCount: s?.follower_count ?? 0,
+    followingCount: s?.following_count,
+    heartCount: s?.heart_count,
+    videoCount: s?.video_count,
   };
 }
 
@@ -415,15 +480,33 @@ export async function fetchTikTokProfile(username: string): Promise<TikTokProfil
   );
 }
 
+/** Normalisasi teks untuk pencocokan: unicode gaya (𝟓𝐅) → ASCII + lowercase. */
+function normalizeMatchText(input: string): string {
+  return (input ?? "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[\u200b-\u200f\u2060\ufeff]/g, "")
+    .toLowerCase();
+}
+
+/** Ekstrak daftar hashtag (#xxx) dari caption yang sudah dinormalisasi. */
+export function extractHashtags(caption: string): string[] {
+  const plain = normalizeMatchText(caption);
+  const tags = [...plain.matchAll(/#([a-z0-9_.]{1,40})/g)].map((m) => m[1]);
+  return [...new Set(tags)];
+}
+
 /**
  * Cek apakah caption ("title") sebuah video TikTok mengandung hashtag
  * tertentu (tanpa tanda "#", perbandingan tidak case-sensitive), lewat
- * hasil scrape di atas (savetik.io → fallback tikwm.com).
+ * hasil scrape di atas (savetik.io → tikwm.com → halaman TikTok langsung).
+ * Teks dinormalisasi dulu supaya hashtag yang ditulis pakai huruf gaya
+ * unicode (𝟓𝐅𝐜𝐫𝐞𝐚𝐭𝐨𝐫 dll) tetap terdeteksi.
  */
 export async function verifyTikTokVideoHashtag(
   videoUrl: string,
   hashtag: string,
-): Promise<{ ok: boolean; caption: string }> {
+): Promise<{ ok: boolean; caption: string; hashtags: string[] }> {
   let parsed: URL;
   try {
     parsed = new URL(videoUrl);
@@ -441,7 +524,10 @@ export async function verifyTikTokVideoHashtag(
   const resolvedUrl = isShortLink ? await resolveTikTokUrl(parsed.toString()) : parsed.toString();
 
   const caption = await scrapeTikTokCaption(resolvedUrl);
-  const ok = caption.toLowerCase().includes(`#${hashtag.toLowerCase()}`);
+  const plain = normalizeMatchText(caption);
+  const wanted = normalizeMatchText(hashtag).replace(/^#/, "");
+  const hashtags = extractHashtags(caption);
+  const ok = hashtags.some((t) => t === wanted) || plain.includes(`#${wanted}`);
 
-  return { ok, caption };
+  return { ok, caption, hashtags };
 }
