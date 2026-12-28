@@ -19,7 +19,6 @@ import { SiteFooter } from "../components/SiteFooter";
 import { AnnouncementModal } from "../components/AnnouncementModal";
 import { MaintenanceGuard } from "../components/MaintenanceGuard";
 import { ParallaxBackground } from "../components/ParallaxBackground";
-import { RevealOnScroll } from "../components/RevealOnScroll";
 import { LanguageProvider } from "../lib/i18n";
 
 function NotFoundComponent() {
@@ -131,7 +130,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap",
       },
     ],
   }),
@@ -145,12 +144,6 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="id" suppressHydrationWarning>
       <head>
-        {/* Terapkan tema tersimpan sebelum halaman digambar supaya tidak berkedip. Default terang ala shikimori.cloud. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem('fivefail-theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}`,
-          }}
-        />
         <HeadContent />
       </head>
       <body>
@@ -198,7 +191,6 @@ function RootComponent() {
           <SiteFooter />
         </div>
         <AnnouncementModal />
-        <RevealOnScroll />
         <MaintenanceGuard />
       </LanguageProvider>
     </QueryClientProvider>
