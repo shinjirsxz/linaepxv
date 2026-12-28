@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
 import {
-  FAVICON_URL,
   SELECTION_HASHTAG,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -22,7 +21,6 @@ export function SiteFooter() {
       <div className="site-footer-inner">
         <div className="site-footer-about">
           <div className="site-brand">
-            <img src={FAVICON_URL} alt="" width={28} height={28} className="site-brand-logo" />
             <span className="site-brand-name">{SITE_NAME}</span>
           </div>
           <p>{SITE_DESCRIPTION}</p>
