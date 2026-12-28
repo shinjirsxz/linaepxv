@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 
 export type Lang = "id" | "en";
 
@@ -629,35 +629,17 @@ export type Dict = (typeof dictionaries)["id"];
 
 type I18nContextValue = {
   lang: Lang;
-  setLang: (lang: Lang) => void;
   t: Dict;
 };
 
 const I18nContext = createContext<I18nContextValue>({
   lang: "id",
-  setLang: () => {},
   t: dictionaries.id,
 });
 
-const STORAGE_KEY = "ff-lang";
-
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("id");
-
-  useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "en" || saved === "id") setLangState(saved);
-  }, []);
-
-  const setLang = (next: Lang) => {
-    setLangState(next);
-    try {
-      localStorage.setItem(STORAGE_KEY, next);
-    } catch {}
-  };
-
   return (
-    <I18nContext.Provider value={{ lang, setLang, t: dictionaries[lang] as Dict }}>
+    <I18nContext.Provider value={{ lang: "id", t: dictionaries.id as Dict }}>
       {children}
     </I18nContext.Provider>
   );
