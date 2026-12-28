@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck } from "lucide-react";
 import { HashtagSection } from "../components/TikTokSections";
-import { MemberDirectory } from "../components/MemberDirectory";
 import { TopLeaderboard } from "../components/TopLeaderboard";
 import { useI18n } from "../lib/i18n";
 import { seo, webPageLd, graph, organizationLd, websiteLd } from "../lib/seo";
@@ -79,9 +78,6 @@ function Index() {
 
       {/* ── Top 3 leaderboard absen ──────────────────────────── */}
       <TopLeaderboard />
-
-      {/* ── Anggota FIVEFAIL (direktori member + search) ──────── */}
-      <MemberDirectory />
 
       {/* ── Alur seleksi (7 langkah, sama dengan halaman /join) ─ */}
       <section className="mt-10">
