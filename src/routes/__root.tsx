@@ -43,9 +43,23 @@ function NotFoundComponent() {
 function ErrorComponent({ error }: { error: unknown; reset: () => void }) {
   const router = useRouter();
   console.error(error);
+  const message = error instanceof Error ? error.message : String(error);
+
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
+    // Chunk JS lama hilang setelah deploy baru: muat ulang penuh satu kali.
+    if (/dynamically imported module|module script failed|preload CSS/i.test(message)) {
+      try {
+        const key = "ff-reload:" + window.location.pathname;
+        if (Date.now() - Number(sessionStorage.getItem(key) ?? 0) > 30000) {
+          sessionStorage.setItem(key, String(Date.now()));
+          window.location.reload();
+        }
+      } catch {
+        // sessionStorage tidak tersedia: biarkan tombol "Muat ulang".
+      }
+    }
+  }, [error, message]);
 
   function handleTryAgain() {
     // Navigate back if possible, otherwise go home, avoids re-triggering
@@ -73,6 +87,7 @@ function ErrorComponent({ error }: { error: unknown; reset: () => void }) {
         <p className="mt-2 text-sm text-muted-foreground">
           Terjadi kesalahan. Kembali ke halaman sebelumnya atau ke beranda.
         </p>
+        <p className="mt-2 break-words font-mono text-xs text-muted-foreground">{message}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button onClick={handleReload} className="btn-primary">
             Muat ulang
@@ -119,7 +134,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:title", content: `${SITE_NAME} | ${SITE_TAGLINE}` },
       { name: "twitter:description", content: SITE_DESCRIPTION },
       { name: "twitter:image", content: OG_IMAGE_URL },
-      { name: "theme-color", content: "#ffffff" },
+      { name: "theme-color", content: "#000000" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
