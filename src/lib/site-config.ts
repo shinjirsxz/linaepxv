@@ -7,9 +7,9 @@ export const WA_URL_SELECTION = "https://chat.whatsapp.com/KOI5vyHlE9p5UU9shDt4H
  * berbeda per generasi karena tiap gen punya grup WA sendiri.
  */
 export const WA_URL_BY_GEN: Record<"Gen 1" | "Gen 2" | "Gen 3", string> = {
-  "Gen 1": "https://chat.whatsapp.com/FXLKx8b5QWK6bBgCptRDmI?s=cl&p=a&iam=2",
-  "Gen 2": "https://chat.whatsapp.com/HxYPx1jhVVXDrjHL2YMDmt?s=cl&p=a&iam=2",
-  "Gen 3": "https://chat.whatsapp.com/CO86TktXunUFoiwFIgj00k?s=cl&p=a&mlu=4&ilr=4",
+  "Gen 1": "https://chat.whatsapp.com/KEddP7Y5U24KC9lzo4MHEt?s=cl&p=a&iam=2",
+  "Gen 2": "https://chat.whatsapp.com/KM07rVDnmBKDNGaNAenCpL?s=cl&p=a&iam=2",
+  "Gen 3": "https://chat.whatsapp.com/LADOQeayeab8wWMCTqVThy?s=cl&p=a&iam=2",
 };
 
 export const GEN_MEMBER_COUNTS = [
