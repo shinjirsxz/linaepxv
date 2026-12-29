@@ -13,9 +13,9 @@ export const WA_URL_BY_GEN: Record<"Gen 1" | "Gen 2" | "Gen 3", string> = {
 };
 
 export const GEN_MEMBER_COUNTS = [
-  { gen: "Gen 1", count: 327 },
+  { gen: "Gen 1", count: 330 },
   { gen: "Gen 2", count: 97 },
-  { gen: "Gen 3", count: 133 },
+  { gen: "Gen 3", count: 146 },
 ];
 
 export const GEN_FOLLOWER_REQUIREMENTS = [
