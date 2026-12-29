@@ -47,7 +47,7 @@ const dictionaries = {
         },
       ],
       flowTitle: "Alur Seleksi",
-      flowDesc: "Tujuh langkah dari verifikasi sampai resmi jadi bagian marga (sama seperti di halaman Join).",
+      flowDesc: "Tujuh langkah dari verifikasi sampai resmi jadi bagian marga.",
       flowSteps: [
         { title: "Verifikasi Seleksi", desc: "Masuk grup WhatsApp seleksi lalu dapatkan kode OTP." },
         { title: "Syarat Join Five Fail", desc: "Baca & pahami syarat sebelum lanjut." },
