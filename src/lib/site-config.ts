@@ -20,7 +20,7 @@ export const GEN_MEMBER_COUNTS = [
 
 export const GEN_FOLLOWER_REQUIREMENTS = [
   { gen: "Gen 1", followers: 500 },
-  { gen: "Gen 2", followers: 0 },
+  { gen: "Gen 2", followers: 500 },
   { gen: "Gen 3", followers: 0 },
 ];
 
