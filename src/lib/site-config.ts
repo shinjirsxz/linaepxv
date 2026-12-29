@@ -1,6 +1,6 @@
 export const FAVICON_URL = "https://cdn.zass.in/EAlDjLOhD2.jpeg";
 
-export const WA_URL_SELECTION = "https://chat.whatsapp.com/KOI5vyHlE9p5UU9shDt4H2?s=cl&p=a&iam=2";
+export const WA_URL_SELECTION = "https://chat.whatsapp.com/GSSOd6AmeiE8576CXgsxCt?s=cl&p=a&iam=2";
 
 /**
  * Link grup WhatsApp tujuan setelah dinyatakan LOLOS seleksi,
