@@ -62,7 +62,7 @@ const dictionaries = {
     members: {
       title: "Anggota FIVEFAIL",
       desc: "Daftar anggota marga dengan data profil TikTok asli (nickname, avatar, bio, followers) yang diambil langsung dari TikTok.",
-      total: "574 kreator terdaftar",
+      total: "599 kreator terdaftar",
       showing: "Menampilkan {shown} dari {total} anggota",
       searchLabel: "Cari anggota",
       searchPlaceholder: "Cari username TikTok…",
