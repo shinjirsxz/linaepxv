@@ -1,7 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck } from "lucide-react";
-import { HashtagSection } from "../components/TikTokSections";
-import { TopLeaderboard } from "../components/TopLeaderboard";
+import { LazyOnVisible } from "../components/LazyOnVisible";
+
+// Section di bawah fold dimuat saat hampir terlihat, bukan di bundle awal.
+const loadTopLeaderboard = () =>
+  import("../components/TopLeaderboard").then((m) => ({ default: m.TopLeaderboard }));
+const loadHashtagSection = () =>
+  import("../components/TikTokSections").then((m) => ({ default: m.HashtagSection }));
 import { useI18n } from "../lib/i18n";
 import { seo, webPageLd, graph, organizationLd, websiteLd } from "../lib/seo";
 import { SITE_DESCRIPTION, GEN_MEMBER_COUNTS } from "../lib/site-config";
@@ -77,7 +82,7 @@ function Index() {
       </section>
 
       {/* ── Top 3 leaderboard absen ──────────────────────────── */}
-      <TopLeaderboard />
+      <LazyOnVisible load={loadTopLeaderboard} minHeight={320} />
 
       {/* ── Alur seleksi (7 langkah, sama dengan halaman /join) ─ */}
       <section className="mt-10">
@@ -128,7 +133,7 @@ function Index() {
       </section>
 
       {/* Hashtags (live via TikTok public API) */}
-      <HashtagSection />
+      <LazyOnVisible load={loadHashtagSection} minHeight={280} />
     </main>
   );
 }
