@@ -30,6 +30,7 @@ import {
   VISIT_COUNTER_WORKSPACE,
 } from "../lib/site-config";
 import { useI18n } from "../lib/i18n";
+import { join } from "../lib/i18n-join";
 import { detectCnTag, CN_TAGS } from "../lib/cn-check";
 import { hitVisitCounter, formatCompact } from "../lib/visit-counter";
 import { seo, webPageLd, breadcrumbLd, graph } from "../lib/seo";
@@ -144,7 +145,7 @@ function Field({
 
 function JoinPage() {
   const { t } = useI18n();
-  const j = t.join;
+  const j = join;
 
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
