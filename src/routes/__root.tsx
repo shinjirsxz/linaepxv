@@ -8,9 +8,14 @@ import {
   useRouter,
   useRouterState,
 } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useLayoutEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 
-import appCss from "../styles.css?url";
+// Tidak ada <link rel="stylesheet"> di head: CSS utama di-inline server
+// ke HTML sebagai <style> (lihat inlineCss di src/server.ts) supaya tidak
+// ada permintaan CSS render-blocking. Kalau link-nya tetap didaftarkan di
+// sini, client akan menambahkannya lagi setelah hydration dan file CSS
+// terunduh percuma. Mengimpor styles.css?inline dari sini juga jangan:
+// seluruh CSS akan ikut masuk bundle JS client.
 import archivoFont from "../assets/archivo-latin.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ogImagePath } from "../lib/og-pages";
@@ -144,7 +149,6 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#000000" },
     ],
     links: [
-      { rel: "stylesheet", href: appCss },
       { rel: "icon", href: FAVICON_URL, type: "image/jpeg" },
       { rel: "shortcut icon", href: FAVICON_URL, type: "image/jpeg" },
       { rel: "apple-touch-icon", href: FAVICON_URL },
@@ -205,6 +209,32 @@ function ScrollToTop() {
 function RootComponent() {
   // Animasi loading (SplashScreen) DIHAPUS total atas permintaan user,
   // website langsung tampil tanpa intro apa pun.
+  // Popup pengumuman & penjaga maintenance baru dipasang saat browser idle
+  // (atau maks 2,5 detik): keduanya tidak dibutuhkan untuk render/LCP, dan
+  // chunk-nya tidak perlu bersaing dengan muatan awal. Popup memang baru
+  // tampil 2,2 detik setelah komponennya terpasang, jadi totalnya sedikit
+  // lebih lambat dari sebelumnya; halaman maintenance untuk pengunjung baru
+  // tetap dijawab server (503), guard ini hanya untuk tab yang sudah terbuka.
+  const [showExtras, setShowExtras] = useState(false);
+  useEffect(() => {
+    let done = false;
+    const show = () => {
+      if (!done) {
+        done = true;
+        setShowExtras(true);
+      }
+    };
+    const timer = window.setTimeout(show, 2500);
+    const idle =
+      typeof window.requestIdleCallback === "function"
+        ? window.requestIdleCallback(show, { timeout: 2500 })
+        : undefined;
+    return () => {
+      done = true;
+      window.clearTimeout(timer);
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+    };
+  }, []);
 
   return (
       <LanguageProvider>
@@ -216,10 +246,12 @@ function RootComponent() {
           </div>
           <SiteFooter />
         </div>
-        <Suspense fallback={null}>
-          <AnnouncementModal />
-          <MaintenanceGuard />
-        </Suspense>
+        {showExtras && (
+          <Suspense fallback={null}>
+            <AnnouncementModal />
+            <MaintenanceGuard />
+          </Suspense>
+        )}
       </LanguageProvider>
   );
       }
