@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Loader2, ExternalLink } from "lucide-react";
-import { useI18n } from "../lib/i18n";
+import { tiktok } from "../lib/i18n-tiktok";
 import { fetchHashtagInfo, type HashtagInfo } from "../lib/tiktok-hashtag";
 import { formatNum } from "../lib/format-num";
 
@@ -14,7 +14,6 @@ const DEFAULT_TAGS = ["5fcreator"];
  * diambil server dan di-cache, jadi angka yang tampil adalah data asli.
  */
 export function HashtagSection() {
-  const { t } = useI18n();
   const [tags, setTags] = useState<HashtagInfo[]>(
     DEFAULT_TAGS.map((n) => ({ name: n, views: null, videos: null, desc: null })),
   );
@@ -44,8 +43,8 @@ export function HashtagSection() {
   return (
     <section className="mt-10">
       <div className="mb-6">
-        <h2 className="text-lg font-bold">{t.tiktok.hashtagTitle}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t.tiktok.hashtagDesc}</p>
+        <h2 className="text-lg font-bold">{tiktok.hashtagTitle}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">{tiktok.hashtagDesc}</p>
       </div>
 
       <div className="grid gap-4">
@@ -69,7 +68,7 @@ export function HashtagSection() {
                     formatNum(h.views)
                   )}
                 </p>
-                <p className="mt-1 text-sm text-muted-foreground">{t.tiktok.views}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{tiktok.views}</p>
               </div>
               <div>
                 <p className="font-display text-xl font-bold">
@@ -79,10 +78,10 @@ export function HashtagSection() {
                     formatNum(h.videos)
                   )}
                 </p>
-                <p className="mt-1 text-sm text-muted-foreground">{t.tiktok.videos}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{tiktok.videos}</p>
               </div>
             </div>
-            {h.error && <p className="mt-3 text-xs text-destructive">{t.tiktok[h.error]}</p>}
+            {h.error && <p className="mt-3 text-xs text-destructive">{tiktok[h.error]}</p>}
           </div>
         ))}
       </div>
