@@ -1,25 +1,32 @@
 import { SiteNav } from "../components/SiteNav";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
-  createRootRouteWithContext,
+  createRootRoute,
   HeadContent,
   Scripts,
   useRouter,
   useRouterState,
 } from "@tanstack/react-router";
-import { useEffect, useLayoutEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import archivoFont from "../assets/archivo-latin.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ogImagePath } from "../lib/og-pages";
 import { FAVICON_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "../lib/site-config";
 import { SiteFooter } from "../components/SiteFooter";
-import { AnnouncementModal } from "../components/AnnouncementModal";
-import { MaintenanceGuard } from "../components/MaintenanceGuard";
-import { ParallaxBackground } from "../components/ParallaxBackground";
 import { LanguageProvider } from "../lib/i18n";
+
+// Popup pengumuman & penjaga maintenance tidak dibutuhkan untuk render awal
+// (keduanya baru bekerja lewat effect di browser), jadi dimuat terpisah
+// setelah halaman tampil supaya tidak membebani bundle awal.
+const AnnouncementModal = lazy(() =>
+  import("../components/AnnouncementModal").then((m) => ({ default: m.AnnouncementModal })),
+);
+const MaintenanceGuard = lazy(() =>
+  import("../components/MaintenanceGuard").then((m) => ({ default: m.MaintenanceGuard })),
+);
 
 function NotFoundComponent() {
   return (
@@ -110,7 +117,7 @@ function ErrorComponent({ error }: { error: unknown; reset: () => void }) {
 // Fallback saja: tiap route meng-override lewat seo() dengan gambar sesuai halamannya.
 const OG_IMAGE_URL = `${SITE_URL}${ogImagePath("/")}`;
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -141,12 +148,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: FAVICON_URL, type: "image/jpeg" },
       { rel: "shortcut icon", href: FAVICON_URL, type: "image/jpeg" },
       { rel: "apple-touch-icon", href: FAVICON_URL },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      // Font Archivo di-host sendiri (lihat @font-face di styles.css) dan
+      // di-preload sejajar CSS: tidak ada lagi rantai render-blocking
+      // HTML → CSS Google Fonts → file woff2.
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap",
+        rel: "preload",
+        href: archivoFont,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
       },
+      // Manifes Agentic Resource Discovery (public/.well-known/ard.json)
+      // supaya registry/agen AI menemukan resource situs ini.
+      { rel: "ard", type: "application/json", href: `${SITE_URL}/.well-known/ard.json` },
     ],
   }),
   shellComponent: RootShell,
@@ -189,15 +203,12 @@ function ScrollToTop() {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
   // Animasi loading (SplashScreen) DIHAPUS total atas permintaan user,
   // website langsung tampil tanpa intro apa pun.
 
   return (
-    <QueryClientProvider client={queryClient}>
       <LanguageProvider>
         <ScrollToTop />
-        <ParallaxBackground />
         <div className="site-shell">
           <SiteNav />
           <div className="site-content">
@@ -205,9 +216,10 @@ function RootComponent() {
           </div>
           <SiteFooter />
         </div>
-        <AnnouncementModal />
-        <MaintenanceGuard />
+        <Suspense fallback={null}>
+          <AnnouncementModal />
+          <MaintenanceGuard />
+        </Suspense>
       </LanguageProvider>
-    </QueryClientProvider>
   );
       }
