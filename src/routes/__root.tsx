@@ -8,7 +8,13 @@ import {
   useRouter,
   useRouterState,
 } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useState,
+  type ComponentType,
+  type ReactNode,
+} from "react";
 
 // Tidak ada <link rel="stylesheet"> di head: CSS utama di-inline server
 // ke HTML sebagai <style> (lihat inlineCss di src/server.ts) supaya tidak
@@ -25,13 +31,8 @@ import { LanguageProvider } from "../lib/i18n";
 
 // Popup pengumuman & penjaga maintenance tidak dibutuhkan untuk render awal
 // (keduanya baru bekerja lewat effect di browser), jadi dimuat terpisah
-// setelah halaman tampil supaya tidak membebani bundle awal.
-const AnnouncementModal = lazy(() =>
-  import("../components/AnnouncementModal").then((m) => ({ default: m.AnnouncementModal })),
-);
-const MaintenanceGuard = lazy(() =>
-  import("../components/MaintenanceGuard").then((m) => ({ default: m.MaintenanceGuard })),
-);
+// setelah halaman tampil supaya tidak membebani bundle awal. Dimuat manual
+// lewat dynamic import + state, bukan React.lazy/Suspense.
 
 function NotFoundComponent() {
   return (
@@ -215,14 +216,28 @@ function RootComponent() {
   // tampil 2,2 detik setelah komponennya terpasang, jadi totalnya sedikit
   // lebih lambat dari sebelumnya; halaman maintenance untuk pengunjung baru
   // tetap dijawab server (503), guard ini hanya untuk tab yang sudah terbuka.
-  const [showExtras, setShowExtras] = useState(false);
+  const [Extras, setExtras] = useState<{
+    AnnouncementModal: ComponentType;
+    MaintenanceGuard: ComponentType;
+  } | null>(null);
   useEffect(() => {
     let done = false;
     const show = () => {
-      if (!done) {
-        done = true;
-        setShowExtras(true);
-      }
+      if (done) return;
+      done = true;
+      Promise.all([
+        import("../components/AnnouncementModal"),
+        import("../components/MaintenanceGuard"),
+      ])
+        .then(([a, m]) =>
+          setExtras({
+            AnnouncementModal: a.AnnouncementModal,
+            MaintenanceGuard: m.MaintenanceGuard,
+          }),
+        )
+        .catch(() => {
+          // Chunk gagal dimuat: halaman tetap berfungsi tanpa popup/guard.
+        });
     };
     const timer = window.setTimeout(show, 2500);
     const idle =
@@ -246,11 +261,11 @@ function RootComponent() {
           </div>
           <SiteFooter />
         </div>
-        {showExtras && (
-          <Suspense fallback={null}>
-            <AnnouncementModal />
-            <MaintenanceGuard />
-          </Suspense>
+        {Extras && (
+          <>
+            <Extras.AnnouncementModal />
+            <Extras.MaintenanceGuard />
+          </>
         )}
       </LanguageProvider>
   );
