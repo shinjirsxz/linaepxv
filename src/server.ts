@@ -58,11 +58,51 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 const STYLESHEET_LINK =
   /<link[^>]*rel="stylesheet"[^>]*href="[^"]*(?:assets\/styles-[^"]*|\/src\/styles\.css)[^"]*"[^>]*\/?>/;
 
-async function inlineCss(response: Response): Promise<Response> {
+/**
+ * Tunda hydration di halaman konten: HTML SSR sudah lengkap, jadi bundle
+ * JS awal (±120 KiB, isinya sebagian besar framework React/TanStack yang
+ * tidak semua tereksekusi saat halaman dibuka — itu sisa audit "unused
+ * JavaScript" ±52 KiB) baru dimuat saat pengunjung pertama kali scroll/
+ * sentuh/klik/ketik, atau setelah 10 detik kalau diam saja. Pengunjung
+ * yang cuma membaca lalu pergi tidak mengunduh JS sama sekali; tautan
+ * tetap bekerja sebagai navigasi biasa sebelum JS termuat.
+ *
+ * Konsekuensi yang disengaja: animasi, penghitung, section lazy
+ * (leaderboard/hashtag), dan popup pengumuman baru hidup setelah JS
+ * termuat — popup jadi muncul setelah interaksi pertama (atau ±10 detik
+ * + jeda popupnya). Halaman interaktif (/join, /leaderboard) TIDAK
+ * ditunda supaya form tidak balapan dengan hydration.
+ *
+ * Cara kerja: tag <script type="module" src="/assets/index-*.js"> diganti
+ * loader inline kecil, dan <link rel="modulepreload"> dibuang (kalau
+ * tidak, browser tetap mengunduh JS-nya duluan). Kalau pola script tidak
+ * ditemukan, HTML dikirim apa adanya.
+ */
+const DEFER_PATHS = new Set(["/", "/generations", "/panduan", "/faq", "/tentang", "/readme"]);
+const MODULE_SCRIPT = /<script type="module"[^>]*src="(\/assets\/index-[^"]+\.js)"[^>]*><\/script>/;
+const MODULE_PRELOAD = /<link rel="modulepreload"[^>]*\/?>/g;
+
+function deferHydration(html: string, pathname: string): string {
+  if (!DEFER_PATHS.has(pathname)) return html;
+  const match = html.match(MODULE_SCRIPT);
+  if (!match) return html;
+  const src = match[1];
+  const loader =
+    `<script>(function(){var done=false;function load(){if(done)return;done=true;` +
+    `evs.forEach(function(e){removeEventListener(e,load)});` +
+    `var s=document.createElement("script");s.type="module";s.src=${JSON.stringify(src)};` +
+    `document.body.appendChild(s);}` +
+    `var evs=["pointerdown","touchstart","keydown","scroll","wheel","focusin"];` +
+    `evs.forEach(function(e){addEventListener(e,load,{passive:true,once:true})});` +
+    `setTimeout(load,10000);})();</script>`;
+  return html.replace(MODULE_PRELOAD, "").replace(MODULE_SCRIPT, loader);
+}
+
+async function inlineCss(response: Response, pathname: string): Promise<Response> {
   if (response.status !== 200) return response;
   const contentType = response.headers.get("content-type") ?? "";
   if (!contentType.includes("text/html")) return response;
-  const html = await response.text();
+  const html = deferHydration(await response.text(), pathname);
   const css = appCss.replace(/<\/style/gi, "<\\/style");
   // Head root route tidak lagi mendaftarkan link stylesheet (supaya client
   // tidak menambahkannya lagi setelah hydration), jadi <style> disisipkan
@@ -113,7 +153,10 @@ export default {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await inlineCss(await normalizeCatastrophicSsrResponse(response));
+      return await inlineCss(
+        await normalizeCatastrophicSsrResponse(response),
+        new URL(request.url).pathname,
+      );
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
