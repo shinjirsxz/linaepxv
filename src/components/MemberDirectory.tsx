@@ -4,6 +4,9 @@ import { ExternalLink, Loader2, Search, ShieldCheck, Users, X } from "lucide-rea
 import { fetchPublicLeaderboard } from "../lib/absen-public";
 import { detectCnTag } from "../lib/cn-check";
 import { useI18n } from "../lib/i18n";
+import { members } from "../lib/i18n-members";
+import { tiktok } from "../lib/i18n-tiktok";
+import { admin } from "../lib/i18n-admin";
 import { fetchMemberTikTokData, type MemberTikTokEntry } from "../lib/member-tiktok";
 import { cleanName } from "../lib/rank-colors";
 import type { TikTokProfile } from "../lib/tiktok";
@@ -149,7 +152,7 @@ function TikTokProfilePopup({
       <button
         type="button"
         onClick={onClose}
-        aria-label={t.members.close}
+        aria-label={members.close}
         className="absolute top-3 right-3 grid h-8 w-8 place-items-center rounded-full border border-border bg-card hover:bg-secondary"
       >
         <X className="h-4 w-4" aria-hidden />
@@ -180,7 +183,7 @@ function TikTokProfilePopup({
               ? "var(--color-accent-foreground)"
               : "var(--color-muted-foreground)",
           }}
-          title={cnValid ? t.tiktok.memberDesc : t.tiktok.notMemberDesc}
+          title={cnValid ? tiktok.memberDesc : tiktok.notMemberDesc}
         >
           <span
             className="inline-block h-2 w-2 rounded-full"
@@ -190,44 +193,44 @@ function TikTokProfilePopup({
                 : "var(--color-muted-foreground)",
             }}
           />
-          {cnValid ? t.tiktok.member : t.tiktok.notMember}
+          {cnValid ? tiktok.member : tiktok.notMember}
         </span>
         {profile.verified && (
           <span className="ml-2 inline-flex items-center gap-1 text-xs font-bold">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
-            {t.admin.verified}
+            {admin.verified}
           </span>
         )}
       </p>
       {profile.bio && (
         <p className="mt-3 text-left text-sm whitespace-pre-line text-muted-foreground">
           <span className="mb-0.5 block text-xs font-bold text-foreground">
-            {t.members.bio}
+            {members.bio}
           </span>
           {profile.bio}
         </p>
       )}
       <dl className="mt-5 grid grid-cols-2 gap-3 text-left">
         <div className="rounded-xl border border-border bg-secondary/50 p-3">
-          <dt className="text-xs text-muted-foreground">{t.tiktok.followers}</dt>
+          <dt className="text-xs text-muted-foreground">{tiktok.followers}</dt>
           <dd className="mt-0.5 font-display text-lg font-bold">
             {formatNum(profile.followerCount)}
           </dd>
         </div>
         <div className="rounded-xl border border-border bg-secondary/50 p-3">
-          <dt className="text-xs text-muted-foreground">{t.tiktok.following}</dt>
+          <dt className="text-xs text-muted-foreground">{tiktok.following}</dt>
           <dd className="mt-0.5 font-display text-lg font-bold">
             {formatNum(profile.followingCount)}
           </dd>
         </div>
         <div className="rounded-xl border border-border bg-secondary/50 p-3">
-          <dt className="text-xs text-muted-foreground">{t.tiktok.likes}</dt>
+          <dt className="text-xs text-muted-foreground">{tiktok.likes}</dt>
           <dd className="mt-0.5 font-display text-lg font-bold">
             {formatNum(profile.heartCount)}
           </dd>
         </div>
         <div className="rounded-xl border border-border bg-secondary/50 p-3">
-          <dt className="text-xs text-muted-foreground">{t.tiktok.videosLabel}</dt>
+          <dt className="text-xs text-muted-foreground">{tiktok.videosLabel}</dt>
           <dd className="mt-0.5 font-display text-lg font-bold">
             {formatNum(profile.videoCount)}
           </dd>
@@ -239,7 +242,7 @@ function TikTokProfilePopup({
         rel="noopener"
         className="btn-primary mt-5 flex w-full items-center justify-center gap-2"
       >
-        {t.members.openProfile}
+        {members.openProfile}
         <ExternalLink className="h-4 w-4" aria-hidden />
       </a>
     </div>
@@ -320,7 +323,7 @@ export function MemberDirectory() {
   const runLookup = async (raw: string) => {
     const username = raw.trim().replace(/^@/, "");
     if (!/^[a-zA-Z0-9._]{2,24}$/.test(username)) {
-      setLookup({ state: "error", message: t.members.lookupInvalid });
+      setLookup({ state: "error", message: members.lookupInvalid });
       return;
     }
     const seq = ++lookupSeq.current;
@@ -333,7 +336,7 @@ export function MemberDirectory() {
       if (lookupSeq.current !== seq) return;
       setLookup({
         state: "error",
-        message: err instanceof Error ? err.message : t.tiktok.searchFail,
+        message: err instanceof Error ? err.message : tiktok.searchFail,
       });
     }
   };
@@ -386,11 +389,11 @@ export function MemberDirectory() {
     lookup.state === "done" ? lookup.result.profile : null;
 
   return (
-    <section className="mt-10" aria-label={t.members.title}>
+    <section className="mt-10" aria-label={members.title}>
       <div className="section-head">
-        <span className="section-kicker">{t.members.title}</span>
-        <h2 className="font-display text-xl font-bold md:text-2xl">{t.members.total}</h2>
-        <p>{t.members.desc}</p>
+        <span className="section-kicker">{members.title}</span>
+        <h2 className="font-display text-xl font-bold md:text-2xl">{members.total}</h2>
+        <p>{members.desc}</p>
       </div>
 
       {/* Search username TikTok, memfilter daftar secara live + lookup profil TikTok saat di-submit */}
@@ -400,32 +403,32 @@ export function MemberDirectory() {
       >
         <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
         <label htmlFor="member-search" className="sr-only">
-          {t.members.searchLabel}
+          {members.searchLabel}
         </label>
         <input
           id="member-search"
           type="search"
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
-          placeholder={t.members.searchPlaceholder}
+          placeholder={members.searchPlaceholder}
           className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
         />
         <button type="submit" disabled={lookup.state === "loading"} className="btn-primary shrink-0 text-xs">
           {lookup.state === "loading" ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
           ) : (
-            t.members.lookupButton
+            members.lookupButton
           )}
         </button>
       </form>
       <p className="mx-auto mt-2 max-w-md text-center text-xs text-muted-foreground">
-        {t.members.lookupHint}
+        {members.lookupHint}
       </p>
 
       {lookup.state === "loading" && (
         <p className="mt-4 text-center text-sm text-muted-foreground">
           <Loader2 className="mr-2 inline h-4 w-4 animate-spin" aria-hidden />
-          {t.members.lookupSearching}
+          {members.lookupSearching}
         </p>
       )}
 
@@ -437,7 +440,7 @@ export function MemberDirectory() {
       {lookup.state === "done" && lookupProfile && (
         <div className="relative mx-auto mt-6 w-full max-w-2xl">
           <p className="mb-2 text-center text-xs font-bold tracking-widest text-muted-foreground uppercase">
-            {t.members.lookupResult}
+            {members.lookupResult}
           </p>
           <button
             type="button"
@@ -473,10 +476,10 @@ export function MemberDirectory() {
                       : "var(--color-muted-foreground)",
                   }}
                 >
-                  {lookup.result.cn.valid ? t.tiktok.member : t.tiktok.notMember}
+                  {lookup.result.cn.valid ? tiktok.member : tiktok.notMember}
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  {formatNum(lookupProfile.followerCount)} {t.tiktok.followers}
+                  {formatNum(lookupProfile.followerCount)} {tiktok.followers}
                 </span>
               </span>
             </span>
@@ -484,7 +487,7 @@ export function MemberDirectory() {
           <button
             type="button"
             onClick={() => setLookup({ state: "idle" })}
-            aria-label={t.members.close}
+            aria-label={members.close}
             className="absolute top-5 right-2 grid h-7 w-7 place-items-center rounded-full border border-border bg-card hover:bg-secondary"
           >
             <X className="h-3.5 w-3.5" aria-hidden />
@@ -494,18 +497,18 @@ export function MemberDirectory() {
 
       <p className="mt-4 text-center text-sm text-muted-foreground">
         {hasRoster
-          ? t.members.showing
+          ? members.showing
               .replace("{shown}", String(rosterShown.length))
               .replace("{total}", String(roster?.length ?? 0))
           : all === null && !failed
-            ? t.members.loading
-            : t.members.showing
+            ? members.loading
+            : members.showing
                 .replace("{shown}", String(shown.length))
                 .replace("{total}", String(all?.length ?? 0))}
       </p>
 
       {!hasRoster && all === null && !failed && (
-        <div className="mt-6 grid animate-pulse grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" role="status" aria-label={t.members.loading}>
+        <div className="mt-6 grid animate-pulse grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" role="status" aria-label={members.loading}>
           {Array.from({ length: 8 }).map((_, i) => (
             <div key={i} className="glass-card flex flex-col items-center gap-2 p-4">
               <div className="h-12 w-12 rounded-full bg-secondary" />
@@ -519,9 +522,9 @@ export function MemberDirectory() {
       {!hasRoster && failed && all === null && (
         <div className="mt-6 py-4 text-center">
           <Users className="mx-auto h-6 w-6 text-muted-foreground" aria-hidden />
-          <p className="mt-2 font-semibold">{t.members.loadFail}</p>
+          <p className="mt-2 font-semibold">{members.loadFail}</p>
           <button type="button" onClick={retry} className="btn-ghost mt-3">
-            {t.members.retry}
+            {members.retry}
           </button>
         </div>
       )}
@@ -529,15 +532,15 @@ export function MemberDirectory() {
       {!hasRoster && all !== null && all.length === 0 && (
         <div className="mt-6 py-4 text-center">
           <Users className="mx-auto h-6 w-6 text-muted-foreground" aria-hidden />
-          <p className="mt-2 font-semibold">{t.members.empty}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{t.members.emptyDesc}</p>
+          <p className="mt-2 font-semibold">{members.empty}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{members.emptyDesc}</p>
         </div>
       )}
 
       {!hasRoster && all !== null && all.length > 0 && shown.length === 0 && (
         <div className="mt-6 py-4 text-center">
           <Search className="mx-auto h-6 w-6 text-muted-foreground" aria-hidden />
-          <p className="mt-2 font-semibold">{t.members.noResults}</p>
+          <p className="mt-2 font-semibold">{members.noResults}</p>
         </div>
       )}
 
@@ -576,11 +579,11 @@ export function MemberDirectory() {
                       }
                     >
                       {e.profile.verified ? "✓ " : ""}
-                      {formatNum(e.profile.followerCount)} {t.tiktok.followers}
+                      {formatNum(e.profile.followerCount)} {tiktok.followers}
                     </span>
                   </>
                 ) : (
-                  <span className="text-xs text-destructive">{t.members.loadFail}</span>
+                  <span className="text-xs text-destructive">{members.loadFail}</span>
                 )}
               </button>
             </li>
@@ -604,7 +607,7 @@ export function MemberDirectory() {
                   {m.tag}
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  {t.members.absenCount.replace("{n}", String(m.total))}
+                  {members.absenCount.replace("{n}", String(m.total))}
                 </span>
               </button>
             </li>
@@ -628,7 +631,7 @@ export function MemberDirectory() {
         >
           <button
             type="button"
-            aria-label={t.members.close}
+            aria-label={members.close}
             onClick={() => setSelected(null)}
             className="absolute inset-0 cursor-default bg-black/70"
           />
@@ -637,14 +640,14 @@ export function MemberDirectory() {
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                aria-label={t.members.close}
+                aria-label={members.close}
                 className="absolute top-3 right-3 grid h-8 w-8 place-items-center rounded-full border border-border bg-card hover:bg-secondary"
               >
                 <X className="h-4 w-4" aria-hidden />
               </button>
               <h3 className="mt-4 truncate text-base font-bold">@{selected.entry.username}</h3>
               <p className="mt-3 font-mono text-sm text-destructive">
-                {selected.entry.error || t.members.loadFail}
+                {selected.entry.error || members.loadFail}
               </p>
             </div>
           ) : selected.kind === "roster" && selected.entry.profile ? (
@@ -658,7 +661,7 @@ export function MemberDirectory() {
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                aria-label={t.members.close}
+                aria-label={members.close}
                 className="absolute top-3 right-3 grid h-8 w-8 place-items-center rounded-full border border-border bg-card hover:bg-secondary"
               >
                 <X className="h-4 w-4" aria-hidden />
@@ -680,19 +683,19 @@ export function MemberDirectory() {
               </p>
               <dl className="mt-5 grid grid-cols-2 gap-3 text-left">
                 <div className="rounded-xl border border-border bg-secondary/50 p-3">
-                  <dt className="text-xs text-muted-foreground">{t.members.rank}</dt>
+                  <dt className="text-xs text-muted-foreground">{members.rank}</dt>
                   <dd className="mt-0.5 font-display text-lg font-bold">#{selected.member.rank}</dd>
                 </div>
                 <div className="rounded-xl border border-border bg-secondary/50 p-3">
-                  <dt className="text-xs text-muted-foreground">{t.members.totalAbsen}</dt>
+                  <dt className="text-xs text-muted-foreground">{members.totalAbsen}</dt>
                   <dd className="mt-0.5 font-display text-lg font-bold">{selected.member.total}x</dd>
                 </div>
                 <div className="rounded-xl border border-border bg-secondary/50 p-3">
-                  <dt className="text-xs text-muted-foreground">{t.members.streak}</dt>
+                  <dt className="text-xs text-muted-foreground">{members.streak}</dt>
                   <dd className="mt-0.5 font-display text-lg font-bold">{selected.member.streak}</dd>
                 </div>
                 <div className="rounded-xl border border-border bg-secondary/50 p-3">
-                  <dt className="text-xs text-muted-foreground">{t.members.lastAbsen}</dt>
+                  <dt className="text-xs text-muted-foreground">{members.lastAbsen}</dt>
                   <dd className="mt-0.5 text-sm font-bold">{formatLastDate(selected.member.lastDate, lang)}</dd>
                 </div>
               </dl>
