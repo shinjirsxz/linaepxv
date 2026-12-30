@@ -11,7 +11,11 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
-    // Semua halaman masuk satu bundle: pindah halaman tidak lagi mengambil file JS terpisah.
-    router: { codeSplittingOptions: { defaultBehavior: [] } },
+    // Code splitting per route AKTIF (default TanStack Router): beranda hanya
+    // memuat JS beranda, halaman lain dimuat saat dibuka. Sebelumnya
+    // codeSplittingOptions defaultBehavior: [] memaksa semua halaman masuk
+    // satu bundle index (492 KB) sehingga audit "unused JavaScript" ~75 KiB.
+    // Chunk lama yang hilang setelah deploy sudah ditangani ErrorComponent
+    // di src/routes/__root.tsx (muat ulang penuh satu kali).
   },
 });
