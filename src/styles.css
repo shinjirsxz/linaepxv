@@ -1,6 +1,31 @@
 @import "tailwindcss" source(none);
-@source "../src";
-@import "tw-animate-css";
+/* Sumber class Tailwind dibatasi ke kode yang benar-benar dipakai aplikasi.
+   src/components/ui/* (46 komponen shadcn) tidak diimpor route/komponen mana
+   pun, jadi utility-nya tidak perlu masuk CSS. tw-animate-css juga dilepas:
+   animate-in/out hanya dipakai komponen ui tersebut (animate-spin/pulse
+   adalah bawaan Tailwind). Kalau nanti memakai komponen ui lagi, tambahkan
+   @source untuk file itu dan impor tw-animate-css kembali. */
+@source "../src/routes";
+@source "../src/components/*.tsx";
+@source "../src/lib";
+@source "../src/hooks";
+
+/* Archivo variable (sumbu weight 400-900 saja, subset latin), di-host sendiri
+   supaya tidak ada rantai render-blocking ke Google Fonts dan file-nya jauh
+   lebih kecil daripada versi sumbu wdth+wght (34,9 KB vs 88,8 KiB) — lebar
+   yang dipakai situs hanya font-stretch: 100%. Lisensi OFL: src/assets/Archivo-OFL.txt.
+   File yang sama di-preload dari src/routes/__root.tsx. */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("./assets/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 @custom-variant dark (&:is(.dark *));
 
@@ -1351,3 +1376,27 @@ html { color-scheme: dark; }
 .st-bars span { background: #737373; }
 .step-num { color: var(--ink-soft); }
 .home-mono .step-num { background: none; color: var(--ink-soft); }
+
+/* ══ Perbaikan audit aksesibilitas (30 Des 2026) ══
+   Kontras: --destructive lama #c62828 di atas latar hitam hanya 3,74:1
+   (teks kecil butuh ≥4,5:1) — pesan "Gagal memuat" di kartu hashtag dan
+   teks error lain gagal audit. #ff8a80 = 9,2:1 di atas hitam; teks di
+   atas latar destructive jadi hitam supaya tetap ≥4,5:1 dua arah. */
+:root {
+  --destructive: #ff8a80;
+  --destructive-foreground: #000000;
+}
+
+/* Target sentuh: tautan footer sebelumnya setinggi teksnya saja (±18px)
+   dengan jarak ±5px — gagal audit target sentuh. Sekarang tiap tautan
+   minimal 48px dan selebar kolomnya, teks tetap rata kiri di tengah. */
+.site-footer-list { gap: 0; }
+.site-footer-list a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding-block: .5rem;
+}
+/* Kelas yang sama di navigasi HP: tombol ikon dan bottom-nav minimal 44-48px. */
+.ff-iconbtn { min-width: 44px; height: 44px; }
+.ff-bottom a { min-height: 48px; align-content: center; }
