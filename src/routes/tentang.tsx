@@ -1,6 +1,7 @@
 import { DocPage } from "../components/DocPage";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useI18n } from "../lib/i18n";
+import { readme } from "../lib/i18n-readme";
 import { seo, webPageLd, breadcrumbLd, graph } from "../lib/seo";
 
 export const Route = createFileRoute("/tentang")({
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/tentang")({
 
 function TentangPage() {
   const { t } = useI18n();
-  const r = t.readme;
+  const r = readme;
 
   return (
     <DocPage
