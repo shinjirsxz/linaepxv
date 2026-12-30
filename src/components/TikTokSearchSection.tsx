@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Loader2, Search, ExternalLink } from "lucide-react";
-import { useI18n } from "../lib/i18n";
+import { tiktok } from "../lib/i18n-tiktok";
 import { formatNum } from "../lib/format-num";
 import { lookupTikTokProfile } from "../lib/tiktok-lookup";
 
@@ -54,7 +54,6 @@ function detectMember(u: TikTokUser): boolean {
 }
 
 export function TikTokSearchSection() {
-  const { t } = useI18n();
   const [q, setQ] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -83,7 +82,7 @@ export function TikTokSearchSection() {
         verified: p.verified,
       });
     } catch (err) {
-      setError(err instanceof Error && err.message ? err.message : t.tiktok.searchFail);
+      setError(err instanceof Error && err.message ? err.message : tiktok.searchFail);
     } finally {
       setLoading(false);
     }
@@ -93,18 +92,18 @@ export function TikTokSearchSection() {
 
   const stats = user
     ? [
-        { label: t.tiktok.followers, value: user.follower_count },
-        { label: t.tiktok.following, value: user.following_count },
-        { label: t.tiktok.likes, value: user.heart_count },
-        { label: t.tiktok.videosLabel, value: user.video_count },
+        { label: tiktok.followers, value: user.follower_count },
+        { label: tiktok.following, value: user.following_count },
+        { label: tiktok.likes, value: user.heart_count },
+        { label: tiktok.videosLabel, value: user.video_count },
       ]
     : [];
 
   return (
     <section className="mt-10">
       <div className="mb-6">
-        <h2 className="text-lg font-bold">{t.tiktok.searchTitle}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t.tiktok.searchDesc}</p>
+        <h2 className="text-lg font-bold">{tiktok.searchTitle}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">{tiktok.searchDesc}</p>
       </div>
 
       <form
@@ -118,11 +117,11 @@ export function TikTokSearchSection() {
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder={t.tiktok.searchPlaceholder}
+          placeholder={tiktok.searchPlaceholder}
           className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-muted-foreground"
         />
         <button type="submit" disabled={loading} className="btn-primary shrink-0 text-sm">
-          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : t.tiktok.searchBtn}
+          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : tiktok.searchBtn}
         </button>
       </form>
 
@@ -178,7 +177,7 @@ export function TikTokSearchSection() {
                     ? "var(--color-accent-foreground)"
                     : "var(--color-muted-foreground)",
                 }}
-                title={isMember ? t.tiktok.memberDesc : t.tiktok.notMemberDesc}
+                title={isMember ? tiktok.memberDesc : tiktok.notMemberDesc}
               >
                 <span
                   className="inline-block h-2 w-2 rounded-full"
@@ -188,7 +187,7 @@ export function TikTokSearchSection() {
                       : "var(--color-muted-foreground)",
                   }}
                 />
-                {isMember ? t.tiktok.member : t.tiktok.notMember}
+                {isMember ? tiktok.member : tiktok.notMember}
               </div>
 
               {user.signature && (
