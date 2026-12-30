@@ -4,6 +4,7 @@ import { AnimatedCounter } from "../components/AnimatedCounter";
 import { WordReveal } from "../components/WordReveal";
 import { GEN_MEMBER_COUNTS, GEN_RULES } from "../lib/site-config";
 import { useI18n } from "../lib/i18n";
+import { gens } from "../lib/i18n-gens";
 import { seo, webPageLd, breadcrumbLd, graph } from "../lib/seo";
 
 export const Route = createFileRoute("/generations")({
@@ -52,9 +53,9 @@ function GenPage() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-6">
       <WordReveal as="h1" className="font-display text-xl font-bold tracking-tight md:text-2xl">
-        {t.gens.title}
+        {gens.title}
       </WordReveal>
-      <p className="mt-2 text-muted-foreground">{t.gens.desc}</p>
+      <p className="mt-2 text-muted-foreground">{gens.desc}</p>
 
       <div className="mt-6 grid gap-3 md:grid-cols-3">
         {genData.map((g, i) => (
@@ -73,9 +74,9 @@ function GenPage() {
             />
             <h2 className="mt-4 text-base font-bold">Five Fail {g.title}</h2>
             <p className="text-accent-soft mt-1 text-xs ">
-              {t.gens.items[i]?.subtitle}
+              {gens.items[i]?.subtitle}
             </p>
-            <p className="mt-3 flex-1 text-sm text-muted-foreground">{t.gens.items[i]?.body}</p>
+            <p className="mt-3 flex-1 text-sm text-muted-foreground">{gens.items[i]?.body}</p>
             <p className="font-display mt-4 text-xl font-bold">
               <AnimatedCounter value={g.count} />
               <span className="font-sans text-sm font-normal text-muted-foreground">
