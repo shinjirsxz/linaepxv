@@ -1451,3 +1451,40 @@ body {
 .ff-doc section ol { list-style: decimal; padding-left: 1.3rem; }
 .ff-doc-cta { margin-top: 1.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); text-align: center; }
 .ff-doc-cta p { margin: .35rem 0 1rem; color: var(--ink-soft); }
+
+/* ══ Kolam koi pixel art ══ */
+.koi-pond { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+  image-rendering: pixelated; }
+body { background: transparent; } /* warna latar dipegang <html>, supaya koi terlihat */
+
+/* ══ Tombol tema ══ */
+.ff-theme-btn { margin-left: auto; cursor: pointer; }
+.ff-theme-btn + .ff-menu-btn { margin-left: 0; }
+.ff-theme-btn .icon-sun, html.dark .ff-theme-btn .icon-moon { display: none; }
+html.dark .ff-theme-btn .icon-sun { display: block; }
+
+/* ══ Mode gelap ══ */
+html.dark {
+  color-scheme: dark;
+  --ink: #eef2ff; --ink-soft: #aab4d0; --line: #26304d; --border-1: #26304d;
+  --text-1: #eef2ff; --text-2: #aab4d0; --text-3: #8f9ab8;
+  --surface: #131a30; --surface-2: #131a30; --surface-3: #1c2542; --page-bg: #080d1c;
+  --background: #080d1c; --black-1: #10172b; --black-2: #10172b; --card: #10172b; --card-solid: #10172b; --popover: #10172b;
+  --glass-bg: #10172b; --glass-bg-strong: #131a30;
+  --brand: #22d3ee; --brand-hover: #67e8f9; --brand-subtle: #0f2f45; --brand-border: #1d6078;
+  --primary: #22d3ee; --primary-foreground: #06121f; --ring: #22d3ee;
+  --btn-bg: #eef2ff; --btn-bg-hover: #cfd8f5; --btn-fg: #101426;
+  --secondary: #131a30; --muted: #131a30; --muted-foreground: #aab4d0;
+  --accent: #172f48; --accent-foreground: #eef2ff; --input: #26304d;
+}
+html.dark :is(.ff-top, .ff-bottom, .ff-drawer) {
+  background: rgb(16 23 43 / .9); border-color: var(--line); box-shadow: 0 10px 32px rgb(0 0 0 / .4); }
+html.dark .lq-blob { background: linear-gradient(120deg, rgb(34 211 238 / .25), rgb(244 114 182 / .22));
+  border-color: var(--line); box-shadow: none; }
+html.dark :is(.home-mono .ff-hero, .hero-dark, .home-mono .hero-dark, .about-banner) {
+  background: linear-gradient(140deg, rgb(16 23 43 / .9), rgb(15 47 69 / .75) 55%, rgb(52 25 48 / .8));
+  border-color: var(--line); }
+html.dark :is(.home-mono .ff-stats div, .home-mono .step-item, .ff-why dl > div, .ff-faq details, .m-card) {
+  background: var(--card); }
+html.dark .hero-art img { border-color: var(--line); }
+@media (min-width: 768px) { .ff-theme-btn { margin-left: 0; } }
