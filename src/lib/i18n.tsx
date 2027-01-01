@@ -18,7 +18,6 @@ const dictionaries = {
       readme: "Tentang",
       join: "Join",
       leaderboard: "Leaderboard",
-      guide: "Panduan",
       faq: "FAQ",
       menu: "Menu",
     },

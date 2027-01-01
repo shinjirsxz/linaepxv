@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Home, Layers, UserPlus, Trophy, Menu, X, BookOpen, Info, CircleHelp } from "lucide-react";
+import { Home, Layers, UserPlus, Trophy, Menu, X, Info, CircleHelp } from "lucide-react";
 import { useI18n } from "../lib/i18n";
 import { SITE_NAME } from "../lib/site-config";
 
@@ -56,7 +56,6 @@ export function SiteNav() {
     { to: "/leaderboard", label: t.nav.leaderboard, Icon: Trophy },
   ] as const;
   const info = [
-    { to: "/panduan", label: t.nav.guide, Icon: BookOpen },
     { to: "/tentang", label: t.nav.readme, Icon: Info },
     { to: "/faq", label: t.nav.faq, Icon: CircleHelp },
   ] as const;

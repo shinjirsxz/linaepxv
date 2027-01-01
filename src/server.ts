@@ -78,7 +78,7 @@ const STYLESHEET_LINK =
  * tidak, browser tetap mengunduh JS-nya duluan). Kalau pola script tidak
  * ditemukan, HTML dikirim apa adanya.
  */
-const DEFER_PATHS = new Set(["/", "/generations", "/panduan", "/faq", "/tentang", "/readme"]);
+const DEFER_PATHS = new Set(["/", "/generations", "/faq", "/tentang", "/readme"]);
 const MODULE_SCRIPT = /<script type="module"[^>]*src="(\/assets\/index-[^"]+\.js)"[^>]*><\/script>/;
 const MODULE_PRELOAD = /<link rel="modulepreload"[^>]*\/?>/g;
 

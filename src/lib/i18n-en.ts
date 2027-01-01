@@ -15,7 +15,6 @@ export const en = {
     readme: "About",
     join: "Join",
     leaderboard: "Leaderboard",
-    guide: "Guide",
     faq: "FAQ",
     menu: "Menu",
   },

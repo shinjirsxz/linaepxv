@@ -32,7 +32,6 @@ export function SiteFooter() {
             <li><Link to="/">{t.nav.home}</Link></li>
             <li><Link to="/generations">{t.nav.generations}</Link></li>
             <li><Link to="/leaderboard">{t.nav.leaderboard}</Link></li>
-            <li><Link to="/panduan">{t.nav.guide}</Link></li>
             <li><Link to="/tentang">{t.nav.readme}</Link></li>
             <li><Link to="/faq">{t.nav.faq}</Link></li>
           </ul>

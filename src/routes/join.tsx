@@ -96,12 +96,6 @@ function JoinPage() {
 
       <div className="mt-6 text-center">
         <Link
-          to="/panduan"
-          className="mb-2 block text-sm font-semibold text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
-        >
-          Bingung? Lihat panduan bergabung
-        </Link>
-        <Link
           to="/tentang"
           className="text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
         >

@@ -26,7 +26,6 @@ function FaqPage() {
   return (
     <DocPage title={r.faqTitle} intro={r.faqTeaserDesc} sections={r.faqs.map((f) => ({ title: f.q, body: <p>{f.a}</p> }))}>
       <div className="flex flex-wrap justify-center gap-3 pt-4">
-        <Link to="/panduan" className="btn-ghost">{t.nav.guide}</Link>
         <Link to="/join" className="btn-primary">{t.common.joinNow}</Link>
       </div>
     </DocPage>

@@ -21,13 +21,6 @@
     "subtitle": "Masuk lewat grup seleksi"
   },
   {
-    "path": "/panduan",
-    "slug": "panduan",
-    "badge": "Panduan Bergabung",
-    "title": "Cara Gabung\nFive Fail",
-    "subtitle": "Dari halaman Join sampai masuk grup WhatsApp"
-  },
-  {
     "path": "/tentang",
     "slug": "readme",
     "badge": "Tentang Kami",

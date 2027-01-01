@@ -61,7 +61,6 @@ function Index() {
           <p>{t.home.heroDesc}</p>
           <div className="ff-hero-actions">
             <Link to="/join" className="btn-primary">{t.common.joinNow}</Link>
-            <Link to="/panduan" className="btn-ghost">Baca panduan</Link>
           </div>
         </div>
       </section>
@@ -150,9 +149,6 @@ function Index() {
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link to="/join" className="btn-primary">
               {t.common.joinNow}
-            </Link>
-            <Link to="/panduan" className="btn-ghost">
-              Baca panduan
             </Link>
           </div>
         </div>

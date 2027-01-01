@@ -15,7 +15,6 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GenerationsRouteImport } from './routes/generations'
 import { Route as JoinRouteImport } from './routes/join'
 import { Route as LeaderboardRouteImport } from './routes/leaderboard'
-import { Route as PanduanRouteImport } from './routes/panduan'
 import { Route as ReadmeRouteImport } from './routes/readme'
 import { Route as TentangRouteImport } from './routes/tentang'
 import { Route as ApiAbsenLeaderboardRouteImport } from './routes/api/absen/leaderboard'
@@ -50,11 +49,6 @@ const LeaderboardRoute = LeaderboardRouteImport.update({
   path: '/leaderboard',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PanduanRoute = PanduanRouteImport.update({
-  id: '/panduan',
-  path: '/panduan',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ReadmeRoute = ReadmeRouteImport.update({
   id: '/readme',
   path: '/readme',
@@ -78,7 +72,6 @@ export interface FileRoutesByFullPath {
   '/generations': typeof GenerationsRoute
   '/join': typeof JoinRoute
   '/leaderboard': typeof LeaderboardRoute
-  '/panduan': typeof PanduanRoute
   '/readme': typeof ReadmeRoute
   '/tentang': typeof TentangRoute
   '/api/absen/leaderboard': typeof ApiAbsenLeaderboardRoute
@@ -90,7 +83,6 @@ export interface FileRoutesByTo {
   '/generations': typeof GenerationsRoute
   '/join': typeof JoinRoute
   '/leaderboard': typeof LeaderboardRoute
-  '/panduan': typeof PanduanRoute
   '/readme': typeof ReadmeRoute
   '/tentang': typeof TentangRoute
   '/api/absen/leaderboard': typeof ApiAbsenLeaderboardRoute
@@ -103,7 +95,6 @@ export interface FileRoutesById {
   '/generations': typeof GenerationsRoute
   '/join': typeof JoinRoute
   '/leaderboard': typeof LeaderboardRoute
-  '/panduan': typeof PanduanRoute
   '/readme': typeof ReadmeRoute
   '/tentang': typeof TentangRoute
   '/api/absen/leaderboard': typeof ApiAbsenLeaderboardRoute
@@ -117,7 +108,6 @@ export interface FileRouteTypes {
     | '/generations'
     | '/join'
     | '/leaderboard'
-    | '/panduan'
     | '/readme'
     | '/tentang'
     | '/api/absen/leaderboard'
@@ -129,7 +119,6 @@ export interface FileRouteTypes {
     | '/generations'
     | '/join'
     | '/leaderboard'
-    | '/panduan'
     | '/readme'
     | '/tentang'
     | '/api/absen/leaderboard'
@@ -141,7 +130,6 @@ export interface FileRouteTypes {
     | '/generations'
     | '/join'
     | '/leaderboard'
-    | '/panduan'
     | '/readme'
     | '/tentang'
     | '/api/absen/leaderboard'
@@ -154,7 +142,6 @@ export interface RootRouteChildren {
   GenerationsRoute: typeof GenerationsRoute
   JoinRoute: typeof JoinRoute
   LeaderboardRoute: typeof LeaderboardRoute
-  PanduanRoute: typeof PanduanRoute
   ReadmeRoute: typeof ReadmeRoute
   TentangRoute: typeof TentangRoute
   ApiAbsenLeaderboardRoute: typeof ApiAbsenLeaderboardRoute
@@ -204,13 +191,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LeaderboardRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/panduan': {
-      id: '/panduan'
-      path: '/panduan'
-      fullPath: '/panduan'
-      preLoaderRoute: typeof PanduanRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/readme': {
       id: '/readme'
       path: '/readme'
@@ -242,7 +222,6 @@ const rootRouteChildren: RootRouteChildren = {
   GenerationsRoute: GenerationsRoute,
   JoinRoute: JoinRoute,
   LeaderboardRoute: LeaderboardRoute,
-  PanduanRoute: PanduanRoute,
   ReadmeRoute: ReadmeRoute,
   TentangRoute: TentangRoute,
   ApiAbsenLeaderboardRoute: ApiAbsenLeaderboardRoute,
