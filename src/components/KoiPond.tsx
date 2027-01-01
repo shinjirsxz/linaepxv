@@ -4,15 +4,13 @@ import { useEffect, useRef } from "react";
 const PX = 3; // 1 piksel seni = 3px layar (perbesar = makin kotak-kotak)
 const SEG = 24; // jumlah ruas badan
 const GAP = 2.7; // jarak antar ruas pada ukuran penuh
-const SIZE = 1; // perbesar/perkecil ikan (mis. 1.3)
+const SIZE = 1.35; // ikan besar ala docs.slvf67.xyz (panjang ±270px di desktop)
 // setengah lebar badan dari moncong sampai pangkal ekor
 const WIDTH = [3, 5.6, 7.4, 8.8, 9.7, 10.3, 10.6, 10.5, 10.2, 9.7, 9.1, 8.4, 7.6, 6.8, 6, 5.2, 4.5, 3.8, 3.3, 2.8, 2.5, 2.3, 2.2, 2.1];
-const WATER_EVERY = 14; // detik: jarak antar kemunculan air
-const WATER_FOR = 7; // detik: lama air tampil
-
+// Badan putih bercak warna + outline hitam, ala docs.slvf67.xyz.
 const COLORS = [
-  { body: "#d92b2f", light: "#f4544a", dark: "#8f0d16", patch: "#fff3e8", shade: "#e8cfc0", fin: "#ff9d8f" }, // merah
-  { body: "#2a62d6", light: "#4c8df0", dark: "#14286e", patch: "#eaf4ff", shade: "#bcd3ee", fin: "#93c4ff" }, // biru
+  { body: "#fdfdfd", light: "#f4544a", dark: "#14161c", patch: "#d92b2f", patchDark: "#a31621", shade: "#dfe3ea", fin: "#ffb3ab" }, // putih-merah
+  { body: "#fdfdfd", light: "#4c8df0", dark: "#14161c", patch: "#2456d6", patchDark: "#173a8f", shade: "#dbe4f5", fin: "#a9c8ff" }, // putih-biru
 ];
 
 type Pt = { x: number; y: number };
@@ -32,7 +30,7 @@ export function KoiPond() {
     const resize = () => {
       W = canvas.width = Math.ceil(window.innerWidth / PX);
       H = canvas.height = Math.ceil(window.innerHeight / PX);
-      k0 = SIZE * Math.min(1, Math.max(0.65, window.innerWidth / 900));
+      k0 = SIZE * Math.min(1, Math.max(0.42, window.innerWidth / 900));
     };
     resize();
 
@@ -66,8 +64,19 @@ export function KoiPond() {
     let now = 0;
 
     const onClick = (e: MouseEvent) => {
-      const p = { x: e.clientX / PX, y: e.clientY / PX };
       if (e.detail === 0) return; // klik dari keyboard
+      // Klik navbar/sidebar (dan elemen interaktif lain: tautan, tombol,
+      // kolom isian, popup) tidak memanggil ikan — ikan hanya datang
+      // kalau area halaman biasa yang diklik.
+      const el = e.target instanceof Element ? e.target : null;
+      if (
+        el?.closest(
+          ".ff-top, .ff-bottom, .ff-drawer, .ff-overlay, header, nav, aside, a, button, input, textarea, select, label, [role='button'], .ann-backdrop",
+        )
+      ) {
+        return;
+      }
+      const p = { x: e.clientX / PX, y: e.clientY / PX };
       lure = { ...p, until: now + 4 };
       ripples.push({ ...p, born: now }, { ...p, born: now + 0.25 });
     };
@@ -146,13 +155,13 @@ export function KoiPond() {
           if (!shadow) {
             const c = f.c;
             const n = Math.sin(u * 17 + f.phase0) + Math.sin(v * 3.1 + u * 9 + f.phase0 * 2) + Math.sin(u * 31 - v * 5) * 0.4;
-            const white = n > 0.75;
-            color = white ? c.patch : c.body;
+            const colored = n > 0.35; // bercak warna besar di badan putih
+            color = colored ? c.patch : c.body;
             const row = Math.floor(u * 22);
             const scale = u > 0.2 && Math.abs(v) < 0.8 && (u * 22) % 1 < 0.3 && Math.floor(v * 4 + (row % 2) * 0.5) % 2 === 0;
-            if (scale) color = white ? c.shade : c.dark;
-            if (!white && !scale && v > -0.45 && v < -0.1) color = c.light; // kilau punggung
-            if (Math.abs(v) > 0.76) color = white ? c.shade : c.dark; // sisi bulat
+            if (scale) color = colored ? c.patchDark : c.shade;
+            if (colored && !scale && v > -0.45 && v < -0.1) color = c.light; // kilau punggung
+            if (Math.abs(v) > 0.86) color = c.dark; // outline hitam
           }
           ctx.fillStyle = color;
           ctx.fillRect(x, y, 1, 1);
@@ -176,7 +185,7 @@ export function KoiPond() {
         ctx.globalAlpha = 0.72;
         poly([root, ...edge], f.c.fin);
         ctx.globalAlpha = 0.9;
-        ctx.fillStyle = f.c.patch;
+        ctx.fillStyle = f.c.shade;
         for (const e of edge) {
           for (let t = 0.25; t < 1; t += 0.07) {
             ctx.fillRect(Math.round(root.x + (e.x - root.x) * t), Math.round(root.y + (e.y - root.y) * t), 1, 1);
@@ -185,10 +194,10 @@ export function KoiPond() {
         ctx.globalAlpha = 1;
       };
 
-      ctx.globalAlpha = 0.16;
-      ctx.translate(6, 9);
+      ctx.globalAlpha = 0.12;
+      ctx.translate(3, 4);
       drawBody(f, true);
-      ctx.translate(-6, -9);
+      ctx.translate(-3, -4);
       ctx.globalAlpha = 1;
       const flap = Math.sin(f.phase) * 3;
       for (const d of [-1, 1]) {
@@ -201,7 +210,7 @@ export function KoiPond() {
       fin(at(end - 1, 0, 0), [at(end, -8, -10 + w), at(end, -18, -14 + w), at(end, -20, -8 + w), at(end, -11, w * 0.7), at(end, -20, 8 + w), at(end, -18, 14 + w), at(end, -8, 10 + w)]);
       drawBody(f, false);
       // sirip punggung
-      poly([at(8, 0, 0), at(11, 0, 2.5), at(16, 0, 0.8), at(17, 0, 0), at(12, 0, 0)], f.c.dark);
+      poly([at(8, 0, 0), at(11, 0, 2.5), at(16, 0, 0.8), at(17, 0, 0), at(12, 0, 0)], f.c.patchDark);
       // kumis, insang, dan mata
       for (const d of [-1, 1]) {
         ctx.fillStyle = f.c.dark;
@@ -222,41 +231,10 @@ export function KoiPond() {
       }
     };
 
-    const drawWater = (alpha: number, dark: boolean) => {
-      ctx.globalAlpha = alpha * (dark ? 0.16 : 0.22);
-      ctx.fillStyle = dark ? "#0e4a6e" : "#7dd3fc";
-      ctx.fillRect(0, 0, W, H);
-      // riak bergelombang
-      ctx.globalAlpha = alpha * 0.7;
-      ctx.fillStyle = dark ? "#38bdf8" : "#0ea5e9";
-      for (let row = 0, y = 8; y < H; y += 22, row++) {
-        const shift = ((now * (row % 2 ? 7 : -7)) % 46) + (row % 2) * 23;
-        for (let x = shift - 46; x < W + 46; x += 46) {
-          const bob = Math.round(Math.sin(now * 2 + row + x / 40) * 2);
-          const X = Math.round(x);
-          ctx.fillRect(X, y + bob, 4, 1);
-          ctx.fillRect(X + 4, y + bob - 1, 6, 1);
-          ctx.fillRect(X + 10, y + bob, 4, 1);
-        }
-      }
-      // gelembung naik
-      for (let n = 0; n < 18; n++) {
-        const x = Math.round((n * 97) % W);
-        const y = Math.round(H - ((now * (9 + (n % 5) * 3) + n * 53) % (H + 10)));
-        ctx.fillRect(x, y - 1, 2, 1);
-        ctx.fillRect(x, y + 2, 2, 1);
-        ctx.fillRect(x - 1, y, 1, 2);
-        ctx.fillRect(x + 2, y, 1, 2);
-      }
-      ctx.globalAlpha = 1;
-    };
 
     const render = (dt: number) => {
       const dark = document.documentElement.classList.contains("dark");
       ctx.clearRect(0, 0, W, H);
-      // air muncul halus setiap beberapa detik
-      const t = (now + WATER_EVERY - 3) % WATER_EVERY;
-      if (t < WATER_FOR) drawWater(Math.min(1, t, WATER_FOR - t), dark);
       ripples = ripples.filter((r) => now - r.born < 1.4);
       for (const r of ripples) {
         const age = now - r.born;
