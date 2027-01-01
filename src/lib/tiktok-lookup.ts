@@ -11,7 +11,7 @@ import { fetchTikTokProfile, type TikTokProfile } from "./tiktok";
  *
  * Dipanggil dari browser lewat server function — scraping TikTok TIDAK
  * pernah jalan di client, hanya di server, memakai `fetchTikTokProfile`
- * yang sama dengan alur seleksi (`POST /api/selection/tiktok-profile`).
+ * yang sama dengan aturan CN marga (lib/cn-check.ts).
  *
  * Kenapa endpoint ini ada: repo TIDAK punya daftar username TikTok
  * member yang tersimpan (tabel `absen_users` hanya berisi nama WhatsApp,
