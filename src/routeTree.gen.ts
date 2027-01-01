@@ -17,10 +17,8 @@ import { Route as JoinRouteImport } from './routes/join'
 import { Route as LeaderboardRouteImport } from './routes/leaderboard'
 import { Route as PanduanRouteImport } from './routes/panduan'
 import { Route as ReadmeRouteImport } from './routes/readme'
-import { Route as SystemRouteImport } from './routes/system'
 import { Route as TentangRouteImport } from './routes/tentang'
 import { Route as ApiAbsenLeaderboardRouteImport } from './routes/api/absen/leaderboard'
-import { Route as ApiSelectionActionRouteImport } from './routes/api/selection/$action'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -62,11 +60,6 @@ const ReadmeRoute = ReadmeRouteImport.update({
   path: '/readme',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SystemRoute = SystemRouteImport.update({
-  id: '/system',
-  path: '/system',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TentangRoute = TentangRouteImport.update({
   id: '/tentang',
   path: '/tentang',
@@ -75,11 +68,6 @@ const TentangRoute = TentangRouteImport.update({
 const ApiAbsenLeaderboardRoute = ApiAbsenLeaderboardRouteImport.update({
   id: '/api/absen/leaderboard',
   path: '/api/absen/leaderboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiSelectionActionRoute = ApiSelectionActionRouteImport.update({
-  id: '/api/selection/$action',
-  path: '/api/selection/$action',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -92,10 +80,8 @@ export interface FileRoutesByFullPath {
   '/leaderboard': typeof LeaderboardRoute
   '/panduan': typeof PanduanRoute
   '/readme': typeof ReadmeRoute
-  '/system': typeof SystemRoute
   '/tentang': typeof TentangRoute
   '/api/absen/leaderboard': typeof ApiAbsenLeaderboardRoute
-  '/api/selection/$action': typeof ApiSelectionActionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -106,10 +92,8 @@ export interface FileRoutesByTo {
   '/leaderboard': typeof LeaderboardRoute
   '/panduan': typeof PanduanRoute
   '/readme': typeof ReadmeRoute
-  '/system': typeof SystemRoute
   '/tentang': typeof TentangRoute
   '/api/absen/leaderboard': typeof ApiAbsenLeaderboardRoute
-  '/api/selection/$action': typeof ApiSelectionActionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -121,10 +105,8 @@ export interface FileRoutesById {
   '/leaderboard': typeof LeaderboardRoute
   '/panduan': typeof PanduanRoute
   '/readme': typeof ReadmeRoute
-  '/system': typeof SystemRoute
   '/tentang': typeof TentangRoute
   '/api/absen/leaderboard': typeof ApiAbsenLeaderboardRoute
-  '/api/selection/$action': typeof ApiSelectionActionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -137,10 +119,8 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/panduan'
     | '/readme'
-    | '/system'
     | '/tentang'
     | '/api/absen/leaderboard'
-    | '/api/selection/$action'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -151,10 +131,8 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/panduan'
     | '/readme'
-    | '/system'
     | '/tentang'
     | '/api/absen/leaderboard'
-    | '/api/selection/$action'
   id:
     | '__root__'
     | '/'
@@ -165,10 +143,8 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/panduan'
     | '/readme'
-    | '/system'
     | '/tentang'
     | '/api/absen/leaderboard'
-    | '/api/selection/$action'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -180,10 +156,8 @@ export interface RootRouteChildren {
   LeaderboardRoute: typeof LeaderboardRoute
   PanduanRoute: typeof PanduanRoute
   ReadmeRoute: typeof ReadmeRoute
-  SystemRoute: typeof SystemRoute
   TentangRoute: typeof TentangRoute
   ApiAbsenLeaderboardRoute: typeof ApiAbsenLeaderboardRoute
-  ApiSelectionActionRoute: typeof ApiSelectionActionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -244,13 +218,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReadmeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/system': {
-      id: '/system'
-      path: '/system'
-      fullPath: '/system'
-      preLoaderRoute: typeof SystemRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/tentang': {
       id: '/tentang'
       path: '/tentang'
@@ -265,13 +232,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAbsenLeaderboardRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/selection/$action': {
-      id: '/api/selection/$action'
-      path: '/api/selection/$action'
-      fullPath: '/api/selection/$action'
-      preLoaderRoute: typeof ApiSelectionActionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -284,10 +244,8 @@ const rootRouteChildren: RootRouteChildren = {
   LeaderboardRoute: LeaderboardRoute,
   PanduanRoute: PanduanRoute,
   ReadmeRoute: ReadmeRoute,
-  SystemRoute: SystemRoute,
   TentangRoute: TentangRoute,
   ApiAbsenLeaderboardRoute: ApiAbsenLeaderboardRoute,
-  ApiSelectionActionRoute: ApiSelectionActionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

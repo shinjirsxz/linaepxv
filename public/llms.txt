@@ -7,7 +7,7 @@ Five Fail menaungi kreator preset, AMV, L2D, edit video, serta kreator konten an
 ## Halaman utama
 
 - [Beranda](https://fivepail.my.id/): Ringkasan Five Fail, statistik member tiap generasi, alur seleksi, dan leaderboard teratas.
-- [Panduan](https://fivepail.my.id/panduan): Cara gabung Five Fail, syarat seleksi, hashtag wajib, dan langkah verifikasi.
+- [Panduan](https://fivepail.my.id/panduan): Cara gabung Five Fail, link grup, hashtag, dan langkah bergabung.
 - [Generasi](https://fivepail.my.id/generations): Daftar Gen 1, Gen 2, dan Gen 3 beserta fokus konten dan syarat follower masing-masing.
 - [Join](https://fivepail.my.id/join): Pendaftaran seleksi terbuka untuk calon member.
 - [Leaderboard](https://fivepail.my.id/leaderboard): Peringkat absen anggota berdasarkan total absen dan streak.

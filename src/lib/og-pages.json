@@ -18,14 +18,14 @@
     "slug": "join",
     "badge": "Open Recruitment",
     "title": "Gabung ke\nFive Fail",
-    "subtitle": "Seleksi ID + OTP dan verifikasi akun TikTok"
+    "subtitle": "Masuk lewat grup seleksi"
   },
   {
     "path": "/panduan",
     "slug": "panduan",
-    "badge": "Panduan Seleksi",
-    "title": "Cara Lolos Seleksi\nFive Fail",
-    "subtitle": "Dari minta OTP sampai masuk grup WhatsApp"
+    "badge": "Panduan Bergabung",
+    "title": "Cara Gabung\nFive Fail",
+    "subtitle": "Dari halaman Join sampai masuk grup WhatsApp"
   },
   {
     "path": "/tentang",

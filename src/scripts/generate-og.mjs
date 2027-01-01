@@ -20,7 +20,7 @@ const EXTRA = {
   home: { member: 519, generasi: 3, is_open: true },
   generations: { gen_1: 326, gen_2: 90, gen_3: 103 },
   join: { is_open: true, hashtag: "#5fcreator" },
-  panduan: { otp_berlaku: "5 menit", hashtag: "#5fcreator" },
+  panduan: { langkah: 4, hashtag: "#5fcreator" },
   readme: { type: "marga", platform: "TikTok" },
   faq: { type: "faq", platform: "TikTok" },
   leaderboard: { perintah: ".absen", live: true },
