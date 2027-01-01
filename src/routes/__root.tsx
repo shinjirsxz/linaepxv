@@ -27,6 +27,7 @@ import archivoFont from "../assets/archivo-latin.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ogImagePath } from "../lib/og-pages";
 import { FAVICON_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "../lib/site-config";
+import { KoiPond } from "../components/KoiPond";
 import { SiteFooter } from "../components/SiteFooter";
 import { LanguageProvider } from "../lib/i18n";
 
@@ -180,6 +181,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="id" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
         {children}
@@ -188,6 +190,15 @@ function RootShell({ children }: { children: ReactNode }) {
     </html>
   );
 }
+
+// Dijalankan sebelum halaman tampil (anti kedip) dan tetap bekerja walau
+// hydration ditunda (lihat deferHydration di src/server.ts).
+const THEME_SCRIPT = `(function(){var d=document.documentElement;
+function set(v){d.classList.toggle("dark",v);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=v?"#080d1c":"#ffffff"}
+var s=null;try{s=localStorage.getItem("theme")}catch(e){}
+set(s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches);
+document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest("[data-theme-toggle]"))return;
+var v=!d.classList.contains("dark");set(v);try{localStorage.setItem("theme",v?"dark":"light")}catch(e){}})})();`;
 
 // useLayoutEffect di server memunculkan warning → pakai useEffect saat SSR
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -256,6 +267,7 @@ function RootComponent() {
       <LanguageProvider>
         <MotionConfig reducedMotion="user">
         <ScrollToTop />
+        <KoiPond />
         <div className="site-shell">
           <SiteNav />
           <div className="site-content">
