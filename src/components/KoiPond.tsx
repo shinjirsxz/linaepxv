@@ -213,15 +213,12 @@ export function KoiPond() {
           const p = at(4, -t * 5, d * (9 - t * t * 4));
           ctx.fillRect(Math.round(p.x), Math.round(p.y), 1, 1);
         }
+        // Mata kecil hitam polos 2x2 (tanpa putih mata & kilau, dulu 4x4 krem).
         const e = at(2, 0, d * 5);
         const x = Math.round(e.x);
         const y = Math.round(e.y);
-        ctx.fillStyle = "#fff3c4";
-        ctx.fillRect(x - 1, y - 1, 4, 4);
-        ctx.fillStyle = "#0b0b12";
+        ctx.fillStyle = "#000000";
         ctx.fillRect(x, y, 2, 2);
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(x, y, 1, 1);
       }
     };
 
