@@ -1,13 +1,67 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Home, Layers, UserPlus, Trophy, Menu, X, BookOpen, Info, CircleHelp } from "lucide-react";
 import { useI18n } from "../lib/i18n";
 import { SITE_NAME } from "../lib/site-config";
 
+/* Gelembung kaca yang meluncur ke menu aktif, lalu "mengenyal" seperti cairan. */
+function useLiquidBlob(pathname: string) {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const nav = ref.current;
+    const blob = nav?.querySelector<HTMLElement>(".lq-blob");
+    if (!nav || !blob) return;
+    const place = () => {
+      const a = nav.querySelector<HTMLElement>("a.is-active");
+      blob.style.opacity = a && a.offsetWidth ? "1" : "0";
+      if (!a) return;
+      blob.style.width = `${a.offsetWidth}px`;
+      blob.style.height = `${a.offsetHeight}px`;
+      blob.style.translate = `${a.offsetLeft}px ${a.offsetTop}px`;
+    };
+    place();
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      blob.animate?.(
+        [{ scale: "1 1" }, { scale: "1.35 .72" }, { scale: ".9 1.12" }, { scale: "1 1" }],
+        { duration: 520, easing: "ease-out" },
+      );
+    }
+    const ro = new ResizeObserver(place);
+    ro.observe(nav);
+    return () => ro.disconnect();
+  }, [pathname]);
+  return ref;
+}
+
+/* Riak kaca di titik sentuh untuk menu dan tombol. */
+function useLiquidRipple() {
+  useEffect(() => {
+    const onDown = (e: PointerEvent) => {
+      const el = (e.target as Element).closest<HTMLElement>(
+        ".ff-top a, .ff-bottom a, .ff-drawer a, .ff-iconbtn, .btn-primary, .btn-ghost",
+      );
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const dot = document.createElement("span");
+      dot.className = "lq-ripple";
+      dot.style.left = `${e.clientX - r.left}px`;
+      dot.style.top = `${e.clientY - r.top}px`;
+      el.appendChild(dot);
+      window.setTimeout(() => dot.remove(), 650);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, []);
+}
+
 export function SiteNav() {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  const topRef = useLiquidBlob(pathname);
+  const dockRef = useLiquidBlob(pathname);
+  useLiquidRipple();
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -35,7 +89,8 @@ export function SiteNav() {
         <Link to="/" className="ff-brand">
           {SITE_NAME}
         </Link>
-        <nav className="ff-nav-desktop" aria-label="Menu utama">
+        <nav ref={topRef} className="ff-nav-desktop" aria-label="Menu utama">
+          <span className="lq-blob" aria-hidden />
           {[...main, ...info].map(({ to, label, Icon }) => (
             <Link key={to} to={to} className={pathname === to ? "is-active" : ""}>
               <Icon size={15} /> {label}
@@ -69,7 +124,8 @@ export function SiteNav() {
         </div>
       )}
 
-      <nav className="ff-bottom">
+      <nav ref={dockRef} className="ff-bottom">
+        <span className="lq-blob" aria-hidden />
         {main.map(({ to, label, Icon }) => (
           <Link key={to} to={to} className={pathname === to ? "is-active" : ""}>
             <Icon size={18} />
