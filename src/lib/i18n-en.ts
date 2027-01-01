@@ -225,7 +225,7 @@ export const en = {
       },
       {
         title: "Hashtag & Branding",
-        desc: "Consistently use #5fcreator and #5ffamily on every post to keep the clan's engagement growing.",
+        desc: "Consistently use #5fcreator and #fivefailcreator on every post to keep the clan's engagement growing.",
       },
       {
         title: "Cross-Gen Collaboration",

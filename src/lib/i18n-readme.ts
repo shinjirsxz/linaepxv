@@ -29,7 +29,7 @@ export const readme = {
     { title: "Creator Preset", desc: "Bikin preset Alight Motion, CapCut, dan lain-lain buat semua orang." },
     { title: "Creator Anime", desc: "Produksi konten edit anime, AMV, manga edit, dan lyric edit.\nCek kualitas dulu sebelum publish biar feed marga konsisten." },
     { title: "Editor Senior", desc: "Mentor buat member baru. Bantu review hasil edit, kasih masukan teknis, dan jaga kualitas karya marga." },
-    { title: "Hashtag & Branding", desc: "Konsisten pakai *#5fcreator* dan *#5ffamily* tiap posting biar engagement marga terus naik." },
+    { title: "Hashtag & Branding", desc: "Konsisten pakai *#5fcreator* dan *#fivefailcreator* tiap posting biar engagement marga terus naik." },
     { title: "Kolaborasi Antar-Gen", desc: "Project bareng lintas generasi: collab edit, mass post, dan event tema bulanan." },
     { title: "Open Recruitment", desc: "Selalu buka buat member baru lewat grup seleksi." },
   ],
