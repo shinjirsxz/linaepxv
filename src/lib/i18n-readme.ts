@@ -48,7 +48,7 @@ export const readme = {
     },
     {
       title: "Open Recruitment",
-      desc: "Selalu buka untuk member baru lewat jalur seleksi maupun jalur langsung.",
+      desc: "Selalu buka untuk member baru lewat grup seleksi.",
     },
   ],
   rulesTitle: "Aturan Singkat",
@@ -75,12 +75,12 @@ export const readme = {
       a: "Gen 1 khusus creator preset, AMV, L2D, dan edit video dengan minimal 500 followers. Gen 2 khusus creator konten anime, manga, manhwa, dan manhua tanpa syarat followers. Gen 3 sama seperti Gen 1 tapi bebas followers, cocok untuk yang baru mulai.",
     },
     {
-      q: "Bagaimana AI menentukan generasi saya?",
-      a: "Saat kamu submit link video di step 4, AI membaca caption video secara otomatis. Kalau caption mengandung kata kunci anime/manga (misalnya 'One Piece', 'anime edit', 'manhwa', dll) maka kamu masuk Gen 2. Kalau mengandung kata kunci preset/AMV/edit, kamu masuk Gen 1 atau Gen 3 tergantung jumlah followers.",
+      q: "Bagaimana generasi saya ditentukan?",
+      a: "Dari jenis konten dan jumlah followers. Creator anime/manga masuk Gen 2. Creator preset/AMV/edit masuk Gen 1 (500+ followers) atau Gen 3 (di bawah 500 followers).",
     },
     {
       q: "Apakah wajib seleksi untuk semua gen?",
-      a: "Gen 1 dan Gen 3 wajib seleksi lewat wizard di halaman /join. Gen 2 bisa langsung bergabung tanpa seleksi ketat, cukup ikuti jalur langsung.",
+      a: "Ya. Semua generasi masuk lewat grup seleksi. Linknya ada di halaman Join.",
     },
     {
       q: "Apa saja syarat seleksi?",
@@ -92,7 +92,7 @@ export const readme = {
     },
     {
       q: "Berapa lama proses seleksinya?",
-      a: "Proses di website berlangsung otomatis dalam hitungan menit. Setelah lolos, kamu punya batas waktu 5 menit untuk langsung join grup WhatsApp.",
+      a: "Tergantung antrean dan admin yang sedang aktif. Ikuti arahan di grup seleksi.",
     },
     {
       q: "Saya creator anime tapi punya 1.000 followers, masuk Gen berapa?",
