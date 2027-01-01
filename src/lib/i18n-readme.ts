@@ -82,9 +82,9 @@ export const readme = {
             "Dilihat dari 2 hal: jenis konten + jumlah followers.",
             {
               ul: [
-                "Konten anime / manga / manhwa / manhua + maksimal 500 followers = *Gen 2*",
-                "Konten preset / AMV / edit + 500 followers ke atas = *Gen 1*",
-                "Konten preset / AMV / edit + di bawah 500 followers = *Gen 3*",
+                "Konten anime - manga - manhwa - manhua + maksimal 500 followers = *Gen 2*",
+                "Konten preset - AMV - edit + 500 followers ke atas = *Gen 1*",
+                "Konten preset - AMV - edit + di bawah 500 followers = *Gen 3*",
               ],
             },
           ],
