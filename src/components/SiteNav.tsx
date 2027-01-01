@@ -38,16 +38,20 @@ function useLiquidRipple() {
   useEffect(() => {
     const onDown = (e: PointerEvent) => {
       const el = (e.target as Element).closest<HTMLElement>(
-        ".ff-top a, .ff-bottom a, .ff-drawer a, .ff-iconbtn, .btn-primary, .btn-ghost",
+        'a, button, summary, [role="tab"], .gen-card, .step-item, .rk-row-top, .rk-row-solid, .rk-row-flat',
       );
-      if (!el) return;
-      const r = el.getBoundingClientRect();
+      if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const dot = document.createElement("span");
       dot.className = "lq-ripple";
-      dot.style.left = `${e.clientX - r.left}px`;
-      dot.style.top = `${e.clientY - r.top}px`;
-      el.appendChild(dot);
+      dot.style.left = `${e.clientX}px`;
+      dot.style.top = `${e.clientY}px`;
+      document.body.appendChild(dot);
       window.setTimeout(() => dot.remove(), 650);
+      const s = el.offsetWidth > 240 ? 0.975 : 0.92;
+      el.animate?.([{ scale: "1" }, { scale: String(s) }, { scale: "1.02" }, { scale: "1" }], {
+        duration: 420,
+        easing: "ease-out",
+      });
     };
     document.addEventListener("pointerdown", onDown);
     return () => document.removeEventListener("pointerdown", onDown);
