@@ -40,11 +40,13 @@ function config() {
   return { url: url.replace(/\/$/, ""), key };
 }
 
-export async function getLeaderboard(limit = 500): Promise<LeaderboardEntry[]> {
+/** `since` (YYYY-MM-DD, WIB): hanya member yang absen terakhirnya pada/sesudah tanggal itu. */
+export async function getLeaderboard(limit = 500, since?: string): Promise<LeaderboardEntry[]> {
   const { url, key } = config();
   const query =
     "select=name,avatar_url,total,streak,last_date" +
     "&total=gt.0" +
+    (since ? `&last_date=gte.${since}` : "") +
     "&order=total.desc,last_date.desc.nullslast,updated_at.asc" +
     `&limit=${Math.min(Math.max(limit, 1), 1000)}`;
 
