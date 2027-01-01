@@ -10,18 +10,12 @@ export const readme = {
   intro:
     "Five Fail adalah marga editor & kreator anime di TikTok. Tempat ngumpul untuk belajar, kolaborasi project, dan mendapatkan teman baru.",
   visionTitle: "Visi",
-  vision: "Menyatukan para konten creator untuk berkembang dan berkarya bersama hingga memiliki nama. Saling dukung, saling belajar, dan tetap solid lintas generasi.",
+  vision: "Menyatukan para konten creator untuk berkembang dan berkarya bersama hingga memiliki nama.",
   benefitsTitle: "Keuntungan",
   benefits: [
-    { title: "Teman", desc: "Kenal dan akrab dengan sesama creator, jadi punya tempat ngobrol dan saling dukung." },
-    { title: "Pengalaman", desc: "Berkarya bersama hingga memiliki nama, sambil belajar dari para senior." },
-    { title: "Pacar, mungkin?", desc: "Tidak dijamin, tapi siapa yang tahu akan mendapatkannya di situ." },
-    { title: "Preset Gratis", desc: "Dapat preset dan resource buatan member tanpa bayar." },
-    { title: "Ilmu Editing", desc: "Bisa tanya-tanya dan minta masukan supaya hasil editmu makin bagus." },
-    { title: "Partner Collab", desc: "Ada teman buat collab edit, mass post, dan project bareng." },
-    { title: "Nama Dikenal", desc: "Pakai CN dan hashtag marga bikin karyamu lebih gampang dikenali." },
-    { title: "Leaderboard Absen", desc: "Rajin absen di grup, namamu bisa nangkring di peringkat atas." },
-    { title: "Seru-seruan", desc: "Admin dan membernya asik, grupnya gak bikin bosen." },
+    { title: "Teman", desc: "Kenal dan akrab dengan sesama creator." },
+    { title: "Pengalaman", desc: "Berkarya bersama hingga memiliki nama." },
+    { title: "Pacar, mungkin?", desc: "Tidak dijamin, tapi siapa tahu." },
   ],
   purposeTitle: "Tujuan Utama",
   purposes: [
@@ -29,8 +23,6 @@ export const readme = {
     "Bagi-bagi preset & resource buatan member secara *gratis*.",
     "Bangun branding marga lewat hashtag & konten kolaborasi.",
     "Jaga ekosistem editor anime Indonesia tetap aktif & solid.",
-    "Jadi tempat *nambah relasi* sesama editor & kreator.",
-    "Bantu member baru biar makin *percaya diri* posting karya.",
   ],
   rolesTitle: "Divisi & Peran",
   roles: [
@@ -142,23 +134,6 @@ export const readme = {
         {
           q: "Kalau ditolak, boleh daftar lagi?",
           a: ["Boleh.\nPerbaiki dulu konten / akun kamu, lalu daftar ulang setelah jeda minimal *7 hari*."],
-        },
-      ],
-    },
-    {
-      title: "Hashtag & Absen",
-      items: [
-        {
-          q: "Hashtag apa yang dipakai?",
-          a: ["Pakai *#5fcreator* dan *#5ffamily* tiap posting biar engagement marga terus naik."],
-        },
-        {
-          q: "Bagaimana cara absen?",
-          a: ["Ketik *.absen* di grup WhatsApp.\nPeringkatnya bisa dilihat di halaman *Leaderboard*."],
-        },
-        {
-          q: "Kenapa nama saya hilang dari leaderboard?",
-          a: ["Yang tidak absen lebih dari *7 hari* disembunyikan dulu.\nAbsen lagi, nama kamu muncul kembali."],
         },
       ],
     },
