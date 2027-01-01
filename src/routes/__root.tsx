@@ -1,3 +1,5 @@
+import { MotionConfig } from "motion/react";
+import { SmoothScroll } from "../components/SmoothScroll";
 import { SiteNav } from "../components/SiteNav";
 import {
   Outlet,
@@ -253,6 +255,8 @@ function RootComponent() {
 
   return (
       <LanguageProvider>
+        <MotionConfig reducedMotion="user">
+        <SmoothScroll />
         <ScrollToTop />
         <div className="site-shell">
           <SiteNav />
@@ -267,6 +271,7 @@ function RootComponent() {
             <Extras.MaintenanceGuard />
           </>
         )}
+        </MotionConfig>
       </LanguageProvider>
   );
       }
