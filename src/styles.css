@@ -1488,3 +1488,88 @@ html.dark :is(.home-mono .ff-stats div, .home-mono .step-item, .ff-why dl > div,
   background: var(--card); }
 html.dark .hero-art img { border-color: var(--line); }
 @media (min-width: 768px) { .ff-theme-btn { margin-left: 0; } }
+
+/* ══ Koi terlihat menembus permukaan (ala docs.slvf67.xyz) ══
+   Kanvas koi (.koi-pond) ada di belakang semua konten (z-index -1,
+   body transparan, warna latar dipegang <html>). Dulu kartu, navbar,
+   dan terutama footer memakai warna permukaan pekat, jadi ikan hilang
+   setiap berenang di belakangnya. Sekarang token permukaan dibuat
+   tembus pandang: ikan tetap kelihatan berenang di belakang footer,
+   navbar atas/bawah, kartu, statistik, FAQ, dan baris leaderboard,
+   di tema terang maupun gelap. --background sengaja TIDAK diubah
+   (tetap pekat) karena ia warna latar <html> di belakang kanvas;
+   yang dibuat transparan hanya permukaan di atas kanvas. */
+:root {
+  --surface: rgb(241 245 253 / .62);
+  --surface-2: rgb(241 245 253 / .55);
+  --surface-3: rgb(232 238 251 / .75);
+  --card: rgb(255 255 255 / .62);
+  --card-solid: rgb(255 255 255 / .85); /* baris juara: gradien border jangan tembus penuh */
+  --popover: rgb(255 255 255 / .82);
+  --glass-bg: rgb(255 255 255 / .62);
+  --glass-bg-strong: rgb(241 245 253 / .78);
+  --secondary: rgb(241 245 253 / .55);
+  --muted: rgb(241 245 253 / .55);
+  --black-1: rgb(255 255 255 / .62);
+  --black-2: rgb(255 255 255 / .62);
+  --accent: rgb(224 247 252 / .65);
+  --brand-subtle: rgb(224 247 252 / .6);
+}
+html.dark {
+  --surface: rgb(19 26 48 / .62);
+  --surface-2: rgb(19 26 48 / .55);
+  --surface-3: rgb(28 37 66 / .75);
+  --card: rgb(16 23 43 / .62);
+  --card-solid: rgb(16 23 43 / .85);
+  --popover: rgb(16 23 43 / .85);
+  --glass-bg: rgb(16 23 43 / .62);
+  --glass-bg-strong: rgb(19 26 48 / .78);
+  --secondary: rgb(19 26 48 / .55);
+  --muted: rgb(19 26 48 / .55);
+  --black-1: rgb(16 23 43 / .62);
+  --black-2: rgb(16 23 43 / .62);
+  --accent: rgb(23 47 72 / .65);
+  --brand-subtle: rgb(15 47 69 / .6);
+}
+
+/* Footer paling tembus pandang, supaya ikan jelas terlihat di sana. */
+.site-footer { background: rgb(255 255 255 / .5); }
+html.dark .site-footer { background: rgb(8 13 28 / .5); }
+
+/* Navbar atas, bottom-nav HP, dan drawer: kaca lebih jernih dari
+   sebelumnya (.94/.82 + blur 10px terang, .9 gelap). */
+.ff-top, .ff-bottom, .ff-drawer {
+  background: linear-gradient(135deg, rgb(255 255 255 / .72), rgb(255 255 255 / .55));
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+html.dark :is(.ff-top, .ff-bottom, .ff-drawer) {
+  background: rgb(16 23 43 / .65);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+
+/* Permukaan yang warnanya ditulis langsung #fff / gradien pekat,
+   tidak lewat token, jadi harus ditimpa satu-satu di sini.
+   (Versi gelapnya memakai var(--card) yang kini sudah transparan.) */
+.home-mono .ff-stats div, .home-mono .step-item, .ff-why dl > div,
+.ff-faq details, .m-card { background: rgb(255 255 255 / .62); }
+.hero-dark, .home-mono .hero-dark, .about-banner {
+  background: linear-gradient(135deg, rgb(230 249 253 / .62), rgb(255 255 255 / .5) 50%, rgb(253 234 244 / .62));
+}
+html.dark :is(.home-mono .ff-hero, .hero-dark, .home-mono .hero-dark, .about-banner) {
+  background: linear-gradient(140deg, rgb(16 23 43 / .62), rgb(15 47 69 / .5) 55%, rgb(52 25 48 / .55));
+}
+.pd-block {
+  background: linear-gradient(color-mix(in srgb, var(--medal-soft) 70%, transparent), rgb(255 255 255 / .45));
+}
+.pd-avatar { background: rgb(255 255 255 / .7); }
+
+/* Yang tetap lebih pekat demi keterbacaan: kartu popup pengumuman
+   dan kolom isian formulir. Ikan masih samar terlihat di belakangnya. */
+.ann-card { background: rgb(255 255 255 / .88); }
+html.dark .ann-card { background: rgb(19 26 48 / .88); }
+:where(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]), textarea, select) {
+  background-color: rgb(255 255 255 / .82);
+}
+html.dark :where(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]), textarea, select) {
+  background-color: rgb(19 26 48 / .82);
+}
