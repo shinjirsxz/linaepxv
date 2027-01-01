@@ -33,31 +33,6 @@ function useLiquidBlob(pathname: string) {
   return ref;
 }
 
-/* Riak kaca di titik sentuh untuk menu dan tombol. */
-function useLiquidRipple() {
-  useEffect(() => {
-    const onDown = (e: PointerEvent) => {
-      const el = (e.target as Element).closest<HTMLElement>(
-        'a, button, summary, [role="tab"], .gen-card, .step-item, .rk-row-top, .rk-row-solid, .rk-row-flat',
-      );
-      if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const dot = document.createElement("span");
-      dot.className = "lq-ripple";
-      dot.style.left = `${e.clientX}px`;
-      dot.style.top = `${e.clientY}px`;
-      document.body.appendChild(dot);
-      window.setTimeout(() => dot.remove(), 650);
-      const s = el.offsetWidth > 240 ? 0.975 : 0.92;
-      el.animate?.([{ scale: "1" }, { scale: String(s) }, { scale: "1.02" }, { scale: "1" }], {
-        duration: 420,
-        easing: "ease-out",
-      });
-    };
-    document.addEventListener("pointerdown", onDown);
-    return () => document.removeEventListener("pointerdown", onDown);
-  }, []);
-}
-
 export function SiteNav() {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
@@ -65,7 +40,6 @@ export function SiteNav() {
 
   const topRef = useLiquidBlob(pathname);
   const dockRef = useLiquidBlob(pathname);
-  useLiquidRipple();
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
