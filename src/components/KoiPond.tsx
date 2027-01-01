@@ -67,26 +67,47 @@ export function KoiPond() {
     // beberapa detik — gelombang tetes air yang melompat lalu jatuh,
     // plus cincin riak yang mengembang di sekeliling badannya.
     type Drop = Pt & { vx: number; vy: number; born: number; life: number; size: number; color: string };
-    type Splash = { fish: number; born: number; waves: number; drops: Drop[] };
-    const SPLASH_FOR = 2.8; // detik: lama satu cipratan tampil
+    type Splash = { fish: number; cx: number; cy: number; born: number; waves: number; drops: Drop[] };
+    const SPLASH_FOR = 3.4; // detik: lama satu cipratan tampil
     let splashes: Splash[] = [];
     const nextSplash = fish.map((_, i) => 1.2 + i * 2.1 + Math.random() * 1.5);
 
+    const splashCenter = (sp: Splash): Pt =>
+      sp.fish >= 0 ? fish[sp.fish].spine[3] : { x: sp.cx, y: sp.cy };
+
     const spawnWave = (sp: Splash) => {
-      const f = fish[sp.fish];
-      const colors = ["#e0f2fe", "#7dd3fc", "#38bdf8", "#0284c7", f.c.fin];
-      for (let n = 0; n < 20; n++) {
-        // titik asal acak di sepanjang badan depan-tengah ikan
-        const seg = f.spine[Math.floor(Math.random() * 10)];
+      const f = sp.fish >= 0 ? fish[sp.fish] : null;
+      const c = splashCenter(sp);
+      const colors = ["#ffffff", "#e0f2fe", "#7dd3fc", "#38bdf8", "#0284c7", ...(f ? [f.c.fin] : [])];
+      const pick = () => colors[Math.floor(Math.random() * colors.length)];
+      // mahkota cipratan: tetes melompat membentuk busur ke segala arah
+      for (let n = 0; n < 22; n++) {
+        const a = (n / 22) * Math.PI * 2 + Math.random() * 0.3;
+        const speed = 16 + Math.random() * 20;
         sp.drops.push({
-          x: seg.x + (Math.random() - 0.5) * 14 * k0,
-          y: seg.y + (Math.random() - 0.5) * 10 * k0,
-          vx: (Math.random() - 0.5) * 30,
-          vy: -(14 + Math.random() * 18),
+          x: c.x + Math.cos(a) * 6 * k0,
+          y: c.y + Math.sin(a) * 4 * k0,
+          vx: Math.cos(a) * speed,
+          vy: -(18 + Math.random() * 22) + Math.sin(a) * 6,
           born: now,
-          life: 0.7 + Math.random() * 0.5,
-          size: Math.random() < 0.45 ? 2 : 1,
-          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 0.8 + Math.random() * 0.6,
+          size: Math.random() < 0.5 ? 2 : 1,
+          color: pick(),
+        });
+      }
+      // busa di permukaan: tetes rendah menyebar keluar dari badan ikan
+      for (let n = 0; n < 14; n++) {
+        const a = Math.random() * Math.PI * 2;
+        const seg = f ? f.spine[Math.floor(Math.random() * 12)] : c;
+        sp.drops.push({
+          x: seg.x + Math.cos(a) * 8 * k0,
+          y: seg.y + Math.sin(a) * 6 * k0,
+          vx: Math.cos(a) * (10 + Math.random() * 14),
+          vy: -(4 + Math.random() * 8),
+          born: now,
+          life: 0.9 + Math.random() * 0.7,
+          size: Math.random() < 0.4 ? 2 : 1,
+          color: pick(),
         });
       }
     };
@@ -94,14 +115,14 @@ export function KoiPond() {
     const updateSplashes = () => {
       fish.forEach((_, i) => {
         if (now >= nextSplash[i]) {
-          splashes.push({ fish: i, born: now, waves: 0, drops: [] });
+          splashes.push({ fish: i, cx: 0, cy: 0, born: now, waves: 0, drops: [] });
           nextSplash[i] = now + SPLASH_FOR + 2.5 + Math.random() * 3.5;
         }
       });
       splashes = splashes.filter((sp) => now - sp.born < SPLASH_FOR + 0.6);
       for (const sp of splashes) {
-        // gelombang tetes baru tiap 0,45 detik selama cipratan berlangsung
-        while (sp.waves < 5 && now - sp.born >= sp.waves * 0.45) {
+        // gelombang tetes baru tiap 0,5 detik selama cipratan berlangsung
+        while (sp.waves < 6 && now - sp.born >= sp.waves * 0.5) {
           spawnWave(sp);
           sp.waves++;
         }
@@ -112,8 +133,8 @@ export function KoiPond() {
     // cincin riak di sekeliling ikan, digambar sebelum ikan
     const drawSplashRings = (dark: boolean) => {
       for (const sp of splashes) {
-        const head = fish[sp.fish].spine[3];
-        for (let ring = 0; ring < 3; ring++) {
+        const head = splashCenter(sp);
+        for (let ring = 0; ring < 4; ring++) {
           const age = now - sp.born - ring * 0.55;
           if (age < 0 || age > 1.7) continue;
           ctx.globalAlpha = (1 - age / 1.7) * 0.85;
@@ -158,6 +179,7 @@ export function KoiPond() {
       }
       const p = { x: e.clientX / PX, y: e.clientY / PX };
       lure = { ...p, until: now + 4 };
+      splashes.push({ fish: -1, cx: p.x, cy: p.y, born: now, waves: 0, drops: [] });
       ripples.push({ ...p, born: now }, { ...p, born: now + 0.25 });
     };
 
