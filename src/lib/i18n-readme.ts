@@ -15,7 +15,7 @@ export const readme = {
   benefits: [
     { title: "Teman", desc: "Kenal dan akrab dengan sesama creator." },
     { title: "Pengalaman", desc: "Berkarya bersama hingga memiliki nama." },
-    { title: "Pacar, mungkin?", desc: "Tidak dijamin, tapi siapa tahu." },
+    { title: "Dapet my kisah", desc: "Kemungkinan iya" },
   ],
   purposeTitle: "Tujuan Utama",
   purposes: [
