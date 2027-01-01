@@ -1,4 +1,4 @@
-export const FAVICON_URL = "https://cdn.zass.in/EAlDjLOhD2.jpeg";
+export const FAVICON_URL = "https://cdn.nekohime.site/file/pyle84wm.jpeg";
 
 export const WA_URL_SELECTION = "https://chat.whatsapp.com/GSSOd6AmeiE8576CXgsxCt?s=cl&p=a&iam=2";
 
