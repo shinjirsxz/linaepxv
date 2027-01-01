@@ -147,7 +147,7 @@ export const Route = createRootRoute({
       { name: "twitter:title", content: `${SITE_NAME} | ${SITE_TAGLINE}` },
       { name: "twitter:description", content: SITE_DESCRIPTION },
       { name: "twitter:image", content: OG_IMAGE_URL },
-      { name: "theme-color", content: "#000000" },
+      { name: "theme-color", content: "#ffffff" },
     ],
     links: [
       { rel: "icon", href: FAVICON_URL, type: "image/jpeg" },
