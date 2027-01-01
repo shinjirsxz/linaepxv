@@ -10,11 +10,12 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { CalendarCheck, ChevronDown, Crown, Search, Trophy, Users } from "lucide-react";
+import { CalendarCheck, ChevronDown, Search, Trophy, Users } from "lucide-react";
 import { seo, webPageLd, breadcrumbLd, graph } from "../lib/seo";
 
 import { fetchPublicLeaderboard } from "../lib/absen-public";
 import { RankAvatar, RankName } from "../components/RankAvatar";
+import { Podium } from "../components/Podium";
 import { usePauseOffscreen } from "../hooks/use-pause-offscreen";
 import { WordReveal } from "../components/WordReveal";
 
@@ -69,9 +70,6 @@ function rankList(entries: Entry[], mode: Mode, today: string): Ranked[] {
   return list.map((e, i) => ({ ...e, r: i + 1, value: mode === "streak" ? e.streak : e.total }));
 }
 
-/* Balok podium: polos (bukan emas/perak/perunggu lagi); border & nama juara 1-3 lihat rank-colors.ts */
-const TIERS = ["#171718", "#121213", "#121213"];
-
 const todayWIB = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
 const formatDate = (d: string | null) =>
   d
@@ -82,47 +80,6 @@ const formatDate = (d: string | null) =>
         timeZone: "Asia/Jakarta",
       })
     : "-";
-
-/* Podium: tampil 2 - 1 - 3, juara 1 di tengah dan paling tinggi */
-const DISPLAY_ORDER = [1, 0, 2];
-const BLOCK_HEIGHT = ["h-24", "h-16", "h-12"];
-const AVATAR_SIZE = [64, 48, 48];
-
-const Podium = memo(function Podium({ entries, mode }: { entries: Ranked[]; mode: Mode }) {
-  return (
-    <section aria-label="Tiga peringkat teratas" className="grid grid-cols-3 items-end gap-2 sm:gap-4">
-      {DISPLAY_ORDER.map((idx) => {
-        const e = entries[idx];
-        if (!e) return <div key={idx} />;
-        return (
-          <div key={idx} className="flex min-w-0 flex-col items-center text-center">
-            <div className="lb-in flex flex-col items-center" style={cssVars({ "--i": 3 - idx })}>
-              <Crown className={`mb-1 ${idx === 0 ? "h-7 w-7" : "h-0 w-0 opacity-0"}`} aria-hidden />
-              <RankAvatar name={e.name} avatarUrl={e.avatarUrl} size={AVATAR_SIZE[idx]} rank={e.r} plain />
-              <p className="mt-3 w-full truncate px-1 text-sm sm:text-lg">
-                <RankName name={e.name} rank={e.r} />
-              </p>
-              <p className="text-xs text-muted-foreground">{MODES[mode].unit(e)}</p>
-            </div>
-            <div
-              className={`lb-rise ${BLOCK_HEIGHT[idx]} mt-3 grid w-full place-items-center rounded-t-md border border-border`}
-              style={{ background: TIERS[idx], ...cssVars({ "--i": idx === 0 ? 2 : idx === 1 ? 1 : 0 }) }}
-            >
-              <div className="text-center leading-none">
-                <span className="block font-display text-2xl font-bold text-foreground sm:text-3xl">{e.r}</span>
-                <span className="mt-1 block text-xs font-semibold text-muted-foreground">
-                  Juara {e.r}
-                </span>
-              </div>
-            </div>
-          </div>
-        );
-      })}
-      {/* alas podium */}
-      <div className="col-span-3 -mt-2 h-1 bg-border" aria-hidden />
-    </section>
-  );
-});
 
 const RankRow = memo(function RankRow({
   e,
@@ -346,7 +303,9 @@ function LeaderboardPage() {
             // key={mode}: animasi masuk diputar ulang tiap ganti tab
             <div key={mode}>
               <div className="mt-8">
-                <Podium entries={ranked} mode={mode} />
+                <Podium
+                  entries={ranked.slice(0, 3).map((e) => ({ name: e.name, avatarUrl: e.avatarUrl, rank: e.r, label: MODES[mode].unit(e) }))}
+                />
               </div>
 
               <div className="relative mt-8">
