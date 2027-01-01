@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Home, Layers, UserPlus, Trophy, Menu, X, Info, CircleHelp } from "lucide-react";
+import { Home, Layers, UserPlus, Trophy, Menu, X, Info, CircleHelp, Moon, Sun } from "lucide-react";
 import { useI18n } from "../lib/i18n";
 import { SITE_NAME } from "../lib/site-config";
 
@@ -74,6 +74,10 @@ export function SiteNav() {
             </Link>
           ))}
         </nav>
+        <button type="button" className="ff-iconbtn ff-theme-btn" data-theme-toggle aria-label="Ganti mode terang/gelap">
+          <Moon size={18} className="icon-moon" />
+          <Sun size={18} className="icon-sun" />
+        </button>
         <button type="button" className="ff-iconbtn ff-menu-btn ml-auto" onClick={() => setOpen(true)} aria-label={t.nav.menu} aria-expanded={open}>
           <Menu size={18} />
         </button>
