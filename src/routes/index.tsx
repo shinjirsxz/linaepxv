@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { WordReveal } from "../components/WordReveal";
 import { MotionCard } from "../components/MotionCard";
-import { GEN_IMAGES } from "../lib/site-images";
 import { readme } from "../lib/i18n-readme";
 import { LazyOnVisible } from "../components/LazyOnVisible";
 
@@ -51,11 +50,6 @@ function Index() {
   return (
     <main className="home-mono mx-auto max-w-5xl px-4 pb-12">
       <section className="ff-hero">
-        <div className="hero-art">
-          {GEN_IMAGES.map((src, i) => (
-            <img key={src} src={src} alt={`Maskot Five Fail Gen ${i + 1}`} width={900} height={900} decoding="async" />
-          ))}
-        </div>
         <div className="hero-copy">
           <WordReveal as="h1">Gabung Five Fail, berkarya bareng tanpa ribet</WordReveal>
           <p>{t.home.heroDesc}</p>
