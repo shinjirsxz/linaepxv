@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ShieldCheck } from "lucide-react";
 import { WordReveal } from "../components/WordReveal";
 import { MotionCard } from "../components/MotionCard";
 import { GEN_IMAGES } from "../lib/site-images";
@@ -131,9 +130,6 @@ function Index() {
             </li>
           ))}
         </ol>
-        <p className="mt-5 flex items-center justify-center gap-2 text-center text-sm text-muted-foreground">
-          <ShieldCheck size={16} aria-hidden /> Gen 2 bisa masuk langsung tanpa seleksi ketat.
-        </p>
         <div className="mt-6 flex justify-center">
           <Link to="/join" className="btn-primary">
             {t.common.joinNow}
