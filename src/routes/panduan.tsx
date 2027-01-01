@@ -5,45 +5,38 @@ import {
   ArrowRight,
   Bot,
   Check,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Clock,
-  Copy,
   Hash,
-  KeyRound,
   Link2,
   PartyPopper,
   Pause,
   Play,
-  ScanSearch,
-  ScrollText,
   ShieldCheck,
-  User,
+  Users,
   Video,
   type LucideIcon,
 } from "lucide-react";
 import { CN_TAGS } from "../lib/cn-check";
-import { GEN_RULES, SELECTION_HASHTAG, SELECTION_OTP_TTL_MS } from "../lib/site-config";
+import { GEN_RULES, SELECTION_HASHTAG } from "../lib/site-config";
 import { seo, webPageLd, breadcrumbLd, graph } from "../lib/seo";
 
 export const Route = createFileRoute("/panduan")({
   head: () =>
     seo({
-      title: "Panduan Seleksi Five Fail",
+      title: "Panduan Bergabung Five Fail",
       description:
-        "Panduan seleksi Five Fail: minta OTP di WhatsApp, cek akun TikTok, posting video dengan hashtag, sampai dinyatakan lolos.",
+        "Panduan bergabung Five Fail: buka halaman Join, masuk grup WhatsApp, siapkan akun dan karya.",
       path: "/panduan",
       jsonLd: graph(
-        webPageLd("WebPage", { name: "Panduan Seleksi Five Fail", description: "Panduan seleksi Five Fail: minta OTP di WhatsApp, cek akun TikTok, posting video dengan hashtag, sampai dinyatakan lolos.", path: "/panduan" }),
-        breadcrumbLd([{ name: "Beranda", path: "/" }, { name: "Panduan Seleksi", path: "/panduan" }]),
+        webPageLd("WebPage", { name: "Panduan Bergabung Five Fail", description: "Panduan bergabung Five Fail: buka halaman Join, masuk grup WhatsApp, siapkan akun dan karya.", path: "/panduan" }),
+        breadcrumbLd([{ name: "Beranda", path: "/" }, { name: "Panduan Bergabung", path: "/panduan" }]),
       ),
     }),
   component: PanduanPage,
 });
 
 const STEP_MS = 4200;
-const OTP_MINUTES = Math.round(SELECTION_OTP_TTL_MS / 60000);
 
 const cssVars = (v: Record<string, string | number>) => v as CSSProperties;
 
@@ -60,104 +53,42 @@ function BotBubble({ delay, children }: { delay: number; children: ReactNode }) 
   );
 }
 
-function SceneOtp() {
-  return (
-    <div className="space-y-3">
-      <div className="flex justify-end">
-        <span className="rounded-2xl rounded-br-sm bg-secondary px-3 py-2 font-mono text-sm">
-          <span className="pg-typing" style={cssVars({ "--pg-n": 8, "--pg-chars": "8ch" })}>
-            .seleksi
-          </span>
-        </span>
-      </div>
-
-      <BotBubble delay={1500}>
-        <p className="font-semibold">Seleksi Five Fail</p>
-        <p className="mt-1 font-mono text-xs">
-          ID : <b>PP3VPK</b>
-        </p>
-        <p className="font-mono text-xs">
-          OTP : <b>123456</b>
-        </p>
-        <p className="mt-1 text-[11px] text-muted-foreground">Berlaku {OTP_MINUTES} menit</p>
-      </BotBubble>
-
-      <div className="pg-pop rounded-xl border border-border bg-card p-3" style={{ animationDelay: "2600ms" }}>
-        <p className="text-[11px] font-semibold text-muted-foreground">Lalu isi di halaman /join</p>
-        <div className="mt-2 grid grid-cols-2 gap-2 font-mono text-xs">
-          <span className="rounded-lg border border-border bg-secondary/50 px-2.5 py-1.5">PP3VPK</span>
-          <span className="rounded-lg border border-border bg-secondary/50 px-2.5 py-1.5">123456</span>
-        </div>
-        <span className="btn-primary mt-2 w-full justify-center py-1.5 text-xs">
-          <ShieldCheck className="h-3.5 w-3.5" aria-hidden /> Verifikasi OTP
-        </span>
-      </div>
-    </div>
-  );
-}
-
-function SceneRules() {
-  const rules = [
-    "Aktif posting konten: preset/AMV/edit atau anime/manga/manhwa",
-    `Pakai hashtag #${SELECTION_HASHTAG} di video verifikasi`,
-    "Bersedia ganti nama TikTok sesuai format marga maksimal 1x24 jam setelah lolos",
-  ];
+function SceneJoin() {
+  const links = ["Grup Seleksi"];
   return (
     <div className="space-y-2.5">
-      {rules.map((r, i) => (
+      {links.map((l, i) => (
         <div
-          key={r}
-          className="pg-pop flex items-start gap-2.5 rounded-xl border border-border bg-card px-3 py-2.5 text-sm"
+          key={l}
+          className="pg-pop flex items-center gap-2.5 rounded-xl border border-border bg-card px-3 py-3 text-sm font-semibold"
           style={{ animationDelay: `${200 + i * 650}ms` }}
         >
-          <span
-            className="pg-tick mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border border-border bg-card text-primary"
-            style={{ animationDelay: `${450 + i * 650}ms` }}
-          >
-            <Check className="h-3 w-3" aria-hidden />
-          </span>
-          <span className="leading-snug">{r}</span>
+          <Link2 className="h-4 w-4 shrink-0" aria-hidden />
+          <span className="flex-1">{l}</span>
+          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
         </div>
       ))}
-      <span
-        className="pg-pop btn-primary w-full justify-center py-2 text-xs"
-        style={{ animationDelay: `${200 + rules.length * 650}ms` }}
-      >
-        Saya mengerti, lanjut <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-      </span>
     </div>
   );
 }
 
-function SceneProfile() {
+function SceneGroup() {
+  return (
+    <div className="space-y-3">
+      <BotBubble delay={200}>Selamat datang di grup Five Fail!</BotBubble>
+      <BotBubble delay={1100}>Baca deskripsi grup, lalu kenalkan diri.</BotBubble>
+      <div className="pg-pop flex justify-end" style={{ animationDelay: "2000ms" }}>
+        <span className="rounded-2xl rounded-br-sm bg-secondary px-3 py-2 text-sm">Halo, saya mau gabung</span>
+      </div>
+    </div>
+  );
+}
+
+function ScenePrepare() {
   return (
     <div className="space-y-3">
       <div className="pg-pop rounded-xl border border-border bg-card p-3" style={{ animationDelay: "150ms" }}>
-        <p className="text-[11px] font-semibold text-muted-foreground">Username TikTok</p>
-        <div className="mt-1.5 rounded-lg border border-border bg-secondary/50 px-2.5 py-1.5 font-mono text-xs">
-          @<span className="pg-typing" style={cssVars({ "--pg-n": 8, "--pg-chars": "8ch" })}>usernamu</span>
-        </div>
-      </div>
-
-      <div
-        className="pg-pop flex items-center gap-3 rounded-xl border border-border bg-secondary/50 p-3"
-        style={{ animationDelay: "1500ms" }}
-      >
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border bg-card text-sm font-bold text-primary">
-          N
-        </span>
-        <div className="min-w-0 flex-1 leading-snug">
-          <p className="truncate text-sm font-bold">
-            <mark className="rounded border border-border bg-card px-1 text-primary">𝟓𝐅</mark> Nama Kamu
-          </p>
-          <p className="truncate text-xs text-muted-foreground">@usernamu</p>
-          <p className="mt-0.5 font-mono text-xs font-bold">1.240 followers</p>
-        </div>
-        <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden />
-      </div>
-
-      <div className="pg-pop rounded-xl border border-border bg-card p-3" style={{ animationDelay: "2300ms" }}>
-        <p className="text-xs font-semibold">Nama tampilan (CN) harus memuat salah satu tag:</p>
+        <p className="text-xs font-semibold">Nama tampilan TikTok (CN) memuat salah satu tag:</p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {CN_TAGS.map((t) => (
             <span key={t} className="chip normal-case tracking-normal">
@@ -166,95 +97,13 @@ function SceneProfile() {
           ))}
         </div>
       </div>
-    </div>
-  );
-}
-
-function SceneVideo() {
-  return (
-    <div className="space-y-3">
-      <div className="pg-pop flex gap-3 rounded-xl border border-border bg-card p-3" style={{ animationDelay: "150ms" }}>
-        <div className="grid h-24 w-16 shrink-0 place-items-center rounded-lg border border-border bg-card text-primary">
-          <Video className="h-6 w-6" aria-hidden />
-        </div>
+      <div className="pg-pop flex gap-3 rounded-xl border border-border bg-card p-3" style={{ animationDelay: "900ms" }}>
+        <Video className="h-6 w-6 shrink-0 text-primary" aria-hidden />
         <div className="min-w-0 flex-1">
           <p className="text-[11px] font-semibold text-muted-foreground">Caption video</p>
-          <p className="mt-1.5 overflow-hidden font-mono text-xs leading-relaxed">
-            <span className="pg-typing" style={cssVars({ "--pg-n": 23, "--pg-chars": "23ch" })}>
-              preset keren #{SELECTION_HASHTAG}
-            </span>
-          </p>
-          <p className="mt-2 text-[11px] leading-snug text-muted-foreground">
-            Posting dari akun yang tadi dicek, caption menggambarkan kontenmu.
-          </p>
+          <p className="mt-1 font-mono text-xs">preset keren #{SELECTION_HASHTAG}</p>
         </div>
       </div>
-
-      <span
-        className="pg-pop btn-ghost w-full justify-center py-2 text-xs"
-        style={{ animationDelay: "1700ms" }}
-      >
-        <Copy className="h-3.5 w-3.5" aria-hidden /> Salin #{SELECTION_HASHTAG}
-      </span>
-    </div>
-  );
-}
-
-function SceneLink() {
-  return (
-    <div className="space-y-3">
-      <div className="pg-pop rounded-xl border border-border bg-card p-3" style={{ animationDelay: "150ms" }}>
-        <p className="text-[11px] font-semibold text-muted-foreground">Link video</p>
-        <div className="mt-1.5 flex items-center gap-2 rounded-lg border border-border bg-secondary/50 px-2.5 py-1.5 font-mono text-xs">
-          <Link2 className="h-3.5 w-3.5 shrink-0" aria-hidden />
-          <span className="min-w-0 overflow-hidden">
-            <span className="pg-typing" style={cssVars({ "--pg-n": 26, "--pg-chars": "26ch" })}>
-              tiktok.com/@kamu/video/123
-            </span>
-          </span>
-        </div>
-        <p className="mt-2 text-[11px] text-muted-foreground">
-          Wajib ada <span className="font-mono font-bold text-foreground">#{SELECTION_HASHTAG}</span> di postingan.
-        </p>
-      </div>
-      <span className="pg-pop btn-primary w-full justify-center py-2 text-xs" style={{ animationDelay: "1500ms" }}>
-        Kirim &amp; verifikasi <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-      </span>
-    </div>
-  );
-}
-
-function SceneAi() {
-  const checks = [
-    `Hashtag #${SELECTION_HASHTAG} ditemukan`,
-    "Caption dibaca AI",
-    "Tipe konten terdeteksi: preset/AMV",
-  ];
-  return (
-    <div className="space-y-3">
-      <div className="relative overflow-hidden rounded-xl border border-border bg-card p-4 text-foreground">
-        <div className="flex items-center gap-3">
-          <ScanSearch className="h-8 w-8 shrink-0 text-primary" aria-hidden />
-          <div className="leading-snug">
-            <p className="text-sm font-semibold">AI menganalisis video...</p>
-            <p className="text-xs text-muted-foreground">Jangan tutup halaman ini</p>
-          </div>
-        </div>
-        <span className="pg-scan absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-secondary/70 to-transparent" aria-hidden />
-      </div>
-
-      <ul className="space-y-2">
-        {checks.map((c, i) => (
-          <li
-            key={c}
-            className="pg-pop flex items-center gap-2.5 rounded-xl border border-border bg-card px-3 py-2 text-sm"
-            style={{ animationDelay: `${900 + i * 800}ms` }}
-          >
-            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden />
-            {c}
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }
@@ -269,13 +118,9 @@ function SceneResult() {
         <PartyPopper className="h-7 w-7" aria-hidden />
       </div>
       <p className="pg-pop mt-3 font-display text-base font-bold" style={{ animationDelay: "450ms" }}>
-        Yayy, Kamu Lolos!
+        Resmi jadi bagian marga
       </p>
-      <p className="pg-pop mt-1 text-xs text-muted-foreground" style={{ animationDelay: "700ms" }}>
-        Generasi ditentukan otomatis dari kontenmu dan jumlah followers.
-      </p>
-
-      <div className="pg-pop mt-3 grid gap-1.5 text-left" style={{ animationDelay: "1000ms" }}>
+      <div className="pg-pop mt-3 grid gap-1.5 text-left" style={{ animationDelay: "800ms" }}>
         {GEN_RULES.map((g) => (
           <div key={g.gen} className="flex items-center gap-2 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs">
             <span className="font-mono font-bold">{g.gen}</span>
@@ -283,18 +128,11 @@ function SceneResult() {
           </div>
         ))}
       </div>
-
-      <span className="pg-pop btn-primary mt-3 w-full justify-center py-2 text-xs" style={{ animationDelay: "1400ms" }}>
-        Gabung Grup <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-      </span>
-      <p className="pg-pop mt-2 flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground" style={{ animationDelay: "1700ms" }}>
-        <Clock className="h-3 w-3" aria-hidden /> Segera minta bergabung sebelum batas waktu habis
-      </p>
     </div>
   );
 }
 
-/* ── Data langkah (urutannya sama dengan halaman /join) ───────────────────── */
+/* ── Data langkah ─────────────────────────────────────────────────────────── */
 
 interface StepInfo {
   title: string;
@@ -306,64 +144,37 @@ interface StepInfo {
 
 const STEPS: StepInfo[] = [
   {
-    title: "Minta ID & OTP",
-    icon: KeyRound,
-    screen: "WhatsApp · grup",
-    Scene: SceneOtp,
-    desc: (
-      <>
-        Ketik <code className="font-mono font-bold text-foreground">.seleksi</code> di grup WhatsApp. Bot membalas ID
-        Seleksi dan kode OTP. Masukkan keduanya di halaman Join. Kode berlaku {OTP_MINUTES} menit.
-      </>
-    ),
-  },
-  {
-    title: "Baca syarat",
-    icon: ScrollText,
-    screen: "fivepail.my.id/join",
-    Scene: SceneRules,
-    desc: "Baca syarat join Five Fail, termasuk kesediaan mengganti nama TikTok sesuai format marga setelah lolos.",
-  },
-  {
-    title: "Cek profil TikTok",
-    icon: User,
-    screen: "fivepail.my.id/join",
-    Scene: SceneProfile,
-    desc: "Masukkan username TikTok lalu cek profil. Nama tampilan (bukan @username) harus memuat salah satu tag CN.",
-  },
-  {
-    title: "Siapkan video",
-    icon: Video,
-    screen: "TikTok",
-    Scene: SceneVideo,
-    desc: (
-      <>
-        Posting satu video dari akun yang tadi dicek. Tulis{" "}
-        <span className="font-mono font-bold text-foreground">#{SELECTION_HASHTAG}</span> di caption, dan buat caption
-        yang menggambarkan kontenmu.
-      </>
-    ),
-  },
-  {
-    title: "Kirim link video",
+    title: "Buka halaman Join",
     icon: Link2,
     screen: "fivepail.my.id/join",
-    Scene: SceneLink,
-    desc: "Tempel link video yang sudah diposting, lalu kirim untuk diverifikasi.",
+    Scene: SceneJoin,
+    desc: "Klik link Grup Seleksi.",
   },
   {
-    title: "AI memverifikasi",
-    icon: ScanSearch,
-    screen: "fivepail.my.id/join",
-    Scene: SceneAi,
-    desc: "Sistem memeriksa hashtag dan CN, lalu AI membaca caption untuk menentukan jenis kontenmu.",
+    title: "Masuk grup",
+    icon: Users,
+    screen: "WhatsApp · grup",
+    Scene: SceneGroup,
+    desc: "Baca deskripsi grup, kenalkan diri, lalu ikuti arahan admin.",
   },
   {
-    title: "Lolos & gabung grup",
+    title: "Siapkan akun & karya",
+    icon: Video,
+    screen: "TikTok",
+    Scene: ScenePrepare,
+    desc: (
+      <>
+        Pasang tag marga di nama tampilan dan siapkan video dengan{" "}
+        <span className="font-mono font-bold text-foreground">#{SELECTION_HASHTAG}</span>.
+      </>
+    ),
+  },
+  {
+    title: "Gabung marga",
     icon: PartyPopper,
-    screen: "fivepail.my.id/join",
+    screen: "WhatsApp · grup",
     Scene: SceneResult,
-    desc: "Kamu ditempatkan di Gen 1, 2, atau 3. Klik Gabung Grup dan segera minta bergabung di WhatsApp sebelum batas waktu habis.",
+    desc: "Admin mengarahkan kamu ke Gen yang sesuai.",
   },
 ];
 
@@ -430,11 +241,11 @@ function PanduanPage() {
 
   return (
     <DocPage
-      title="Panduan Seleksi"
-      intro="Tujuh langkah dari minta OTP sampai masuk grup. Animasi berjalan otomatis, klik langkah mana saja untuk melihatnya."
+      title="Panduan Bergabung"
+      intro="Empat langkah untuk bergabung. Animasi berjalan otomatis, klik langkah mana saja untuk melihatnya."
       sections={[
-        { title: "Langkah seleksi", body: (
-      <section className="grid gap-4" aria-label="Animasi langkah seleksi">
+        { title: "Langkah bergabung", body: (
+      <section className="grid gap-4" aria-label="Animasi langkah bergabung">
         {/* Layar animasi */}
         <div className="">
           <div className="glass-card overflow-hidden">
@@ -528,16 +339,6 @@ function PanduanPage() {
         <div className="mt-4 grid gap-3 ">
           <Reveal>
             <div className="glass-card h-full p-5">
-              <Clock className="h-5 w-5" aria-hidden />
-              <p className="mt-3 font-semibold">OTP cuma {OTP_MINUTES} menit</p>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                Kalau kedaluwarsa, ketik <span className="font-mono font-bold text-foreground">.seleksi</span> lagi di
-                grup untuk dapat ID dan OTP baru.
-              </p>
-            </div>
-          </Reveal>
-          <Reveal delay={90}>
-            <div className="glass-card h-full p-5">
               <ShieldCheck className="h-5 w-5" aria-hidden />
               <p className="mt-3 font-semibold">Tag di nama tampilan</p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
@@ -550,7 +351,7 @@ function PanduanPage() {
               <Hash className="h-5 w-5" aria-hidden />
               <p className="mt-3 font-semibold">Hashtag #{SELECTION_HASHTAG}</p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                Wajib ada di caption video verifikasi, dan video harus diposting dari akun yang kamu cek di langkah 3.
+                Wajib ada di caption karyamu, dan video diposting dari akunmu sendiri.
               </p>
             </div>
           </Reveal>
@@ -574,9 +375,9 @@ function PanduanPage() {
       <Reveal>
         <div className="glass-card mt-8 p-5 text-center">
           <p className="font-display text-base font-bold">Siap mulai?</p>
-          <p className="mt-1 text-sm text-muted-foreground">Ketik .seleksi di grup, lalu lanjut ke halaman Join.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Buka halaman Join dan masuk ke grup seleksi.</p>
           <Link to="/join" className="btn-primary mt-5 inline-flex">
-            Mulai seleksi <ArrowRight className="h-4 w-4" aria-hidden />
+            Buka halaman Join <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
       </Reveal>
