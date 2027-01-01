@@ -196,7 +196,7 @@ function RootShell({ children }: { children: ReactNode }) {
 const THEME_SCRIPT = `(function(){var d=document.documentElement;
 function set(v){d.classList.toggle("dark",v);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=v?"#080d1c":"#ffffff"}
 var s=null;try{s=localStorage.getItem("theme")}catch(e){}
-set(s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches);
+set(s==="dark");
 document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest("[data-theme-toggle]"))return;
 var v=!d.classList.contains("dark");set(v);try{localStorage.setItem("theme",v?"dark":"light")}catch(e){}})})();`;
 
