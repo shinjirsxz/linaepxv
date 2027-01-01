@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck } from "lucide-react";
+import { WordReveal } from "../components/WordReveal";
+import { MotionCard } from "../components/MotionCard";
+import { readme } from "../lib/i18n-readme";
 import { LazyOnVisible } from "../components/LazyOnVisible";
 
 // Section di bawah fold dimuat saat hampir terlihat, bukan di bundle awal.
@@ -48,7 +51,7 @@ function Index() {
   return (
     <main className="home-mono mx-auto max-w-5xl px-4 pb-12">
       <section className="ff-hero">
-        <h1>Gabung Five Fail, berkarya bareng tanpa ribet</h1>
+        <WordReveal as="h1">Gabung Five Fail, berkarya bareng tanpa ribet</WordReveal>
         <p>{t.home.heroDesc}</p>
         <div className="ff-hero-actions">
           <Link to="/join" className="btn-primary">{t.common.joinNow}</Link>
@@ -69,14 +72,31 @@ function Index() {
         ))}
       </div>
 
+      <section className="ff-vision">
+        <WordReveal>{readme.visionTitle}</WordReveal>
+        <p>{readme.vision}</p>
+      </section>
+
+      <section>
+        <WordReveal>{readme.benefitsTitle}</WordReveal>
+        <div className="ff-benefits">
+          {readme.benefits.map((b, i) => (
+            <MotionCard key={b.title} index={i} className="m-card">
+              <h3>{b.title}</h3>
+              <p>{b.desc}</p>
+            </MotionCard>
+          ))}
+        </div>
+      </section>
+
       <section className="ff-why">
-        <h2>Kenapa gabung Five Fail?</h2>
+        <WordReveal>Kenapa gabung Five Fail?</WordReveal>
         <dl>
           {FEATURES.map((f) => (
-            <div key={f.title}>
+            <MotionCard key={f.title} hover={false}>
               <dt>{f.title}</dt>
               <dd>{f.desc}</dd>
-            </div>
+            </MotionCard>
           ))}
         </dl>
       </section>
@@ -87,17 +107,19 @@ function Index() {
       {/* ── Alur seleksi (7 langkah, sama dengan halaman /join) ─ */}
       <section className="mt-10">
         <div className="section-head">
-          <h2>Cara bergabung</h2>
+          <WordReveal>Cara bergabung</WordReveal>
           <p>{t.home.flowDesc}</p>
         </div>
         <ol className="step-list">
           {t.home.flowSteps.map((step, i) => (
-            <li key={step.title} className="step-item">
+            <li key={step.title}>
+              <MotionCard index={i % 3} className="step-item">
               <span className="step-num">{i + 1}</span>
               <div>
                 <h3>{step.title}</h3>
                 <p>{step.desc}</p>
               </div>
+              </MotionCard>
             </li>
           ))}
         </ol>
