@@ -101,8 +101,8 @@ export function TopLeaderboard() {
         {top !== null && top.length === 0 && (
           <div className="py-4 text-center">
             <Trophy className="mx-auto h-6 w-6 text-muted-foreground" aria-hidden />
-            <p className="mt-2 font-semibold">Belum ada yang absen</p>
-            <p className="mt-1 text-sm text-muted-foreground">Jadi yang pertama: ketik .absen di grup.</p>
+            <p className="mt-2 font-semibold">Belum ada member aktif</p>
+            <p className="mt-1 text-sm text-muted-foreground">Ketik .absen di grup untuk muncul di sini.</p>
           </div>
         )}
 
