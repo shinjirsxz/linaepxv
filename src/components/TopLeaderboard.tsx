@@ -1,9 +1,10 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Crown, Trophy } from "lucide-react";
+import { Trophy } from "lucide-react";
 
 import { fetchPublicLeaderboard } from "../lib/absen-public";
 import { RankAvatar, RankName } from "./RankAvatar";
+import { Podium } from "./Podium";
 
 /**
  * Top 3 leaderboard absen untuk halaman beranda.
@@ -19,14 +20,6 @@ interface Entry {
   streak: number;
   lastDate: string | null;
 }
-
-const cssVars = (v: Record<string, string | number>) => v as CSSProperties;
-
-// Podium sama persis dengan /leaderboard: balok polos, tampil 2 - 1 - 3
-const TIERS = ["var(--muted)", "var(--secondary)", "var(--secondary)"];
-const DISPLAY_ORDER = [1, 0, 2];
-const BLOCK_HEIGHT = ["h-24", "h-16", "h-12"];
-const AVATAR_SIZE = [64, 48, 48];
 
 export function TopLeaderboard() {
   const [all, setAll] = useState<Entry[] | null>(null);
@@ -114,37 +107,9 @@ export function TopLeaderboard() {
         )}
 
         {top !== null && top.length > 0 && (
-          <div className="grid grid-cols-3 items-end gap-2 sm:gap-4">
-            {DISPLAY_ORDER.map((idx) => {
-              const e = top[idx];
-              if (!e) return <div key={idx} />;
-              return (
-                <div key={idx} className="flex min-w-0 flex-col items-center text-center">
-                  <div className="lb-in flex flex-col items-center" style={cssVars({ "--i": 3 - idx })}>
-                    <Crown className={`mb-1 ${idx === 0 ? "h-7 w-7" : "h-0 w-0 opacity-0"}`} aria-hidden />
-                    <RankAvatar name={e.name} avatarUrl={e.avatarUrl} size={AVATAR_SIZE[idx]} rank={idx + 1} plain />
-                    <p className="mt-3 w-full truncate px-1 text-sm sm:text-lg">
-                      <RankName name={e.name} rank={idx + 1} />
-                    </p>
-                    <p className="text-xs text-muted-foreground">{e.total}x absen</p>
-                  </div>
-                  <div
-                    className={`lb-rise ${BLOCK_HEIGHT[idx]} mt-3 grid w-full place-items-center rounded-t-md border border-border`}
-                    style={{ background: TIERS[idx], ...cssVars({ "--i": idx === 0 ? 2 : idx === 1 ? 1 : 0 }) }}
-                  >
-                    <div className="text-center leading-none">
-                      <span className="block font-display text-2xl font-bold text-foreground sm:text-3xl">{idx + 1}</span>
-                      <span className="mt-1 block text-xs font-semibold text-muted-foreground">
-                        Juara {idx + 1}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-            {/* alas podium */}
-            <div className="col-span-3 -mt-2 h-1 bg-border" aria-hidden />
-          </div>
+          <Podium
+            entries={top.map((e, i) => ({ name: e.name, avatarUrl: e.avatarUrl, rank: i + 1, label: `${e.total}x absen` }))}
+          />
         )}
 
         {all !== null && all.length > 0 && (
