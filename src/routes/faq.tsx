@@ -1,4 +1,5 @@
 import { DocPage } from "../components/DocPage";
+import { RichText } from "../components/RichText";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useI18n } from "../lib/i18n";
 import { readme } from "../lib/i18n-readme";
@@ -24,8 +25,22 @@ function FaqPage() {
   const r = readme;
 
   return (
-    <DocPage title={r.faqTitle} intro={r.faqTeaserDesc} sections={r.faqs.map((f) => ({ title: f.q, body: <p>{f.a}</p> }))}>
-      <div className="flex flex-wrap justify-center gap-3 pt-4">
+    <DocPage
+      title={r.faqTitle}
+      intro={r.faqIntro}
+      sections={r.faqSections.map((section) => ({
+        title: section.title,
+        body: section.items.map((item) => (
+          <div key={item.q} className="ff-qa">
+            <h3>{item.q}</h3>
+            <RichText blocks={item.a} />
+          </div>
+        )),
+      }))}
+    >
+      <div className="ff-doc-cta">
+        <h2>Masih bingung?</h2>
+        <p>Langsung aja join grup seleksi, admin bakal bantu arahin kamu.</p>
         <Link to="/join" className="btn-primary">{t.common.joinNow}</Link>
       </div>
     </DocPage>

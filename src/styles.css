@@ -1439,3 +1439,15 @@ body {
   .site-footer-inner > nav { border-top: 0; padding-top: 0; }
   .site-footer-bar { flex-direction: row; justify-content: space-between; text-align: left; }
 }
+
+/* ══ Dokumen (FAQ & Tentang): gaya pesan rapi, garis pemisah antar bagian ══ */
+.ff-doc-intro { margin-top: .9rem; padding: .15rem 0 .15rem .9rem; border-left: 3px solid var(--ink); color: var(--ink-soft); }
+.ff-doc .ff-doc-date { margin-top: .9rem; font-style: italic; }
+.ff-doc section { margin-top: 1.5rem; }
+.ff-doc section h2 { margin-bottom: 1rem; }
+.ff-doc .ff-qa + .ff-qa { margin-top: 1.4rem; }
+.ff-doc h3 { font-weight: 800; color: var(--ink); }
+.ff-doc strong { font-weight: 700; color: var(--ink); }
+.ff-doc section ol { list-style: decimal; padding-left: 1.3rem; }
+.ff-doc-cta { margin-top: 1.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); text-align: center; }
+.ff-doc-cta p { margin: .35rem 0 1rem; color: var(--ink-soft); }

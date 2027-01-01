@@ -1,5 +1,5 @@
-import { MotionCard } from "../components/MotionCard";
 import { DocPage } from "../components/DocPage";
+import { RichText } from "../components/RichText";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useI18n } from "../lib/i18n";
 import { readme } from "../lib/i18n-readme";
@@ -29,17 +29,29 @@ function TentangPage() {
       title={r.title}
       intro={r.intro}
       sections={[
-        { title: r.visionTitle, body: <p>{r.vision}</p> },
-        { title: r.benefitsTitle, body: <div className="ff-benefits">{r.benefits.map((b, i) => <MotionCard key={b.title} index={i} className="m-card"><h3>{b.title}</h3><p>{b.desc}</p></MotionCard>)}</div> },
-        { title: r.purposeTitle, body: <ul>{r.purposes.map((p) => <li key={p}>{p}</li>)}</ul> },
-        { title: r.rolesTitle, body: <ul>{r.roles.map((x) => <li key={x.title}><strong>{x.title}:</strong> {x.desc}</li>)}</ul> },
-        { title: r.rulesTitle, body: <ul>{r.rules.map((x) => <li key={x}>{x}</li>)}</ul> },
+        { title: r.visionTitle, body: <RichText blocks={[r.vision]} /> },
+        { title: r.benefitsTitle, body: <RichText blocks={[{ ul: r.benefits.map((b) => `*${b.title}:* ${b.desc}`) }]} /> },
+        { title: r.purposeTitle, body: <RichText blocks={[{ ul: r.purposes }]} /> },
+        {
+          title: r.rolesTitle,
+          body: r.roles.map((role) => (
+            <div key={role.title} className="ff-qa">
+              <h3>{role.title}</h3>
+              <RichText blocks={[role.desc]} />
+            </div>
+          )),
+        },
+        { title: r.rulesTitle, body: <RichText blocks={[{ ol: r.rules }]} /> },
       ]}
     >
-      <div className="flex flex-wrap justify-center gap-3 pt-4">
-        <Link to="/faq" className="btn-ghost">{r.faqTeaserLink}</Link>
-        <Link to="/generations" className="btn-ghost">{r.viewGens}</Link>
-        <Link to="/join" className="btn-primary">{t.common.joinNow}</Link>
+      <div className="ff-doc-cta">
+        <h2>Tertarik gabung?</h2>
+        <p>Langsung aja join grup seleksi, admin bakal bantu arahin kamu.</p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link to="/faq" className="btn-ghost">{r.faqTeaserLink}</Link>
+          <Link to="/generations" className="btn-ghost">{r.viewGens}</Link>
+          <Link to="/join" className="btn-primary">{t.common.joinNow}</Link>
+        </div>
       </div>
     </DocPage>
   );
