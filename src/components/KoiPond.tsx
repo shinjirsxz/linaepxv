@@ -60,105 +60,54 @@ export function KoiPond() {
     });
 
     let lure: (Pt & { until: number }) | null = null;
-    let ripples: (Pt & { born: number })[] = [];
     let now = 0;
 
-    // Cipratan di sekitar ikan: tiap ikan sesekali memercik selama
-    // beberapa detik — gelombang tetes air yang melompat lalu jatuh,
-    // plus cincin riak yang mengembang di sekeliling badannya.
-    type Drop = Pt & { vx: number; vy: number; born: number; life: number; size: number; color: string };
-    type Splash = { fish: number; cx: number; cy: number; born: number; waves: number; drops: Drop[] };
-    const SPLASH_FOR = 3.4; // detik: lama satu cipratan tampil
-    let splashes: Splash[] = [];
-    const nextSplash = fish.map((_, i) => 1.2 + i * 2.1 + Math.random() * 1.5);
+    // Cipratan ala docs.slvf67.xyz (diamati langsung ±170 detik):
+    // BUKAN tetes air beterbangan — murni satu cincin riak lingkaran
+    // pixel tipis berwarna biru-abu sangat pucat yang mengembang lalu
+    // memudar ±2 detik. Tiap ikan memunculkan cincin di ekornya tiap
+    // 1,5-3 detik (acak, independen), pusatnya diam di titik
+    // kemunculan sementara ikan berenang pergi. Riak klik bentuknya
+    // sama, hanya lebih besar (diameter akhir ±220-250px layar).
+    type Ripple = Pt & { born: number; life: number; r0: number; r1: number };
+    let ripples: Ripple[] = [];
+    const nextRipple = fish.map((_, i) => 0.8 + i * 1.3 + Math.random());
 
-    const splashCenter = (sp: Splash): Pt =>
-      sp.fish >= 0 ? fish[sp.fish].spine[3] : { x: sp.cx, y: sp.cy };
-
-    const spawnWave = (sp: Splash) => {
-      const f = sp.fish >= 0 ? fish[sp.fish] : null;
-      const c = splashCenter(sp);
-      const colors = ["#ffffff", "#e0f2fe", "#7dd3fc", "#38bdf8", "#0284c7", ...(f ? [f.c.fin] : [])];
-      const pick = () => colors[Math.floor(Math.random() * colors.length)];
-      // mahkota cipratan: tetes melompat membentuk busur ke segala arah
-      for (let n = 0; n < 22; n++) {
-        const a = (n / 22) * Math.PI * 2 + Math.random() * 0.3;
-        const speed = 16 + Math.random() * 20;
-        sp.drops.push({
-          x: c.x + Math.cos(a) * 6 * k0,
-          y: c.y + Math.sin(a) * 4 * k0,
-          vx: Math.cos(a) * speed,
-          vy: -(18 + Math.random() * 22) + Math.sin(a) * 6,
-          born: now,
-          life: 0.8 + Math.random() * 0.6,
-          size: Math.random() < 0.5 ? 2 : 1,
-          color: pick(),
-        });
-      }
-      // busa di permukaan: tetes rendah menyebar keluar dari badan ikan
-      for (let n = 0; n < 14; n++) {
-        const a = Math.random() * Math.PI * 2;
-        const seg = f ? f.spine[Math.floor(Math.random() * 12)] : c;
-        sp.drops.push({
-          x: seg.x + Math.cos(a) * 8 * k0,
-          y: seg.y + Math.sin(a) * 6 * k0,
-          vx: Math.cos(a) * (10 + Math.random() * 14),
-          vy: -(4 + Math.random() * 8),
-          born: now,
-          life: 0.9 + Math.random() * 0.7,
-          size: Math.random() < 0.4 ? 2 : 1,
-          color: pick(),
-        });
-      }
+    const spawnFishRipple = (f: Fish) => {
+      const tail = f.spine[SEG - 1];
+      const before = f.spine[SEG - 4];
+      const d = Math.hypot(tail.x - before.x, tail.y - before.y) || 1;
+      ripples.push({
+        x: tail.x + ((tail.x - before.x) / d) * 4 * k0,
+        y: tail.y + ((tail.y - before.y) / d) * 4 * k0,
+        born: now,
+        life: 1.9 + Math.random() * 0.5,
+        // ukuran riak mengikuti skala ikan (diameter akhir ±115-150px desktop)
+        r0: 6 * Math.max(0.55, k0),
+        r1: (20 + Math.random() * 6) * Math.max(0.55, k0),
+      });
     };
 
-    const updateSplashes = () => {
-      fish.forEach((_, i) => {
-        if (now >= nextSplash[i]) {
-          splashes.push({ fish: i, cx: 0, cy: 0, born: now, waves: 0, drops: [] });
-          nextSplash[i] = now + SPLASH_FOR + 2.5 + Math.random() * 3.5;
+    const updateRipples = () => {
+      fish.forEach((f, i) => {
+        if (now >= nextRipple[i]) {
+          spawnFishRipple(f);
+          nextRipple[i] = now + 1.5 + Math.random() * 1.5;
         }
       });
-      splashes = splashes.filter((sp) => now - sp.born < SPLASH_FOR + 0.6);
-      for (const sp of splashes) {
-        // gelombang tetes baru tiap 0,5 detik selama cipratan berlangsung
-        while (sp.waves < 6 && now - sp.born >= sp.waves * 0.5) {
-          spawnWave(sp);
-          sp.waves++;
-        }
-        sp.drops = sp.drops.filter((d) => now - d.born < d.life);
-      }
+      ripples = ripples.filter((r) => now - r.born < r.life);
     };
 
-    // cincin riak di sekeliling ikan, digambar sebelum ikan
-    const drawSplashRings = (dark: boolean) => {
-      for (const sp of splashes) {
-        const head = splashCenter(sp);
-        for (let ring = 0; ring < 4; ring++) {
-          const age = now - sp.born - ring * 0.55;
-          if (age < 0 || age > 1.7) continue;
-          ctx.globalAlpha = (1 - age / 1.7) * 0.85;
-          ctx.fillStyle = dark ? "#7dd3fc" : "#0284c7";
-          const rad = (5 + age * 24) * Math.max(0.6, k0);
-          for (let a = 0; a < Math.PI * 2; a += 2.5 / rad) {
-            ctx.fillRect(Math.round(head.x + Math.cos(a) * rad), Math.round(head.y + Math.sin(a) * rad * 0.65), 1, 1);
-          }
-        }
-      }
-      ctx.globalAlpha = 1;
-    };
-
-    // tetes cipratan melompat lalu jatuh (gravitasi), digambar sesudah ikan
-    const drawSplashDrops = (dt: number) => {
-      for (const sp of splashes) {
-        for (const d of sp.drops) {
-          d.vy += 58 * dt;
-          d.x += d.vx * dt;
-          d.y += d.vy * dt;
-          const age = now - d.born;
-          ctx.globalAlpha = Math.max(0, 1 - age / d.life);
-          ctx.fillStyle = d.color;
-          ctx.fillRect(Math.round(d.x), Math.round(d.y), d.size, d.size);
+    const drawRipples = (dark: boolean) => {
+      for (const r of ripples) {
+        const t = (now - r.born) / r.life;
+        if (t < 0 || t > 1) continue;
+        // mengembang melambat di akhir, paling jelas di awal-tengah umur
+        const rad = r.r0 + (r.r1 - r.r0) * (1 - (1 - t) * (1 - t));
+        ctx.globalAlpha = Math.sin(Math.PI * Math.pow(t, 0.8)) * 0.9;
+        ctx.fillStyle = dark ? "#5a78a0" : "#bed2f5";
+        for (let a = 0; a < Math.PI * 2; a += 1.6 / rad) {
+          ctx.fillRect(Math.round(r.x + Math.cos(a) * rad), Math.round(r.y + Math.sin(a) * rad), 1, 1);
         }
       }
       ctx.globalAlpha = 1;
@@ -179,8 +128,7 @@ export function KoiPond() {
       }
       const p = { x: e.clientX / PX, y: e.clientY / PX };
       lure = { ...p, until: now + 4 };
-      splashes.push({ fish: -1, cx: p.x, cy: p.y, born: now, waves: 0, drops: [] });
-      ripples.push({ ...p, born: now }, { ...p, born: now + 0.25 });
+      ripples.push({ ...p, born: now, life: 2.2, r0: 6, r1: 38 });
     };
 
     // isi poligon per baris, supaya tepinya tetap tajam (tanpa anti-alias)
@@ -337,25 +285,12 @@ export function KoiPond() {
     const render = (dt: number) => {
       const dark = document.documentElement.classList.contains("dark");
       ctx.clearRect(0, 0, W, H);
-      ripples = ripples.filter((r) => now - r.born < 1.4);
-      for (const r of ripples) {
-        const age = now - r.born;
-        if (age < 0) continue;
-        ctx.globalAlpha = 1 - age / 1.4;
-        ctx.fillStyle = dark ? "#7dd3fc" : "#0284c7";
-        const rad = 3 + age * 22;
-        for (let a = 0; a < Math.PI * 2; a += 2.5 / rad) {
-          ctx.fillRect(Math.round(r.x + Math.cos(a) * rad), Math.round(r.y + Math.sin(a) * rad * 0.7), 1, 1);
-        }
-      }
-      ctx.globalAlpha = 1;
-      updateSplashes();
-      drawSplashRings(dark);
+      updateRipples();
+      drawRipples(dark);
       fish.forEach((f, i) => {
         swim(f, i, dt);
         drawFish(f);
       });
-      drawSplashDrops(dt);
     };
 
     let raf = 0;
