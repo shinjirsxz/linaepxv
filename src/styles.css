@@ -1451,3 +1451,41 @@ body {
 
 /* Navbar atas & bawah selalu diam di tempat saat di-scroll */
 .site-shell { padding-top: calc(5rem + env(safe-area-inset-top, 0px)); }
+
+/* ══ Hero beranda: tiga maskot generasi + judul ══ */
+.home-mono .ff-hero { display: grid; gap: 1.75rem; margin: 0; padding: 1rem 0 2rem; background: none;
+  border: 0; border-radius: 0; box-shadow: none; text-align: center; }
+.home-mono .ff-hero::before, .home-mono .ff-hero::after { display: none; }
+.hero-art { display: flex; justify-content: center; align-items: center; padding-block: .75rem; }
+.hero-art img { width: 34%; max-width: 11rem; height: auto; aspect-ratio: 1; border-radius: 22px; border: 4px solid #fff;
+  box-shadow: 0 14px 28px -14px rgb(16 20 38 / .45); }
+.hero-art img:nth-child(1) { rotate: -8deg; margin-right: -3%; }
+.hero-art img:nth-child(2) { position: relative; z-index: 1; width: 40%; max-width: 13rem; }
+.hero-art img:nth-child(3) { rotate: 8deg; margin-left: -3%; }
+.home-mono .ff-hero h1 { margin: 0 auto .8rem; max-width: 16ch; text-shadow: none; text-wrap: balance;
+  font-size: clamp(1.9rem, 8vw, 3.25rem); line-height: 1.08; font-weight: 900; }
+.home-mono .ff-hero p { margin: 0 auto; max-width: 32rem; font-size: 1rem; }
+.home-mono .ff-hero-actions { justify-content: center; }
+.ff-hero-actions a { min-height: 3rem; padding-inline: 1.5rem; display: inline-flex; align-items: center; }
+@media (min-width: 900px) {
+  .home-mono .ff-hero { grid-template-columns: 1.1fr 1fr; align-items: center; text-align: left; }
+  .hero-art { order: 2; }
+  .home-mono .ff-hero h1, .home-mono .ff-hero p { margin-inline: 0; }
+  .home-mono .ff-hero-actions { justify-content: flex-start; }
+}
+
+/* ══ Podium emas, perak, perunggu ══ */
+.pd { display: grid; grid-template-columns: 1fr 1.15fr 1fr; align-items: end; gap: .5rem; margin: 0; padding: .5rem 0 0;
+  list-style: none; border-bottom: 4px solid var(--ink); }
+.pd-col { min-width: 0; text-align: center; }
+.pd-1 { --medal: #f5b301; --medal-soft: #ffe9a3; --h: 7.5rem; }
+.pd-2 { --medal: #9aa6b8; --medal-soft: #e6ebf2; --h: 5.25rem; }
+.pd-3 { --medal: #c97a3d; --medal-soft: #f6d3b5; --h: 3.75rem; }
+.pd-who { display: flex; flex-direction: column; align-items: center; }
+.pd-crown { width: 1.9rem; height: 1.9rem; color: #f5b301; fill: #ffe9a3; margin-bottom: .2rem; }
+.pd-avatar { display: inline-flex; padding: 3px; border-radius: 999px; border: 3px solid var(--medal); background: #fff; }
+.pd-name { width: 100%; margin-top: .5rem; padding-inline: .2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .95rem; }
+.pd-label { font-size: .75rem; color: var(--ink-soft); }
+.pd-block { display: grid; place-items: center; height: var(--h); margin-top: .6rem; border-radius: 14px 14px 0 0;
+  border-top: 6px solid var(--medal); background: linear-gradient(var(--medal-soft), #fff);
+  color: #101426; font-size: 2rem; font-weight: 900; }
