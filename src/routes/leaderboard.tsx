@@ -14,6 +14,7 @@ import { CalendarCheck, ChevronDown, Search, Trophy, Users } from "lucide-react"
 import { seo, webPageLd, breadcrumbLd, graph } from "../lib/seo";
 
 import { fetchPublicLeaderboard } from "../lib/absen-public";
+import { LEADERBOARD_ACTIVE_DAYS } from "../lib/site-config";
 import { RankAvatar, RankName } from "../components/RankAvatar";
 import { Podium } from "../components/Podium";
 import { usePauseOffscreen } from "../hooks/use-pause-offscreen";
@@ -233,7 +234,7 @@ function LeaderboardPage() {
         </div>
         <p className="mt-3 text-muted-foreground">
           Ketik <code className="rounded-md border border-border bg-background px-1.5 py-0.5 font-mono text-sm font-semibold text-foreground">.absen</code>{" "}
-          di grup WhatsApp. Peringkat di sini ikut berubah otomatis.
+          di grup WhatsApp. Peringkat di sini ikut berubah otomatis. Yang tidak absen lebih dari {LEADERBOARD_ACTIVE_DAYS} hari disembunyikan.
         </p>
       </header>
 
@@ -257,8 +258,8 @@ function LeaderboardPage() {
 
       {entries && entries.length === 0 && (
         <div className="glass-card mt-8 p-5 text-center">
-          <p className="text-lg font-semibold">Belum ada yang absen</p>
-          <p className="mt-1 text-sm text-muted-foreground">Jadi yang pertama: ketik .absen di grup.</p>
+          <p className="text-lg font-semibold">Belum ada member aktif</p>
+          <p className="mt-1 text-sm text-muted-foreground">Ketik .absen di grup untuk muncul di sini.</p>
         </div>
       )}
 
