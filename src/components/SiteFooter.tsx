@@ -26,9 +26,9 @@ export function SiteFooter() {
           <p>{SITE_DESCRIPTION}</p>
         </div>
 
-        <div>
+        <nav aria-label="Jelajahi">
           <h3 className="site-footer-title">Jelajahi</h3>
-          <ul className="site-footer-list">
+          <ul className="site-footer-list is-split">
             <li><Link to="/">{t.nav.home}</Link></li>
             <li><Link to="/generations">{t.nav.generations}</Link></li>
             <li><Link to="/leaderboard">{t.nav.leaderboard}</Link></li>
@@ -36,15 +36,15 @@ export function SiteFooter() {
             <li><Link to="/tentang">{t.nav.readme}</Link></li>
             <li><Link to="/faq">{t.nav.faq}</Link></li>
           </ul>
-        </div>
+        </nav>
 
-        <div>
+        <nav aria-label="Komunitas">
           <h3 className="site-footer-title">Komunitas</h3>
-          <ul className="site-footer-list">
+          <ul className="site-footer-list is-split">
             <li><Link to="/join">{t.common.joinNow}</Link></li>
             <li>
               <a href={WA_URL_SELECTION} target="_blank" rel="noopener noreferrer">
-                Grup WhatsApp seleksi
+                Grup seleksi
               </a>
             </li>
             <li>
@@ -57,7 +57,7 @@ export function SiteFooter() {
               </a>
             </li>
           </ul>
-        </div>
+        </nav>
       </div>
 
       <div className="site-footer-bar">
