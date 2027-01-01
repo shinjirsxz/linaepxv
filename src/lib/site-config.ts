@@ -42,7 +42,7 @@ export const GEN_FOLLOWER_REQUIREMENTS = [
 /**
  * Aturan penempatan generasi.
  * - Gen 1: creator preset/AMV/L2D/edit dengan MINIMAL 500 followers (wajib seleksi)
- * - Gen 2: creator konten anime, manga, manhwa, manhua (bebas followers, tanpa seleksi)
+ * - Gen 2: creator konten anime, manga, manhwa, manhua (bebas followers)
  * - Gen 3: creator preset/AMV/L2D/edit dengan KURANG DARI 500 followers (wajib seleksi)
  *
  * Logika pickGen di $action.ts perlu disesuaikan karena sekarang penentuan gen
@@ -61,7 +61,7 @@ export const GEN_RULES = [
     contentType: "anime" as const,
     minFollowers: 0,
     label: "Creator Anime & Manga",
-    desc: "Khusus creator konten anime, manga, manhwa, manhua, dan sejenisnya. Bebas followers, langsung masuk tanpa seleksi ketat.",
+    desc: "Khusus creator konten anime, manga, manhwa, manhua, dan sejenisnya. Bebas followers, masuk lewat grup seleksi.",
   },
   {
     gen: "Gen 3",
@@ -72,7 +72,7 @@ export const GEN_RULES = [
   },
 ] as const;
 
-/** Hashtag wajib yang harus ada di caption video verifikasi. */
+/** Hashtag wajib yang harus ada di caption video karya. */
 export const SELECTION_HASHTAG = "5fcreator";
 
 /**
@@ -93,11 +93,13 @@ export const MEMBER_TIKTOK_USERNAMES: string[] = [
   // "username_anggota2",
 ];
 
-/** Masa berlaku ID + OTP seleksi (harus sama dengan yang dipakai bot WA). */
-export const SELECTION_OTP_TTL_MS = 5 * 60 * 1000; // 5 menit
+/* ── Leaderboard ─────────────────────────────────────────────────────── */
 
-/** Endpoint API internal untuk alur seleksi berbasis OTP. */
-export const SELECTION_API_BASE = "/api/selection";
+/**
+ * Member yang tidak .absen lebih dari sekian hari disembunyikan dari website
+ * (datanya tetap ada di database, dan muncul lagi begitu absen).
+ */
+export const LEADERBOARD_ACTIVE_DAYS = 7;
 
 /* ── Counter kunjungan (halaman /join) ───────────────────────────────── */
 
