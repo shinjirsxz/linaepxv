@@ -18,6 +18,7 @@ export const GEN_MEMBER_COUNTS = [
   { gen: "Gen 3", count: 146 },
 ];
 
+/** followers = syarat MINIMAL. Gen 2 tidak punya minimal, tapi MAKSIMAL 500. */
 export const GEN_FOLLOWER_REQUIREMENTS = [
   { gen: "Gen 1", followers: 500 },
   { gen: "Gen 2", followers: 0 },
@@ -29,7 +30,7 @@ export const GEN_FOLLOWER_REQUIREMENTS = [
  * gen yang tepat berdasarkan caption/bio TikTok pengguna.
  *
  * Gen 1 → creator preset, AMV, L2D, edit video (wajib 500+ followers)
- * Gen 2 → creator konten anime, manga, manhwa, manhua, dll (bebas followers)
+ * Gen 2 → creator konten anime, manga, manhwa, manhua, dll (maksimal 500 followers)
  * Gen 3 → sama seperti Gen 1 (preset/AMV/L2D/edit) tapi bebas followers
  *
  * AI mendeteksi konten dari caption video yang di-submit:
@@ -42,7 +43,7 @@ export const GEN_FOLLOWER_REQUIREMENTS = [
 /**
  * Aturan penempatan generasi.
  * - Gen 1: creator preset/AMV/L2D/edit dengan MINIMAL 500 followers (wajib seleksi)
- * - Gen 2: creator konten anime, manga, manhwa, manhua (bebas followers)
+ * - Gen 2: creator konten anime, manga, manhwa, manhua (maksimal 500 followers)
  * - Gen 3: creator preset/AMV/L2D/edit dengan KURANG DARI 500 followers (wajib seleksi)
  *
  * Logika pickGen di $action.ts perlu disesuaikan karena sekarang penentuan gen
@@ -61,7 +62,7 @@ export const GEN_RULES = [
     contentType: "anime" as const,
     minFollowers: 0,
     label: "Creator Anime & Manga",
-    desc: "Khusus creator konten anime, manga, manhwa, manhua, dan sejenisnya. Bebas followers, masuk lewat grup seleksi.",
+    desc: "Khusus creator konten anime, manga, manhwa, manhua, dan sejenisnya. Maksimal 500 followers, masuk lewat grup seleksi.",
   },
   {
     gen: "Gen 3",

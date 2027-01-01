@@ -129,7 +129,7 @@ export const en = {
       badge: "No Selection",
       title: "Direct Path",
       audience: "For anime, manga, manhwa, manhua content creators (Gen 2).",
-      desc: "No strict selection needed. Gen 2 is dedicated to anime, manga, manhwa, manhua creators. Join directly with no follower requirements.",
+      desc: "No strict selection needed. Gen 2 is dedicated to anime, manga, manhwa, manhua creators. Maximum 500 followers.",
       cta: "Join Directly",
     },
     reqTitle: "General Requirements",
@@ -257,7 +257,7 @@ export const en = {
       },
       {
         q: "What's the difference between Gen 1, Gen 2, and Gen 3?",
-        a: "Gen 1 is for preset, AMV, L2D, and video edit creators with at least 500 followers. Gen 2 is for anime, manga, manhwa, and manhua content creators with no follower requirement. Gen 3 is the same as Gen 1 but with no follower requirement, perfect for beginners.",
+        a: "Gen 1 is for preset, AMV, L2D, and video edit creators with at least 500 followers. Gen 2 is for anime, manga, manhwa, and manhua content creators with at most 500 followers. Gen 3 is the same as Gen 1 but with no follower requirement, perfect for beginners.",
       },
       {
         q: "How does AI determine my generation?",
@@ -273,7 +273,7 @@ export const en = {
       },
       {
         q: "Is there a follower requirement for Gen 2 and Gen 3?",
-        a: "No. Gen 2 and Gen 3 have no follower requirements, so even brand new accounts are welcome. Only Gen 1 requires a minimum of 500 followers.",
+        a: "Gen 2 allows at most 500 followers. Gen 3 has no follower requirement. Only Gen 1 requires a minimum of 500 followers.",
       },
       {
         q: "How long does the selection take?",
@@ -281,7 +281,7 @@ export const en = {
       },
       {
         q: "I make anime content but have 1,000 followers. Which gen am I?",
-        a: "Gen 2. Anime/manga content creators always go to Gen 2 regardless of follower count.",
+        a: "Gen 2 is limited to 500 followers, so ask an admin in the selection group.",
       },
       {
         q: "I make preset content but only have 100 followers. Which gen am I?",

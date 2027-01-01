@@ -70,7 +70,7 @@ export const readme = {
             {
               ul: [
                 "*Gen 1:* Khusus creator preset, AMV, L2D, dan edit video. Syarat minimal 500 followers.",
-                "*Gen 2:* Khusus creator konten anime, manga, manhwa, dan manhua. Tanpa syarat followers.",
+                "*Gen 2:* Khusus creator konten anime, manga, manhwa, dan manhua. Maksimal 500 followers.",
                 "*Gen 3:* Sama seperti Gen 1 (preset / AMV / edit), tapi bebas followers. Cocok buat yang baru mulai.",
               ],
             },
@@ -82,7 +82,7 @@ export const readme = {
             "Dilihat dari 2 hal: jenis konten + jumlah followers.",
             {
               ul: [
-                "Konten anime / manga / manhwa / manhua = *Gen 2*",
+                "Konten anime / manga / manhwa / manhua + maksimal 500 followers = *Gen 2*",
                 "Konten preset / AMV / edit + 500 followers ke atas = *Gen 1*",
                 "Konten preset / AMV / edit + di bawah 500 followers = *Gen 3*",
               ],
@@ -91,7 +91,7 @@ export const readme = {
         },
         {
           q: "Saya creator anime tapi punya 1.000 followers, masuk Gen berapa?",
-          a: ["Masuk *Gen 2*.\nKonten anime / manga selalu masuk Gen 2, followers-nya gak ngaruh."],
+          a: ["Belum bisa masuk *Gen 2*, karena Gen 2 maksimal 500 followers.\nTanya admin di grup seleksi buat arahan selanjutnya."],
         },
         {
           q: "Saya creator preset tapi followers masih 100, masuk Gen berapa?",
@@ -125,7 +125,7 @@ export const readme = {
         },
         {
           q: "Apakah ada syarat followers untuk Gen 2 dan Gen 3?",
-          a: ["Tidak ada.\nGen 2 dan Gen 3 bebas followers, akun baru pun bisa daftar. Hanya Gen 1 yang wajib minimal 500 followers."],
+          a: ["*Gen 2:* maksimal 500 followers.\n*Gen 3:* bebas followers.\nAkun baru pun bisa daftar. Hanya Gen 1 yang wajib minimal 500 followers."],
         },
         {
           q: "Berapa lama proses seleksinya?",
