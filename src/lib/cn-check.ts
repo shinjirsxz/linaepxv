@@ -7,8 +7,7 @@
  *   - 𝟓𝐅  (5F)
  *   - 𝐅𝐢𝐯𝐞𝐅𝐚𝐢𝐥  (FiveFail)
  *
- * File ini dipakai bersama oleh client (langkah 3 di /join) dan server
- * (endpoint /api/selection/*) supaya aturannya selalu sama.
+ * Dipakai oleh daftar anggota dan panduan supaya aturannya selalu sama.
  */
 
 export const CN_TAGS = ["火", "𝟓𝐅", "𝐅𝐢𝐯𝐞𝐅𝐚𝐢𝐥"] as const;
