@@ -1,3 +1,4 @@
+import { MotionCard } from "../components/MotionCard";
 import { DocPage } from "../components/DocPage";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useI18n } from "../lib/i18n";
@@ -28,6 +29,8 @@ function TentangPage() {
       title={r.title}
       intro={r.intro}
       sections={[
+        { title: r.visionTitle, body: <p>{r.vision}</p> },
+        { title: r.benefitsTitle, body: <div className="ff-benefits">{r.benefits.map((b, i) => <MotionCard key={b.title} index={i} className="m-card"><h3>{b.title}</h3><p>{b.desc}</p></MotionCard>)}</div> },
         { title: r.purposeTitle, body: <ul>{r.purposes.map((p) => <li key={p}>{p}</li>)}</ul> },
         { title: r.rolesTitle, body: <ul>{r.roles.map((x) => <li key={x.title}><strong>{x.title}:</strong> {x.desc}</li>)}</ul> },
         { title: r.rulesTitle, body: <ul>{r.rules.map((x) => <li key={x}>{x}</li>)}</ul> },
