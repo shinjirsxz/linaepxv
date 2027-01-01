@@ -9,6 +9,14 @@ export const readme = {
   title: "Tentang - Five Fail",
   intro:
     "Five Fail adalah marga editor & kreator anime di TikTok. Tempat ngumpul untuk belajar, kolaborasi project, dan mendapatkan teman baru.",
+  visionTitle: "Visi",
+  vision: "Menyatukan para konten creator untuk berkembang dan berkarya bersama hingga memiliki nama.",
+  benefitsTitle: "Keuntungan",
+  benefits: [
+    { title: "Teman", desc: "Kenal dan akrab dengan sesama creator." },
+    { title: "Pengalaman", desc: "Berkarya bersama hingga memiliki nama." },
+    { title: "Pacar, mungkin?", desc: "Tidak dijamin, tapi siapa tahu." },
+  ],
   purposeTitle: "Tujuan Utama",
   purposes: [
     "Wadah belajar editing anime untuk pemula sampai senior.",
