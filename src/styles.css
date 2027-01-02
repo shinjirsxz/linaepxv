@@ -1723,3 +1723,42 @@ html.dark .site-footer { background: rgb(10 14 20 / .18); }
 /* Perbaikan hasil cek screenshot: judul hero rata kiri penuh di HP, statistik menyatu seperti tabel. */
 .home-mono .ff-hero h1 { margin-inline: 0; max-width: 14ch; }
 .home-mono .ff-stats { gap: 1px; }
+
+/* ══ Tema musiman (data-season dipasang oleh lib/season.ts) ══ */
+:root[data-season="tahunbaru"] { --s1:#f5b301; --s2:#7c3aed; --s-icon:"🎆"; --s-text:"Selamat Tahun Baru"; }
+:root[data-season="imlek"]     { --s1:#dc2626; --s2:#f5b301; --s-icon:"🏮"; --s-text:"Gong Xi Fa Cai"; }
+:root[data-season="puasa"]     { --s1:#059669; --s2:#d4a017; --s-icon:"🌙"; --s-text:"Selamat menunaikan ibadah puasa"; }
+:root[data-season="lebaran"]   { --s1:#16a34a; --s2:#eab308; --s-icon:"✨"; --s-text:"Selamat Idul Fitri, mohon maaf lahir batin"; }
+:root[data-season="iduladha"]  { --s1:#15803d; --s2:#a16207; --s-icon:"🕌"; --s-text:"Selamat Idul Adha"; }
+:root[data-season="merdeka"]   { --s1:#dc2626; --s2:#f87171; --s-icon:"🇮🇩"; --s-text:"Dirgahayu Republik Indonesia"; }
+:root[data-season="halloween"] { --s1:#ea580c; --s2:#6d28d9; --s-icon:"🎃"; --s-text:"Happy Halloween"; }
+:root[data-season="natal"]     { --s1:#dc2626; --s2:#15803d; --s-icon:"🎄"; --s-text:"Selamat Natal"; }
+
+/* Banner ucapan di atas konten */
+:root[data-season] .site-content::before {
+  content: var(--s-icon) "  " var(--s-text) "  " var(--s-icon);
+  display: block; text-align: center; padding: .45rem .75rem;
+  font-size: .8rem; font-weight: 700; color: #fff;
+  background: linear-gradient(90deg, var(--s1), var(--s2));
+  text-shadow: 0 1px 2px rgb(0 0 0 / .5);
+}
+/* Border leaderboard juara 1-3 */
+:root[data-season] .rk-row-top {
+  background:
+    linear-gradient(var(--card-solid), var(--card-solid)) padding-box,
+    linear-gradient(90deg, var(--s1), var(--s2), var(--s1)) border-box;
+  background-size: 100% 100%, 200% 100%;
+  background-repeat: no-repeat, repeat-x;
+}
+:root[data-season] .rk-row-solid { border-color: var(--s1); }
+:root[data-season] .rk-row-flat { box-shadow: inset 3px 0 0 var(--s1); }
+/* Podium, kartu, tombol */
+:root[data-season] .pd-avatar { border-color: var(--s1); box-shadow: 0 0 0 3px var(--s2); }
+:root[data-season] .pd-block { border-top: 4px solid var(--s1); }
+:root[data-season] .pd-who::after { content: var(--s-icon); }
+:root[data-season] .glass-card { border-color: color-mix(in srgb, var(--s1) 45%, transparent); }
+:root[data-season] .btn-primary { background: var(--s1); border-color: var(--s1); color: #fff; }
+
+/* Statistik: total + 4 generasi */
+.ff-stats div:first-child { grid-column: 1 / -1; }
+@media (min-width: 768px) { .ff-stats { grid-template-columns: repeat(5, 1fr); } .ff-stats div:first-child { grid-column: auto; } }
