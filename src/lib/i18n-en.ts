@@ -47,6 +47,11 @@ export const en = {
         tag: "The newbie gen",
         desc: "Coming soon.",
       },
+      {
+        title: "Five Fail Gen 4",
+        tag: "The new gen",
+        desc: "Coming soon.",
+      },
     ],
     flowTitle: "Selection Flow",
     flowDesc: "Four steps to officially join the clan.",
