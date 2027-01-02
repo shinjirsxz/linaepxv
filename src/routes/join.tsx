@@ -11,7 +11,7 @@ import { hitVisitCounter, formatCompact } from "../lib/visit-counter";
 import { seo, webPageLd, breadcrumbLd, graph } from "../lib/seo";
 
 const DESCRIPTION =
-  "Link resmi grup WhatsApp Five Fail: grup seleksi untuk bergabung ke Gen 1, Gen 2, atau Gen 3.";
+  "Link resmi grup WhatsApp Five Fail: grup seleksi untuk bergabung ke Gen 1 sampai Gen 4.";
 
 export const Route = createFileRoute("/join")({
   head: () =>
