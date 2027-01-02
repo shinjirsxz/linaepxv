@@ -6,7 +6,7 @@
 
 export const gens = {
   title: "Generasi Five Fail",
-  desc: "Tiga generasi, dalam satu marga.",
+  desc: "Empat generasi, dalam satu marga.",
   items: [
     {
       subtitle: "Gen para sepuh - isinya sepuh semua jirs 😂",
@@ -17,5 +17,6 @@ export const gens = {
       body: "Generasi creator anime, manhwa, & manhua. Lagi naik level pelan-pelan.",
     },
     { subtitle: "Gen sider - full sider 😔", body: "Generasi sider 🤭" },
+    { subtitle: "Gen anomali - isinya orang stress semua 😂", body: "Generasi creator anime, manhwa, & manhua, lagi naik pelan-pelan" },
   ],
 } as const;
