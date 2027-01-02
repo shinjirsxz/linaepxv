@@ -50,6 +50,11 @@ const dictionaries = {
           tag: "Gen newbie",
           desc: "Open Member.",
         },
+        {
+          title: "Five Fail Gen 4",
+          tag: "Gen baru",
+          desc: "Open Member",
+        },
       ],
       flowTitle: "Alur Seleksi",
       flowDesc: "Empat langkah untuk resmi jadi bagian marga.",
