@@ -13,6 +13,19 @@ const COLORS = [
   { body: "#fdfdfd", light: "#4c8df0", dark: "#14161c", patch: "#2456d6", patchDark: "#173a8f", shade: "#dbe4f5", fin: "#a9c8ff" }, // putih-biru
 ];
 
+/* Topi ikan per tema musiman. Huruf = warna, titik = kosong. Baris bawah menempel di kepala. */
+const HAT_COLORS: Record<string, string> = { r: "#d92b2f", w: "#ffffff", k: "#14161c", g: "#f5b301", e: "#15803d", p: "#6d28d9", o: "#ea580c" };
+const HATS: Record<string, string[]> = {
+  natal: [".....rrww", "....rrrww", "...rrrr..", "..rrrrr..", ".rrrrrrr.", "wwwwwwwww", "wwwwwwwww"],
+  tahunbaru: ["....w....", "....p....", "...ggg...", "...ppp...", "..ggggg..", "..ppppp..", ".ggggggg."],
+  imlek: ["....g....", "...ggg...", "..rrrrr..", ".rrrgrrr.", ".rrrrrrr.", "ggggggggg"],
+  puasa: [".kkkkkkk.", "kkkkkkkkk", "kkkkkkkkk", "kkkkkkkkk", "ggggggggg"],
+  lebaran: [".eeeeeee.", "eeeeeeeee", "eegeegeee", "eeeeeeeee", "ggggggggg"],
+  iduladha: ["...wwww..", ".wwwwwww.", "wwkwwwwww", "wwwwkkwww", ".eeeeeee."],
+  merdeka: ["rrrrrrrrr.r", "rrrrrrrrrrr", "wwwwwwwwwww", "wwwwwwwww.w"],
+  halloween: ["......p..", "....ppp..", "....pp...", "...ppp...", "..ooooo..", "ppppppppp"],
+};
+
 type Pt = { x: number; y: number };
 type Fish = { c: (typeof COLORS)[number]; spine: Pt[]; angle: number; goal: Pt; phase: number; phase0: number };
 
@@ -279,6 +292,31 @@ export function KoiPond() {
         ctx.fillStyle = "#000000";
         ctx.fillRect(x, y, 2, 2);
       }
+      drawHat(at(3, 0, 0));
+    };
+
+    // topi selalu tegak (tidak ikut berputar) supaya bentuknya tetap terbaca
+    const drawHat = (head: Pt) => {
+      const hat = HATS[document.documentElement.dataset.season ?? ""];
+      if (!hat) return;
+      const size = Math.max(1, Math.round(k0 * 3));
+      const left = Math.round(head.x - (hat[0].length * size) / 2);
+      const top = Math.round(head.y - hat.length * size);
+      // garis tepi gelap supaya bagian putih tidak menyatu dengan badan ikan
+      ctx.fillStyle = "#14161c";
+      hat.forEach((row, y) => {
+        [...row].forEach((ch, x) => {
+          if (HAT_COLORS[ch]) ctx.fillRect(left + x * size - 1, top + y * size - 1, size + 2, size + 2);
+        });
+      });
+      hat.forEach((row, y) => {
+        [...row].forEach((ch, x) => {
+          const color = HAT_COLORS[ch];
+          if (!color) return;
+          ctx.fillStyle = color;
+          ctx.fillRect(left + x * size, top + y * size, size, size);
+        });
+      });
     };
 
 
