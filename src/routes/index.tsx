@@ -18,7 +18,7 @@ export const Route = createFileRoute("/")({
     seo({
       title: "Five Fail",
       description:
-        "Five Fail: marga editor & kreator anime di TikTok. Selalu open member, gabung Gen 1, Gen 2, atau Gen 3 lewat seleksi terbuka.",
+        "Five Fail: marga editor & kreator anime di TikTok. Selalu open member, gabung Gen 1 sampai Gen 4 lewat seleksi terbuka.",
       path: "/",
       jsonLd: graph(organizationLd, websiteLd, webPageLd("WebPage", {
         name: "Five Fail Marga Editor & Kreator Anime",
@@ -36,7 +36,7 @@ const FEATURES = [
   },
   {
     title: "Berkolaborasi",
-    desc: "Satu marga, tiga generasi. Kenal sesama editor & kreator, saling dukung, dan ngegas bareng.",
+    desc: "Satu marga, empat generasi. Kenal sesama editor & kreator, saling dukung, dan ngegas bareng.",
   },
   {
     title: "Bertumbuh",
