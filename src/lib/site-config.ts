@@ -6,23 +6,26 @@ export const WA_URL_SELECTION = "https://chat.whatsapp.com/GSSOd6AmeiE8576CXgsxC
  * Link grup WhatsApp tujuan setelah dinyatakan LOLOS seleksi,
  * berbeda per generasi karena tiap gen punya grup WA sendiri.
  */
-export const WA_URL_BY_GEN: Record<"Gen 1" | "Gen 2" | "Gen 3", string> = {
+export const WA_URL_BY_GEN: Record<"Gen 1" | "Gen 2" | "Gen 3" | "Gen 4", string> = {
   "Gen 1": "https://chat.whatsapp.com/FXLKx8b5QWK6bBgCptRDmI?s=cl&p=a&iam=2",
   "Gen 2": "https://chat.whatsapp.com/HxYPx1jhVVXDrjHL2YMDmt?s=cl&p=a&iam=2",
   "Gen 3": "https://chat.whatsapp.com/CO86TktXunUFoiwFIgj00k?s=cl&p=a&mlu=4&ilr=4",
+  "Gen 4": "", // TODO: isi link grup WA Gen 4
 };
 
 export const GEN_MEMBER_COUNTS = [
   { gen: "Gen 1", count: 330 },
   { gen: "Gen 2", count: 97 },
   { gen: "Gen 3", count: 146 },
+  { gen: "Gen 4", count: 31 }, // TODO: isi jumlah member
 ];
 
 /** followers = syarat MINIMAL. Gen 2 tidak punya minimal, tapi MAKSIMAL 500. */
 export const GEN_FOLLOWER_REQUIREMENTS = [
   { gen: "Gen 1", followers: 500 },
-  { gen: "Gen 2", followers: 0 },
+  { gen: "Gen 2", followers: 500 },
   { gen: "Gen 3", followers: 0 },
+  { gen: "Gen 4", followers: 0 },
 ];
 
 /**
@@ -70,6 +73,13 @@ export const GEN_RULES = [
     minFollowers: 0,
     label: "Creator Preset & AMV (Pemula)",
     desc: "Sama seperti Gen 1 namun tanpa syarat followers minimal. Cocok untuk creator preset/AMV/edit yang baru mulai membangun akun.",
+  },
+  {
+    gen: "Gen 4",
+    contentType: "preset" as const,
+    minFollowers: 0,
+    label: "Segera dibuka",
+    desc: "Generasi keempat Five Fail. Syarat dan fokus konten diumumkan segera.",
   },
 ] as const;
 
@@ -126,7 +136,7 @@ export const OG_IMAGE_URL = `${SITE_URL}/og/home.jpg?v=3`;
 export const SITE_NAME = "Five Fail";
 export const SITE_TAGLINE = "Marga Editor & Kreator Anime";
 export const SITE_DESCRIPTION =
-  "Five Fail adalah marga editor & kreator anime di TikTok. Selalu open member, gabung Gen 1, Gen 2, atau Gen 3 lewat seleksi terbuka.";
+  "Five Fail adalah marga editor & kreator anime di TikTok. Selalu open member, gabung Gen 1 sampai Gen 4 lewat seleksi terbuka.";
 
 /* ── Kredit pembuat ──────────────────────────────────────────────────── */
 
