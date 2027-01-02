@@ -12,12 +12,12 @@ export const Route = createFileRoute("/generations")({
     seo({
       title: "Generasi Five Fail",
       description:
-        "Tiga generasi Five Fail: Gen 1 (preset & AMV), Gen 2 (kreator anime & manga), Gen 3 (pemula). Lihat jumlah member dan syaratnya.",
+        "Empat generasi Five Fail: Gen 1 (preset & AMV), Gen 2 (kreator anime & manga), Gen 3 (pemula), Gen 4 (segera). Lihat jumlah member dan syaratnya.",
       path: "/generations",
       jsonLd: graph(
         webPageLd("CollectionPage", {
           name: "Generasi Five Fail",
-          description: "Tiga generasi Five Fail: dari sepuh sampai newbie.",
+          description: "Empat generasi Five Fail: dari sepuh sampai newbie.",
           path: "/generations",
         }),
         breadcrumbLd([
@@ -57,7 +57,7 @@ function GenPage() {
       </WordReveal>
       <p className="mt-2 text-muted-foreground">{gens.desc}</p>
 
-      <div className="mt-6 grid gap-3 md:grid-cols-3">
+      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {genData.map((g, i) => (
           <article
             key={g.title}
