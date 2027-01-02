@@ -6,13 +6,13 @@ export const GEN_MEMBER_COUNTS = [
   { gen: "Gen 1", count: 330 },
   { gen: "Gen 2", count: 97 },
   { gen: "Gen 3", count: 146 },
-  { gen: "Gen 4", count: 0 }, // TODO: isi jumlah member
+  { gen: "Gen 4", count: 31 }, // TODO: isi jumlah member
 ];
 
 /** followers = syarat MINIMAL. Gen 2 tidak punya minimal, tapi MAKSIMAL 500. */
 export const GEN_FOLLOWER_REQUIREMENTS = [
   { gen: "Gen 1", followers: 500 },
-  { gen: "Gen 2", followers: 0 },
+  { gen: "Gen 2", followers: 500 },
   { gen: "Gen 3", followers: 0 },
   { gen: "Gen 4", followers: 0 },
 ];
