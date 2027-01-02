@@ -72,6 +72,7 @@ export const readme = {
                 "*Gen 1:* Khusus creator preset, AMV, L2D, dan edit video. Syarat minimal 500 followers.",
                 "*Gen 2:* Khusus creator konten anime, manga, manhwa, dan manhua. Maksimal 500 followers.",
                 "*Gen 3:* Sama seperti Gen 1 (preset / AMV / edit), tapi bebas followers. Cocok buat yang baru mulai.",
+                "*Gen 4:* Segera dibuka. Syarat diumumkan admin.",
               ],
             },
           ],
