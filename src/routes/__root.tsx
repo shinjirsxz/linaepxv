@@ -1,5 +1,4 @@
 import { MotionConfig } from "motion/react";
-import { SEASON_SCRIPT } from "../lib/season";
 import { SiteNav } from "../components/SiteNav";
 import {
   Outlet,
@@ -183,7 +182,6 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-        <script dangerouslySetInnerHTML={{ __html: SEASON_SCRIPT }} />
       </head>
       <body>
         {children}
