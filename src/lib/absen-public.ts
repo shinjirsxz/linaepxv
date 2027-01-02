@@ -23,7 +23,7 @@ let cache: { at: number; entries: LeaderboardEntry[] } | null = null;
 export const fetchPublicLeaderboard = createServerFn({ method: "GET" }).handler(
   async (): Promise<LeaderboardEntry[]> => {
     const denied = requireSameOrigin(getRequest());
-    if (denied) throw new Error("Tidak diizinkan");
+    if (denied) throw new Error("Not allowed");
 
     if (cache && Date.now() - cache.at < CACHE_MS) return cache.entries;
     const yesterday = wibDaysAgo(1);

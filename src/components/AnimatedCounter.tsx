@@ -72,7 +72,7 @@ export function AnimatedCounter({
 
   return (
     <span ref={spanRef} className={className}>
-      {display.toLocaleString("id-ID")}
+      {display.toLocaleString("en-US")}
       {suffix}
     </span>
   );

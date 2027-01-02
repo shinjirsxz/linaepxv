@@ -17,12 +17,12 @@ const fonts = [400, 700].map((w) => {
 
 // Baris tambahan per halaman (samakan angka member dengan GEN_MEMBER_COUNTS di site-config.ts)
 const EXTRA = {
-  home: { member: 519, generasi: 3, is_open: true },
+  home: { member: 519, generations: 3, is_open: true },
   generations: { gen_1: 326, gen_2: 90, gen_3: 103 },
-  join: { is_open: true, hashtag: "#5fcreator" },
-  readme: { type: "marga", platform: "TikTok" },
+  join: { is_open: true },
+  readme: { type: "clan", platform: "TikTok" },
   faq: { type: "faq", platform: "TikTok" },
-  leaderboard: { perintah: ".absen", live: true },
+  leaderboard: { command: ".absen", live: true },
   system: { server: "Five Fail", is_online: true },
   notfound: { found: false },
 };

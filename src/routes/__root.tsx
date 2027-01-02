@@ -41,13 +41,13 @@ function NotFoundComponent() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="font-display text-6xl font-bold">404</h1>
-        <h2 className="mt-4 text-base font-bold">Halaman tidak ditemukan</h2>
+        <h2 className="mt-4 text-base font-bold">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Alamat yang kamu buka tidak ada atau sudah dipindah.
+          The address you opened doesn't exist or has moved.
         </p>
         <div className="mt-6">
           <Link to="/" className="btn-primary">
-            Ke beranda
+            Go home
           </Link>
         </div>
       </div>
@@ -98,23 +98,23 @@ function ErrorComponent({ error }: { error: unknown; reset: () => void }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="font-display text-xl font-bold">Halaman gagal dimuat</h1>
+        <h1 className="font-display text-xl font-bold">Page failed to load</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Terjadi kesalahan. Kembali ke halaman sebelumnya atau ke beranda.
+          Something went wrong. Go back or return home.
         </p>
         <p className="mt-2 break-words font-mono text-xs text-muted-foreground">{message}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button onClick={handleReload} className="btn-primary">
-            Muat ulang
+            Reload
           </button>
           <button
             onClick={handleTryAgain}
             className="btn-ghost"
           >
-            Kembali
+            Back
           </button>
           <Link to="/" className="btn-ghost">
-            Ke beranda
+            Go home
           </Link>
         </div>
       </div>
@@ -133,7 +133,7 @@ export const Route = createRootRoute({
       { title: `${SITE_NAME} | ${SITE_TAGLINE}` },
       { name: "description", content: SITE_DESCRIPTION },
       { property: "og:site_name", content: SITE_NAME },
-      { property: "og:locale", content: "id_ID" },
+      { property: "og:locale", content: "en_US" },
       { property: "og:title", content: `${SITE_NAME} | ${SITE_TAGLINE}` },
       { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:url", content: SITE_URL },
@@ -178,7 +178,7 @@ export const Route = createRootRoute({
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />

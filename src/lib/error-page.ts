@@ -1,9 +1,9 @@
 export function renderErrorPage(): string {
   return `<!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Halaman gagal dimuat · Five Fail</title>
+    <title>Page failed to load · Five Fail</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
     <style>
@@ -55,11 +55,11 @@ export function renderErrorPage(): string {
           <path d="M12 16h.01" />
         </svg>
       </div>
-      <h1>Halaman gagal dimuat</h1>
-      <p>Terjadi kesalahan di sisi kami. Coba kembali ke halaman sebelumnya atau pulang ke beranda.</p>
+      <h1>Page failed to load</h1>
+      <p>Something went wrong on our side. Go back or return home.</p>
       <div class="actions">
-        <button class="primary" onclick="history.length > 1 ? history.back() : (window.location.href = '/')">Coba lagi</button>
-        <a class="secondary" href="/">Ke beranda</a>
+        <button class="primary" onclick="history.length > 1 ? history.back() : (window.location.href = '/')">Try again</button>
+        <a class="secondary" href="/">Go home</a>
       </div>
       <p class="foot">Five Fail</p>
     </main>

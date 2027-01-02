@@ -14,7 +14,7 @@ export function DocPage({ title, intro, sections, children }: {
       <article className="ff-doc">
         <h1>{title}</h1>
         <blockquote className="ff-doc-intro">{intro}</blockquote>
-        <p className="ff-doc-date">Terakhir diperbarui: 1 Januari 2027</p>
+        <p className="ff-doc-date">Last updated: January 1, 2027</p>
         {sections.map((s, i) => (
           <section key={s.title}>
             <h2>{i + 1}. {s.title}</h2>

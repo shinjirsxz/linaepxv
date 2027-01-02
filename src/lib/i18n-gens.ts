@@ -5,18 +5,18 @@
 // notFound) tetap di i18n.tsx.
 
 export const gens = {
-  title: "Generasi Five Fail",
-  desc: "Empat generasi, dalam satu marga.",
+  title: "Five Fail Generations",
+  desc: "Four generations, one clan.",
   items: [
     {
-      subtitle: "Gen para sepuh - isinya sepuh semua jirs 😂",
-      body: "Generasi pertama yang membangun fondasi marga. Banyak senior, banyak pelajaran.",
+      subtitle: "Veteran gen, nothing but legends 😂",
+      body: "The first generation that laid the foundation. Lots of seniors, lots to learn.",
     },
     {
-      subtitle: "Gen karbit - full karbit ck 😣",
-      body: "Generasi creator anime, manhwa, & manhua. Lagi naik level pelan-pelan.",
+      subtitle: "Fast-track gen, all fast-tracked 😣",
+      body: "Anime, manhwa and manhua creators, levelling up step by step.",
     },
-    { subtitle: "Gen sider - full sider 😔", body: "Generasi sider 🤭" },
-    { subtitle: "Gen Anomali", body: "Generasi creator anime, manhwa, & manhua." },
+    { subtitle: "Silent gen, all lurkers 😔", body: "The lurker generation 🤭" },
+    { subtitle: "Anomaly Gen", body: "Anime, manhwa and manhua creators." },
   ],
 } as const;

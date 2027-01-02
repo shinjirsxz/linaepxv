@@ -1,19 +1,15 @@
 # Five Fail
 
-> Five Fail adalah marga editor dan kreator anime di TikTok. Selalu open member: calon member bisa gabung Gen 1 sampai Gen 4 lewat seleksi terbuka dengan hashtag wajib #5fcreator.
+> Five Fail is an anime editor and creator clan on TikTok. Always open: join Gen 1 to Gen 4 through open selection, with the required hashtag #5fcreator.
 
-Five Fail menaungi kreator preset, AMV, L2D, edit video, serta kreator konten anime, manga, manhwa, dan manhua. Anggota terbagi dalam empat generasi: Gen 1 untuk creator preset dan AMV berpengalaman (syarat minimal 500 followers), Gen 2 untuk creator konten anime dan manga (maksimal 500 followers), dan Gen 3 untuk creator preset dan AMV pemula (tanpa syarat followers). Situs ini berisi daftar generasi, leaderboard absen anggota, dan halaman pendaftaran.
+## Pages
+- [Home](https://fivepail.my.id/): Overview, stats and selection process.
+- [Generations](https://fivepail.my.id/generations): Content focus and follower requirements.
+- [Join](https://fivepail.my.id/join): Open selection.
+- [Leaderboard](https://fivepail.my.id/leaderboard): Member attendance ranking.
+- [FAQ](https://fivepail.my.id/faq)
+- [About](https://fivepail.my.id/tentang)
 
-## Halaman utama
-
-- [Beranda](https://fivepail.my.id/): Ringkasan Five Fail, statistik member tiap generasi, alur seleksi, dan leaderboard teratas.
-- [Generasi](https://fivepail.my.id/generations): Daftar Gen 1, Gen 2, dan Gen 3 beserta fokus konten dan syarat follower masing-masing.
-- [Join](https://fivepail.my.id/join): Pendaftaran seleksi terbuka untuk calon member.
-- [Leaderboard](https://fivepail.my.id/leaderboard): Peringkat absen anggota berdasarkan total absen dan streak.
-- [FAQ](https://fivepail.my.id/faq): Pertanyaan yang sering ditanyakan tentang Five Fail.
-- [Tentang](https://fivepail.my.id/tentang): Profil dan latar belakang marga Five Fail.
-
-## Catatan
-
-- Hashtag resmi seleksi dan karya anggota: #5fcreator di TikTok.
-- Pendaftaran hanya lewat halaman Join di situs ini dan grup WhatsApp seleksi yang ditautkan dari sana.
+## Official accounts
+- [TikTok](https://www.tiktok.com/@.five.fail)
+- [Discord](https://discord.gg/KpTxYqzmB)

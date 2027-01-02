@@ -45,7 +45,7 @@ export const Route = createFileRoute("/api/absen/leaderboard")({
         } catch (error) {
           console.error("[absen] leaderboard gagal:", error);
           return Response.json(
-            { ok: false, error: "Leaderboard belum bisa dimuat" },
+            { ok: false, error: "Leaderboard could not be loaded" },
             { status: 500, headers: { "cache-control": "no-store" } },
           );
         }

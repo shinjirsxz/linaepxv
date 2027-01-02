@@ -18,10 +18,10 @@ export const Route = createFileRoute("/")({
     seo({
       title: "Five Fail",
       description:
-        "Five Fail: marga editor & kreator anime di TikTok. Selalu open member, gabung Gen 1 sampai Gen 4 lewat seleksi terbuka.",
+        "Five Fail: an anime editor and creator clan on TikTok. Always open, join Gen 1 to Gen 4 through open selection.",
       path: "/",
       jsonLd: graph(organizationLd, websiteLd, webPageLd("WebPage", {
-        name: "Five Fail Marga Editor & Kreator Anime",
+        name: "Five Fail Anime Editor & Creator Clan",
         description: SITE_DESCRIPTION,
         path: "/",
       })),
@@ -31,16 +31,16 @@ export const Route = createFileRoute("/")({
 
 const FEATURES = [
   {
-    title: "Berkarya",
-    desc: "Tempat creator preset, AMV, L2D, dan konten anime menyalurkan karya dan dilihat banyak orang.",
+    title: "Create",
+    desc: "Where preset, AMV, L2D and anime content creators share their work and get seen.",
   },
   {
-    title: "Berkolaborasi",
-    desc: "Satu marga, empat generasi. Kenal sesama editor & kreator, saling dukung, dan ngegas bareng.",
+    title: "Collaborate",
+    desc: "One clan, four generations. Meet editors and creators, support each other and push forward together.",
   },
   {
-    title: "Bertumbuh",
-    desc: "Naik bareng lewat seleksi terbuka, leaderboard absen, dan hashtag marga yang terus bergerak.",
+    title: "Grow",
+    desc: "Level up together through open selection, the attendance leaderboard and an active clan hashtag.",
   },
 ] as const;
 
@@ -51,7 +51,7 @@ function Index() {
     <main className="home-mono mx-auto max-w-5xl px-4 pb-12">
       <section className="ff-hero">
         <div className="hero-copy">
-          <WordReveal as="h1">Gabung Five Fail, berkarya bareng tanpa ribet</WordReveal>
+          <WordReveal as="h1">Join Five Fail and create together, hassle-free</WordReveal>
           <p>{t.home.heroDesc}</p>
           <div className="ff-hero-actions">
             <Link to="/join" className="btn-primary">{t.common.joinNow}</Link>
@@ -90,7 +90,7 @@ function Index() {
       </section>
 
       <section className="ff-why">
-        <WordReveal>Kenapa gabung Five Fail?</WordReveal>
+        <WordReveal>Why join Five Fail?</WordReveal>
         <dl>
           {FEATURES.map((f) => (
             <MotionCard key={f.title} hover={false}>
@@ -107,7 +107,7 @@ function Index() {
       {/* ── Alur seleksi (7 langkah, sama dengan halaman /join) ─ */}
       <section className="mt-10">
         <div className="section-head">
-          <WordReveal>Cara bergabung</WordReveal>
+          <WordReveal>How to join</WordReveal>
           <p>{t.home.flowDesc}</p>
         </div>
         <ol className="step-list">
@@ -135,10 +135,10 @@ function Index() {
       <section className="glass-card hero-dark reveal-skip mt-10 overflow-hidden p-5 text-center md:p-7">
         <div className="relative">
           <h2 className="font-display text-xl font-bold text-white md:text-3xl">
-            Siap gabung Five Fail?
+            Ready to join Five Fail?
           </h2>
           <p className="mx-auto mt-3 max-w-md text-sm text-white/80 md:text-base">
-            Pilih generasi, penuhi syaratnya, lalu daftar lewat jalur seleksi terbuka.
+            Pick a generation, meet the requirements and apply through open selection.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link to="/join" className="btn-primary">

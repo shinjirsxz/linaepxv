@@ -2,57 +2,57 @@
   {
     "path": "/",
     "slug": "home",
-    "badge": "Marga Anime TikTok",
+    "badge": "TikTok Anime Clan",
     "title": "Five Fail",
-    "subtitle": "Marga Editor & Kreator Anime · Open member"
+    "subtitle": "Anime Editor & Creator Clan \u00b7 Open"
   },
   {
     "path": "/generations",
     "slug": "generations",
-    "badge": "Gen 1 · Gen 2 · Gen 3 · Gen 4",
-    "title": "Tiga Generasi\nFive Fail",
-    "subtitle": "Dari sepuh sampai newbie, cari gen yang cocok"
+    "badge": "Gen 1 \u00b7 Gen 2 \u00b7 Gen 3 \u00b7 Gen 4",
+    "title": "Five Fail\nGenerations",
+    "subtitle": "From veterans to newbies, find your gen"
   },
   {
     "path": "/join",
     "slug": "join",
     "badge": "Open Recruitment",
-    "title": "Gabung ke\nFive Fail",
-    "subtitle": "Masuk lewat grup seleksi"
+    "title": "Join\nFive Fail",
+    "subtitle": "Enter through the selection group"
   },
   {
     "path": "/tentang",
     "slug": "readme",
-    "badge": "Tentang Kami",
-    "title": "Apa Itu\nFive Fail?",
-    "subtitle": "Tujuan, divisi, peran, dan aturan marga"
+    "badge": "About Us",
+    "title": "What Is\nFive Fail?",
+    "subtitle": "Goals, divisions, roles and rules"
   },
   {
     "path": "/faq",
     "slug": "faq",
     "badge": "FAQ",
-    "title": "Pertanyaan yang\nSering Ditanyakan",
-    "subtitle": "Jawaban seputar seleksi dan marga Five Fail"
+    "title": "Frequently Asked\nQuestions",
+    "subtitle": "Answers about selection and the clan"
   },
   {
     "path": "/leaderboard",
     "slug": "leaderboard",
-    "badge": "Leaderboard Absen",
-    "title": "Member Paling\nRajin Absen",
-    "subtitle": "Peringkat streak dan total kehadiran"
+    "badge": "Attendance Leaderboard",
+    "title": "Most Active\nMembers",
+    "subtitle": "Streaks and total attendance"
   },
   {
     "path": "/system",
     "slug": "system",
-    "badge": "Status Sistem",
-    "title": "Status Server\nFive Fail",
-    "subtitle": "Metrik sistem dan slot recruitment"
+    "badge": "System Status",
+    "title": "Five Fail\nServer Status",
+    "subtitle": "System metrics and recruitment slots"
   },
   {
     "path": "/$",
     "slug": "notfound",
     "badge": "Error 404",
-    "title": "Halaman Tidak\nDitemukan",
-    "subtitle": "Alamat yang kamu buka tidak ada atau sudah dipindah"
+    "title": "Page Not\nFound",
+    "subtitle": "This address doesn't exist or has moved"
   }
 ]

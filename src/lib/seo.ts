@@ -78,7 +78,7 @@ export function seo({
           : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
       { property: "og:site_name", content: SITE_NAME },
-      { property: "og:locale", content: "id_ID" },
+      { property: "og:locale", content: "en_US" },
       { property: "og:type", content: "website" },
       { property: "og:url", content: url },
       { property: "og:title", content: title },
@@ -121,8 +121,8 @@ export const organizationLd: JsonLd = {
   image: OG_IMAGE_URL,
   description: SITE_DESCRIPTION,
   sameAs: [
-    // Tambahkan akun resmi di sini
-    // (misalnya TikTok, Instagram, atau media sosial resmi).
+    "https://www.tiktok.com/@.five.fail",
+    "https://discord.gg/KpTxYqzmB",
   ],
 };
 
@@ -133,7 +133,7 @@ export const websiteLd: JsonLd = {
   name: SITE_NAME,
   alternateName: `${SITE_NAME} | ${SITE_TAGLINE}`,
   description: SITE_DESCRIPTION,
-  inLanguage: "id-ID",
+  inLanguage: "en-US",
   publisher: {
     "@id": `${SITE_URL}/#organization`,
   },
@@ -169,7 +169,7 @@ export const webPageLd = (
   url: absoluteUrl(options.path),
   name: options.name,
   description: options.description,
-  inLanguage: "id-ID",
+  inLanguage: "en-US",
   isPartOf: {
     "@id": `${SITE_URL}/#website`,
   },

@@ -23,13 +23,13 @@ import { WordReveal } from "../components/WordReveal";
 export const Route = createFileRoute("/leaderboard")({
   head: () =>
     seo({
-      title: "Leaderboard Absen",
+      title: "Attendance Leaderboard",
       description:
-        "Peringkat member Five Fail paling rajin absen di grup WhatsApp, lengkap dengan streak dan total kehadiran.",
+        "Five Fail members ranked by WhatsApp group check-ins, with streaks and totals.",
       path: "/leaderboard",
       jsonLd: graph(
-        webPageLd("CollectionPage", { name: "Leaderboard Absen", description: "Peringkat member Five Fail paling rajin absen di grup WhatsApp, lengkap dengan streak dan total kehadiran.", path: "/leaderboard" }),
-        breadcrumbLd([{ name: "Beranda", path: "/" }, { name: "Leaderboard Absen", path: "/leaderboard" }]),
+        webPageLd("CollectionPage", { name: "Attendance Leaderboard", description: "Five Fail members ranked by WhatsApp group check-ins, with streaks and totals.", path: "/leaderboard" }),
+        breadcrumbLd([{ name: "Home", path: "/" }, { name: "Attendance Leaderboard", path: "/leaderboard" }]),
       ),
     }),
   component: LeaderboardPage,
@@ -53,9 +53,9 @@ const cssVars = (v: Record<string, string | number>) => v as CSSProperties;
 
 /* ── Urutan: tiap tab punya cara mengurutkan sendiri ── */
 const MODES: Record<Mode, { label: string; unit: (e: Entry) => string; suffix: string; empty: string }> = {
-  total: { label: "Paling rajin", unit: (e) => `${e.total}x absen`, suffix: "x absen", empty: "Belum ada yang absen." },
-  streak: { label: "Streak terlama", unit: (e) => `${e.streak} hari`, suffix: "hari", empty: "Belum ada streak berjalan." },
-  today: { label: "Hari ini", unit: (e) => `${e.total}x absen`, suffix: "x absen", empty: "Belum ada yang absen hari ini." },
+  total: { label: "Most active", unit: (e) => `${e.total}x check-ins`, suffix: "x check-ins", empty: "No check-ins yet." },
+  streak: { label: "Longest streak", unit: (e) => `${e.streak} days`, suffix: "days", empty: "No active streaks yet." },
+  today: { label: "Today", unit: (e) => `${e.total}x check-ins`, suffix: "x check-ins", empty: "No check-ins yet today." },
 };
 
 /**
@@ -74,7 +74,7 @@ function rankList(entries: Entry[], mode: Mode, today: string): Ranked[] {
 const todayWIB = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
 const formatDate = (d: string | null) =>
   d
-    ? new Date(`${d}T00:00:00+07:00`).toLocaleDateString("id-ID", {
+    ? new Date(`${d}T00:00:00+07:00`).toLocaleDateString("en-US", {
         day: "numeric",
         month: "short",
         year: "numeric",
@@ -108,7 +108,7 @@ const RankRow = memo(function RankRow({
       <div className="flex items-center gap-3 px-3 py-3 sm:px-4">
         <span
           className={`grid h-9 min-w-9 shrink-0 place-items-center rounded-full px-1 font-display text-sm font-bold ${top3 ? "bg-card text-primary" : "text-muted-foreground"}`}
-          aria-label={`Peringkat ${e.r}`}
+          aria-label={`Rank ${e.r}`}
         >
           {e.r}
         </span>
@@ -119,7 +119,7 @@ const RankRow = memo(function RankRow({
           </p>
           <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
             {doneNow && <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden />}
-            {doneNow ? "Sudah absen hari ini" : `Terakhir ${formatDate(e.lastDate)}`}
+            {doneNow ? "Checked in today" : `Last ${formatDate(e.lastDate)}`}
           </p>
         </div>
         <p className="shrink-0 text-right leading-tight">
@@ -141,7 +141,7 @@ function Stat({ icon, value, label }: { icon: ReactNode; value: number; label: s
   return (
     <div className="flex flex-col items-center gap-1 px-2 py-4 text-center">
       <span className="grid h-9 w-9 place-items-center rounded-full border border-border text-foreground">{icon}</span>
-      <span className="font-display text-lg font-bold leading-none">{value.toLocaleString("id-ID")}</span>
+      <span className="font-display text-lg font-bold leading-none">{value.toLocaleString("en-US")}</span>
       <span className="text-xs text-muted-foreground">{label}</span>
     </div>
   );
@@ -190,7 +190,7 @@ function LeaderboardPage() {
       setUpdatedAt(new Date());
       setError(null);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Gagal memuat");
+      setError(e instanceof Error ? e.message : "Failed to load");
     }
   }, []);
 
@@ -229,18 +229,18 @@ function LeaderboardPage() {
             <Trophy className="h-5 w-5" aria-hidden />
           </span>
           <WordReveal as="h1" className="font-display text-xl font-bold tracking-tight md:text-2xl">
-            Leaderboard Absen
+            Attendance Leaderboard
           </WordReveal>
         </div>
         <p className="mt-3 text-muted-foreground">
-          Ketik <code className="rounded-md border border-border bg-background px-1.5 py-0.5 font-mono text-sm font-semibold text-foreground">.absen</code>{" "}
-          di grup WhatsApp. Peringkat di sini ikut berubah otomatis. Yang tidak absen lebih dari {LEADERBOARD_ACTIVE_DAYS} hari disembunyikan.
+          Type <code className="rounded-md border border-border bg-background px-1.5 py-0.5 font-mono text-sm font-semibold text-foreground">.absen</code>{" "}
+          in the WhatsApp group. Rankings update automatically. Members inactive for more than {LEADERBOARD_ACTIVE_DAYS} days are hidden.
         </p>
       </header>
 
       {error && entries && (
         <p role="status" className="mt-4 text-sm text-muted-foreground">
-          Gagal menyegarkan data, mencoba lagi otomatis.
+          Couldn't refresh, retrying automatically.
         </p>
       )}
 
@@ -248,18 +248,18 @@ function LeaderboardPage() {
 
       {entries === null && error && (
         <div className="glass-card mt-8 p-4 text-center">
-          <p className="font-semibold">Leaderboard belum bisa dimuat</p>
+          <p className="font-semibold">Leaderboard couldn't load</p>
           <p className="mt-1 break-words text-sm text-muted-foreground">{error}</p>
           <button onClick={() => void load()} className="btn-primary mt-4">
-            Coba lagi
+            Try again
           </button>
         </div>
       )}
 
       {entries && entries.length === 0 && (
         <div className="glass-card mt-8 p-5 text-center">
-          <p className="text-lg font-semibold">Belum ada member aktif</p>
-          <p className="mt-1 text-sm text-muted-foreground">Ketik .absen di grup untuk muncul di sini.</p>
+          <p className="text-lg font-semibold">No active members yet</p>
+          <p className="mt-1 text-sm text-muted-foreground">Type .absen in the group to appear here.</p>
         </div>
       )}
 
@@ -267,13 +267,13 @@ function LeaderboardPage() {
         <>
           <div className="glass-card mt-2 grid grid-cols-3 divide-x divide-border">
             <Stat icon={<Users className="h-4 w-4" aria-hidden />} value={entries.length} label="Member" />
-            <Stat icon={<Trophy className="h-4 w-4" aria-hidden />} value={sumTotal} label="Total absen" />
-            <Stat icon={<CalendarCheck className="h-4 w-4" aria-hidden />} value={doneToday} label="Absen hari ini" />
+            <Stat icon={<Trophy className="h-4 w-4" aria-hidden />} value={sumTotal} label="Total check-ins" />
+            <Stat icon={<CalendarCheck className="h-4 w-4" aria-hidden />} value={doneToday} label="Today's check-ins" />
           </div>
 
           <div
             role="tablist"
-            aria-label="Urutan leaderboard"
+            aria-label="Leaderboard order"
             className="mt-6 flex gap-1 overflow-x-auto rounded-xl border border-border bg-secondary p-1"
           >
             {(Object.keys(MODES) as Mode[]).map((k) => {
@@ -298,7 +298,7 @@ function LeaderboardPage() {
           {ranked.length === 0 ? (
             <div className="glass-card mt-6 p-5 text-center">
               <p className="font-semibold">{MODES[mode].empty}</p>
-              <p className="mt-1 text-sm text-muted-foreground">Ketik .absen di grup untuk masuk ke daftar.</p>
+              <p className="mt-1 text-sm text-muted-foreground">Type .absen in the group to get listed.</p>
             </div>
           ) : (
             // key={mode}: animasi masuk diputar ulang tiap ganti tab
@@ -318,17 +318,17 @@ function LeaderboardPage() {
                   type="search"
                   value={query}
                   onChange={(ev) => setQuery(ev.target.value)}
-                  placeholder="Cari nama member..."
-                  aria-label="Cari nama member"
+                  placeholder="Search member name..."
+                  aria-label="Search member name"
                   className="w-full rounded-xl border border-border bg-background py-2.5 pl-9 pr-3 text-sm outline-none transition-colors focus:border-foreground"
                 />
               </div>
 
               {q ? (
                 <>
-                  <h2 className="mt-8 font-display text-base font-bold">Hasil pencarian ({found.length})</h2>
+                  <h2 className="mt-8 font-display text-base font-bold">Search results ({found.length})</h2>
                   {found.length === 0 ? (
-                    <p className="mt-3 text-sm text-muted-foreground">Tidak ada member dengan nama itu.</p>
+                    <p className="mt-3 text-sm text-muted-foreground">No member with that name.</p>
                   ) : (
                     <ol className="mt-3 space-y-2">
                       {found.map((e, i) => (
@@ -348,7 +348,7 @@ function LeaderboardPage() {
 
                   {rest.length > 0 && (
                     <>
-                      <h2 className="mt-8 font-display text-base font-bold">Peringkat lainnya</h2>
+                      <h2 className="mt-8 font-display text-base font-bold">Other ranks</h2>
                       {showAll && (
                         <ol className="mt-3 space-y-2">
                           {rest.map((e, i) => (
@@ -361,7 +361,7 @@ function LeaderboardPage() {
                         className="btn-ghost mt-3 w-full"
                         aria-expanded={showAll}
                       >
-                        {showAll ? "Sembunyikan" : `Tampilkan ${rest.length} lainnya`}
+                        {showAll ? "Hide" : `Show ${rest.length} more`}
                         <ChevronDown className={`h-4 w-4 transition-transform ${showAll ? "rotate-180" : ""}`} aria-hidden />
                       </button>
                     </>
@@ -375,8 +375,8 @@ function LeaderboardPage() {
 
       {updatedAt && (
         <p className="mt-6 text-center text-xs text-muted-foreground">
-          Diperbarui otomatis tiap {REFRESH_MS / 1000} detik · terakhir{" "}
-          {updatedAt.toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta" })} WIB
+          Auto-updates every {REFRESH_MS / 1000} seconds · last{" "}
+          {updatedAt.toLocaleTimeString("en-US", { timeZone: "Asia/Jakarta" })} WIB
         </p>
       )}
     </main>

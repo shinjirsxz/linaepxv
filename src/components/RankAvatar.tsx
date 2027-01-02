@@ -44,7 +44,7 @@ function PhotoContent({ name, avatarUrl, size }: { name: string; avatarUrl: stri
   return (
     <img
       src={avatarUrl}
-      alt={`Foto profil ${name}`}
+      alt={`Profile photo of ${name}`}
       loading="lazy"
       decoding="async"
       referrerPolicy="no-referrer"

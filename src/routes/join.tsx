@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Hash, Users, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Users, type LucideIcon } from "lucide-react";
 import {
   WA_URL_SELECTION,
-  SELECTION_HASHTAG,
+  OFFICIAL_LINKS,
   VISIT_COUNTER_WORKSPACE,
 } from "../lib/site-config";
 import { join } from "../lib/i18n-join";
@@ -11,7 +11,7 @@ import { hitVisitCounter, formatCompact } from "../lib/visit-counter";
 import { seo, webPageLd, breadcrumbLd, graph } from "../lib/seo";
 
 const DESCRIPTION =
-  "Link resmi grup WhatsApp Five Fail: grup seleksi untuk bergabung ke Gen 1 sampai Gen 4.";
+  "Official Five Fail links: the selection group for joining Gen 1 to Gen 4.";
 
 export const Route = createFileRoute("/join")({
   head: () =>
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/join")({
       path: "/join",
       jsonLd: graph(
         webPageLd("WebPage", { name: "Join Five Fail", description: DESCRIPTION, path: "/join" }),
-        breadcrumbLd([{ name: "Beranda", path: "/" }, { name: "Join", path: "/join" }]),
+        breadcrumbLd([{ name: "Home", path: "/" }, { name: "Join", path: "/join" }]),
       ),
     }),
   component: JoinPage,
@@ -30,17 +30,17 @@ export const Route = createFileRoute("/join")({
 /** Daftar link di halaman Join. Tambah, ubah, atau hapus baris di sini. */
 const LINKS: { title: string; desc: string; url: string; icon: LucideIcon }[] = [
   {
-    title: "Grup Seleksi",
-    desc: "Pintu masuk untuk semua generasi. Ikuti arahan admin di dalam grup.",
+    title: "Selection Group",
+    desc: "The entry point for every generation. Follow the admins in the group.",
     url: WA_URL_SELECTION,
     icon: Users,
   },
-  {
-    title: `#${SELECTION_HASHTAG}`,
-    desc: "Lihat karya member Five Fail di TikTok.",
-    url: `https://www.tiktok.com/tag/${SELECTION_HASHTAG}`,
-    icon: Hash,
-  },
+  ...OFFICIAL_LINKS.map(({ label, url }) => ({
+    title: label,
+    desc: label === "Discord" ? "Hang out on our Discord server." : "Follow the official Five Fail account.",
+    url,
+    icon: ArrowUpRight,
+  })),
 ];
 
 function JoinPage() {
@@ -104,9 +104,9 @@ function JoinPage() {
         {VISIT_COUNTER_WORKSPACE && (
           <p
             className="mt-4 font-mono text-xs text-muted-foreground tabular-nums"
-            title={visits !== null ? `${visits.toLocaleString("id-ID")} kunjungan` : "Jumlah kunjungan"}
+            title={visits !== null ? `${visits.toLocaleString("en-US")} visits` : "Visit count"}
           >
-            {visits !== null ? formatCompact(visits) : visitsDone ? "–" : "..."} kunjungan
+            {visits !== null ? formatCompact(visits) : visitsDone ? "–" : "..."} visits
           </p>
         )}
       </div>

@@ -58,7 +58,7 @@ export function requireBotSecret(request: Request): Response | null {
   const secret = process.env.ABSEN_API_SECRET;
   if (!secret) {
     console.error("[absen-guard] ABSEN_API_SECRET belum diisi, endpoint ditutup");
-    return deny(503, "Endpoint belum dikonfigurasi");
+    return deny(503, "Endpoint not configured");
   }
   // Rate limit dulu supaya brute-force secret tidak murah
   if (!rateLimit(`bot:${clientIp(request)}`, 30, 60_000)) {

@@ -1,8 +1,8 @@
 {
   "name": "Five Fail",
   "short_name": "Five Fail",
-  "description": "Marga editor & kreator anime di TikTok.",
-  "lang": "id",
+  "description": "An anime editor and creator clan on TikTok.",
+  "lang": "en",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

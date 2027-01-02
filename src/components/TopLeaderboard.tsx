@@ -59,17 +59,17 @@ export function TopLeaderboard() {
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="font-display text-xl font-bold md:text-2xl">
-            Top 3 Absen
+            Top 3 Attendance
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Member paling rajin absen di grup WhatsApp.
+            Most consistent check-ins in the WhatsApp group.
           </p>
         </div>
         <Link
           to="/leaderboard"
           className="text-sm font-bold text-foreground underline underline-offset-4 decoration-2 hover:opacity-70"
         >
-          Lihat leaderboard
+          View leaderboard
         </Link>
       </div>
 
@@ -77,7 +77,7 @@ export function TopLeaderboard() {
           reveal (reveal-skip) supaya foto tidak ikut teranimasi. */}
       <div className="glass-card reveal-skip p-4 md:p-5">
         {top === null && !failed && (
-          <div className="grid animate-pulse grid-cols-3 items-end gap-3" role="status" aria-label="Memuat top 3">
+          <div className="grid animate-pulse grid-cols-3 items-end gap-3" role="status" aria-label="Loading top 3">
             {[96, 64, 48].map((h, i) => (
               <div key={i} className="flex flex-col items-center gap-2">
                 <div className="h-12 w-12 rounded-full bg-secondary" />
@@ -91,9 +91,9 @@ export function TopLeaderboard() {
         {failed && top === null && (
           <div className="py-4 text-center">
             <Trophy className="mx-auto h-6 w-6 text-muted-foreground" aria-hidden />
-            <p className="mt-2 font-semibold">Top 3 belum bisa dimuat</p>
+            <p className="mt-2 font-semibold">Top 3 couldn't load</p>
             <Link to="/leaderboard" className="btn-ghost mt-3 inline-flex">
-              Buka leaderboard
+              Open leaderboard
             </Link>
           </div>
         )}
@@ -101,25 +101,25 @@ export function TopLeaderboard() {
         {top !== null && top.length === 0 && (
           <div className="py-4 text-center">
             <Trophy className="mx-auto h-6 w-6 text-muted-foreground" aria-hidden />
-            <p className="mt-2 font-semibold">Belum ada member aktif</p>
-            <p className="mt-1 text-sm text-muted-foreground">Ketik .absen di grup untuk muncul di sini.</p>
+            <p className="mt-2 font-semibold">No active members yet</p>
+            <p className="mt-1 text-sm text-muted-foreground">Type .absen in the group to appear here.</p>
           </div>
         )}
 
         {top !== null && top.length > 0 && (
           <Podium
-            entries={top.map((e, i) => ({ name: e.name, avatarUrl: e.avatarUrl, rank: i + 1, label: `${e.total}x absen` }))}
+            entries={top.map((e, i) => ({ name: e.name, avatarUrl: e.avatarUrl, rank: i + 1, label: `${e.total}x check-ins` }))}
           />
         )}
 
         {all !== null && all.length > 0 && (
           <div className="mt-8 border-t border-border pt-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-display text-base font-bold">Sudah absen hari ini</h3>
+              <h3 className="font-display text-base font-bold">Checked in today</h3>
               <span className="text-sm text-muted-foreground">{doneToday.length} member</span>
             </div>
             {doneToday.length === 0 ? (
-              <p className="mt-3 text-sm text-muted-foreground">Belum ada yang absen hari ini. Ketik .absen di grup.</p>
+              <p className="mt-3 text-sm text-muted-foreground">No check-ins yet today. Type .absen in the group.</p>
             ) : (
               <ul className="mt-4 flex flex-wrap gap-2">
                 {doneToday.slice(0, SHOWN_TODAY).map((e) => (
@@ -135,7 +135,7 @@ export function TopLeaderboard() {
                 ))}
                 {doneToday.length > SHOWN_TODAY && (
                   <li className="flex items-center px-2 text-sm text-muted-foreground">
-                    +{doneToday.length - SHOWN_TODAY} lainnya
+                    +{doneToday.length - SHOWN_TODAY} more
                   </li>
                 )}
               </ul>

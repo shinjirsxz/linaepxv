@@ -47,28 +47,28 @@ export const GEN_RULES = [
     contentType: "preset" as const,
     minFollowers: 500,
     label: "Creator Preset & AMV",
-    desc: "Khusus creator preset, AMV, L2D, dan edit video yang sudah punya minimal 500 followers. Gen tertua yang jadi fondasi marga.",
+    desc: "For preset, AMV, L2D and video edit creators with at least 500 followers. The oldest gen and the foundation of the clan.",
   },
   {
     gen: "Gen 2",
     contentType: "anime" as const,
     minFollowers: 0,
     label: "Creator Anime & Manga",
-    desc: "Khusus creator konten anime, manga, manhwa, manhua, dan sejenisnya. Maksimal 500 followers, masuk lewat grup seleksi.",
+    desc: "For anime, manga, manhwa and manhua content creators. Up to 500 followers, join through the selection group.",
   },
   {
     gen: "Gen 3",
     contentType: "preset" as const,
     minFollowers: 0,
-    label: "Creator Preset & AMV (Pemula)",
-    desc: "Sama seperti Gen 1 namun tanpa syarat followers minimal. Cocok untuk creator preset/AMV/edit yang baru mulai membangun akun.",
+    label: "Creator Preset & AMV (Beginner)",
+    desc: "Like Gen 1 but with no follower minimum. Great for preset/AMV/edit creators just starting out.",
   },
   {
     gen: "Gen 4",
     contentType: "preset" as const,
     minFollowers: 0,
-    label: "Segera dibuka",
-    desc: "Generasi keempat Five Fail. Syarat dan fokus konten diumumkan segera.",
+    label: "Opening soon",
+    desc: "The fourth Five Fail generation. Requirements and content focus will be announced soon.",
   },
 ] as const;
 
@@ -123,9 +123,16 @@ export const SITE_URL = "https://fivepail.my.id";
  */
 export const OG_IMAGE_URL = `${SITE_URL}/og/home.jpg?v=3`;
 export const SITE_NAME = "Five Fail";
-export const SITE_TAGLINE = "Marga Editor & Kreator Anime";
+export const SITE_TAGLINE = "Anime Editor & Creator Clan";
 export const SITE_DESCRIPTION =
-  "Five Fail adalah marga editor & kreator anime di TikTok. Selalu open member, gabung Gen 1 sampai Gen 4 lewat seleksi terbuka.";
+  "Five Fail is an anime editor and creator clan on TikTok. Always open: join Gen 1 to Gen 4 through open selection.";
+
+/* ── Official accounts ── */
+
+export const OFFICIAL_LINKS = [
+  { label: "Official TikTok", url: "https://www.tiktok.com/@.five.fail?_r=1&_t=ZS-97OAH4El5mh" },
+  { label: "Discord", url: "https://discord.gg/KpTxYqzmB" },
+];
 
 /* ── Kredit pembuat ──────────────────────────────────────────────────── */
 
@@ -162,9 +169,9 @@ export const ANNOUNCEMENT: {
   quote?: string;
 } | null = {
   id: "ann-2026-11-1b",
-  label: "Pengumuman",
-  date: "1 November 2026",
-  title: "Gas Join",
-  body: "Admin/membernya asik-asik + sering adain collab jir, yakali ga join",
+  label: "Announcement",
+  date: "November 1, 2026",
+  title: "Come Join Us",
+  body: "Fun admins and members, plus frequent collabs. Why wouldn't you join?",
   quote: "ciel",
 };

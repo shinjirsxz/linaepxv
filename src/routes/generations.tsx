@@ -10,23 +10,23 @@ import { seo, webPageLd, breadcrumbLd, graph } from "../lib/seo";
 export const Route = createFileRoute("/generations")({
   head: () =>
     seo({
-      title: "Generasi Five Fail",
+      title: "Five Fail Generations",
       description:
-        "Empat generasi Five Fail: Gen 1 (preset & AMV), Gen 2 (kreator anime & manga), Gen 3 (pemula), Gen 4 (segera). Lihat jumlah member dan syaratnya.",
+        "Four Five Fail generations: Gen 1 (preset & AMV), Gen 2 (anime & manga), Gen 3 (beginners), Gen 4 (soon). See member counts and requirements.",
       path: "/generations",
       jsonLd: graph(
         webPageLd("CollectionPage", {
-          name: "Generasi Five Fail",
-          description: "Empat generasi Five Fail: dari sepuh sampai newbie.",
+          name: "Five Fail Generations",
+          description: "Four Five Fail generations, from veterans to newbies.",
           path: "/generations",
         }),
         breadcrumbLd([
-          { name: "Beranda", path: "/" },
-          { name: "Generasi", path: "/generations" },
+          { name: "Home", path: "/" },
+          { name: "Generations", path: "/generations" },
         ]),
         {
           "@type": "ItemList",
-          name: "Generasi Five Fail",
+          name: "Five Fail Generations",
           itemListElement: GEN_RULES.map((g, i) => ({
             "@type": "ListItem",
             position: i + 1,

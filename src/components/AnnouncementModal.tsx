@@ -142,7 +142,7 @@ export function AnnouncementModal() {
         aria-labelledby="ann-title"
         aria-describedby="ann-body"
       >
-        <button ref={closeRef} type="button" className="ann-x" onClick={close} aria-label="Tutup pengumuman">
+        <button ref={closeRef} type="button" className="ann-x" onClick={close} aria-label="Close announcement">
           <X size={16} aria-hidden />
         </button>
 
@@ -168,7 +168,7 @@ export function AnnouncementModal() {
 
         <div className="ann-foot">
           <button type="button" className="ann-close" onClick={close}>
-            Tutup
+            Close
           </button>
         </div>
       </div>

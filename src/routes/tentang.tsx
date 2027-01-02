@@ -8,13 +8,13 @@ import { seo, webPageLd, breadcrumbLd, graph } from "../lib/seo";
 export const Route = createFileRoute("/tentang")({
   head: () =>
     seo({
-      title: "Apa Itu Five Fail? Tujuan, Divisi & Peran",
+      title: "What Is Five Fail? Goals, Divisions & Roles",
       description:
-        "Tujuan utama Five Fail: kumpulan creator preset, creator anime, editor, dan kreator TikTok. Kenali divisi, peran, dan aturan marga.",
+        "Five Fail's goal: a home for preset creators, anime creators, editors and TikTok creators. Learn the divisions, roles and rules.",
       path: "/tentang",
       jsonLd: graph(
-        webPageLd("AboutPage", { name: "Apa Itu Five Fail? Tujuan, Divisi & Peran", description: "Tujuan utama Five Fail: kumpulan creator preset, creator anime, editor, dan kreator TikTok. Kenali divisi, peran, dan aturan marga.", path: "/tentang" }),
-        breadcrumbLd([{ name: "Beranda", path: "/" }, { name: "Tentang", path: "/tentang" }]),
+        webPageLd("AboutPage", { name: "What Is Five Fail? Goals, Divisions & Roles", description: "Five Fail's goal: a home for preset creators, anime creators, editors and TikTok creators. Learn the divisions, roles and rules.", path: "/tentang" }),
+        breadcrumbLd([{ name: "Home", path: "/" }, { name: "About", path: "/tentang" }]),
       ),
     }),
   component: TentangPage,
@@ -45,8 +45,8 @@ function TentangPage() {
       ]}
     >
       <div className="ff-doc-cta">
-        <h2>Tertarik gabung?</h2>
-        <p>Langsung aja join grup seleksi, admin bakal bantu arahin kamu.</p>
+        <h2>Want to join?</h2>
+        <p>Just join the selection group and an admin will guide you.</p>
         <div className="flex flex-wrap justify-center gap-3">
           <Link to="/faq" className="btn-ghost">{r.faqTeaserLink}</Link>
           <Link to="/generations" className="btn-ghost">{r.viewGens}</Link>

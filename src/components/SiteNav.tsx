@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Home, Layers, UserPlus, Trophy, Menu, X, Moon, Sun } from "lucide-react";
 import { useI18n } from "../lib/i18n";
-import { SELECTION_HASHTAG, SITE_NAME, WA_URL_SELECTION } from "../lib/site-config";
+import { OFFICIAL_LINKS, SELECTION_HASHTAG, SITE_NAME, WA_URL_SELECTION } from "../lib/site-config";
 
 /**
  * Navigasi ala docs.slvf67.xyz: navbar atas datar bergaris hairline,
@@ -48,22 +48,25 @@ export function SiteNav() {
           ))}
         </div>
       </nav>
-      <nav className="ff-group" aria-label="Komunitas">
+      <nav className="ff-group" aria-label="Community">
         <p className="ff-group-title">
-          Komunitas <span className="ff-group-count">2</span>
+          Community <span className="ff-group-count">{2 + OFFICIAL_LINKS.length}</span>
         </p>
         <div className="ff-group-items">
           <a href={WA_URL_SELECTION} target="_blank" rel="noopener noreferrer">
-            Grup seleksi
+            Selection group
           </a>
           <a href={`https://www.tiktok.com/tag/${SELECTION_HASHTAG}`} target="_blank" rel="noopener noreferrer">
-            #{SELECTION_HASHTAG} di TikTok
+            #{SELECTION_HASHTAG} on TikTok
           </a>
+          {OFFICIAL_LINKS.map((l) => (
+            <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a>
+          ))}
         </div>
       </nav>
-      <nav className="ff-group" aria-label="Lainnya">
+      <nav className="ff-group" aria-label="More">
         <p className="ff-group-title">
-          Lainnya <span className="ff-group-count">{info.length}</span>
+          More <span className="ff-group-count">{info.length}</span>
         </p>
         <div className="ff-group-items">
           {info.map(({ to, label }) => (
@@ -83,14 +86,17 @@ export function SiteNav() {
           {SITE_NAME}
           <span className="ff-brand-dot" aria-hidden />
         </Link>
-        <nav className="ff-nav-desktop" aria-label="Menu utama">
+        <nav className="ff-nav-desktop" aria-label="Main menu">
           {[...main, ...info].map(({ to, label }) => (
             <Link key={to} to={to} className={pathname === to ? "is-active" : ""}>
               {label}
             </Link>
           ))}
+          {OFFICIAL_LINKS.map((l) => (
+            <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a>
+          ))}
         </nav>
-        <button type="button" className="ff-iconbtn ff-theme-btn" data-theme-toggle aria-label="Ganti mode terang/gelap">
+        <button type="button" className="ff-iconbtn ff-theme-btn" data-theme-toggle aria-label="Toggle light/dark mode">
           <Moon size={18} className="icon-moon" />
           <Sun size={18} className="icon-sun" />
         </button>
@@ -108,7 +114,7 @@ export function SiteNav() {
           <aside className="ff-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="ff-drawer-head">
               <strong>{t.nav.menu}</strong>
-              <button type="button" className="ff-iconbtn" onClick={() => setOpen(false)} aria-label="Tutup menu">
+              <button type="button" className="ff-iconbtn" onClick={() => setOpen(false)} aria-label="Close menu">
                 <X size={16} />
               </button>
             </div>
@@ -117,7 +123,7 @@ export function SiteNav() {
         </div>
       )}
 
-      <nav className="ff-bottom" aria-label="Menu bawah">
+      <nav className="ff-bottom" aria-label="Bottom menu">
         {main.map(({ to, label, Icon }) => (
           <Link key={to} to={to} className={pathname === to ? "is-active" : ""}>
             <Icon size={18} />

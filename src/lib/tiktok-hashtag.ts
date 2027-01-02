@@ -82,7 +82,7 @@ export const fetchHashtagInfo = createServerFn({ method: "GET" })
   .validator(z.object({ names: z.array(z.string()).max(10) }))
   .handler(async ({ data }): Promise<HashtagInfo[]> => {
     const denied = requireSameOrigin(getRequest());
-    if (denied) throw new Error("Tidak diizinkan");
+    if (denied) throw new Error("Not allowed");
 
     const names = (data.names ?? [])
       .map((n) => String(n).trim().replace(/^#/, "").toLowerCase())

@@ -7,8 +7,8 @@ import { SITE_NAME } from "../lib/site-config";
 
 export const Route = createFileRoute("/$")({
   head: () => {
-    const title = `404 Halaman tidak ditemukan | ${SITE_NAME}`;
-    const description = "Halaman yang kamu cari tidak ditemukan.";
+    const title = `404 Page not found | ${SITE_NAME}`;
+    const description = "The page you're looking for wasn't found.";
     const image = absoluteUrl(ogImagePath("/$"));
     return {
       meta: [

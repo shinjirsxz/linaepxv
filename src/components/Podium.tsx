@@ -9,13 +9,13 @@ const ORDER = [1, 0, 2];
 /** Podium emas, perak, perunggu. Dipakai di beranda dan /leaderboard. */
 export function Podium({ entries }: { entries: PodiumEntry[] }) {
   return (
-    <ol className="pd" aria-label="Tiga peringkat teratas">
+    <ol className="pd" aria-label="Top three ranks">
       {ORDER.map((idx) => {
         const e = entries[idx];
         if (!e) return <li key={idx} aria-hidden />;
         const place = idx + 1;
         return (
-          <li key={idx} className={`pd-col pd-${place}`} aria-label={`Juara ${place}`}>
+          <li key={idx} className={`pd-col pd-${place}`} aria-label={`Rank ${place}`}>
             <div className="pd-who lb-in">
               {place === 1 && <Crown className="pd-crown" aria-hidden />}
               <span className="pd-avatar">

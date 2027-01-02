@@ -8,13 +8,13 @@ import { seo, webPageLd, breadcrumbLd, graph } from "../lib/seo";
 export const Route = createFileRoute("/faq")({
   head: () =>
     seo({
-      title: "FAQ: Pertanyaan yang Sering Ditanyakan",
+      title: "FAQ: Frequently Asked Questions",
       description:
-        "Jawaban atas pertanyaan yang paling sering ditanyakan tentang Five Fail: generasi, seleksi, syarat, dan change name (CN).",
+        "Answers to common questions about Five Fail: generations, selection, requirements and change name (CN).",
       path: "/faq",
       jsonLd: graph(
-        webPageLd("WebPage", { name: "FAQ: Pertanyaan yang Sering Ditanyakan", description: "Jawaban atas pertanyaan yang paling sering ditanyakan tentang Five Fail: generasi, seleksi, syarat, dan change name (CN).", path: "/faq" }),
-        breadcrumbLd([{ name: "Beranda", path: "/" }, { name: "FAQ", path: "/faq" }]),
+        webPageLd("WebPage", { name: "FAQ: Frequently Asked Questions", description: "Answers to common questions about Five Fail: generations, selection, requirements and change name (CN).", path: "/faq" }),
+        breadcrumbLd([{ name: "Home", path: "/" }, { name: "FAQ", path: "/faq" }]),
       ),
     }),
   component: FaqPage,
@@ -39,8 +39,8 @@ function FaqPage() {
       }))}
     >
       <div className="ff-doc-cta">
-        <h2>Masih bingung?</h2>
-        <p>Langsung aja join grup seleksi, admin bakal bantu arahin kamu.</p>
+        <h2>Still confused?</h2>
+        <p>Just join the selection group and an admin will guide you.</p>
         <Link to="/join" className="btn-primary">{t.common.joinNow}</Link>
       </div>
     </DocPage>

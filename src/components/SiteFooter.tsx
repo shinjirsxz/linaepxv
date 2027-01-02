@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import {
+  OFFICIAL_LINKS,
   SELECTION_HASHTAG,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -26,8 +27,8 @@ export function SiteFooter() {
           <p>{SITE_DESCRIPTION}</p>
         </div>
 
-        <nav aria-label="Jelajahi">
-          <h3 className="site-footer-title">Jelajahi</h3>
+        <nav aria-label="Explore">
+          <h3 className="site-footer-title">Explore</h3>
           <ul className="site-footer-list is-split">
             <li><Link to="/">{t.nav.home}</Link></li>
             <li><Link to="/generations">{t.nav.generations}</Link></li>
@@ -37,13 +38,13 @@ export function SiteFooter() {
           </ul>
         </nav>
 
-        <nav aria-label="Komunitas">
-          <h3 className="site-footer-title">Komunitas</h3>
+        <nav aria-label="Community">
+          <h3 className="site-footer-title">Community</h3>
           <ul className="site-footer-list is-split">
             <li><Link to="/join">{t.common.joinNow}</Link></li>
             <li>
               <a href={WA_URL_SELECTION} target="_blank" rel="noopener noreferrer">
-                Grup seleksi
+                Selection group
               </a>
             </li>
             <li>
@@ -52,9 +53,12 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                #{SELECTION_HASHTAG} di TikTok
+                #{SELECTION_HASHTAG} on TikTok
               </a>
             </li>
+            {OFFICIAL_LINKS.map((l) => (
+              <li key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a></li>
+            ))}
           </ul>
         </nav>
       </div>

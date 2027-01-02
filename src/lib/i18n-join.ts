@@ -2,7 +2,7 @@
 
 export const join = {
   badge: "Open recruitment",
-  title: "Gabung Five Fail",
-  desc: "Masuk ke grup seleksi, lalu ikuti arahan admin di dalam grup.",
-  readme: "Baca Tentang",
+  title: "Join Five Fail",
+  desc: "Enter the selection group, then follow the admins' instructions.",
+  readme: "Read About Us",
 } as const;
