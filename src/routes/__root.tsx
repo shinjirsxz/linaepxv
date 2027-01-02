@@ -32,7 +32,7 @@ import { KoiPond } from "../components/KoiPond";
 import { SiteFooter } from "../components/SiteFooter";
 import { LanguageProvider } from "../lib/i18n";
 
-// Popup pengumuman & penjaga maintenance tidak dibutuhkan untuk render awal
+// Popup pengumuman tidak dibutuhkan untuk render awal
 // (keduanya baru bekerja lewat effect di browser), jadi dimuat terpisah
 // setelah halaman tampil supaya tidak membebani bundle awal. Dimuat manual
 // lewat dynamic import + state, bukan React.lazy/Suspense.
@@ -224,15 +224,9 @@ function ScrollToTop() {
 function RootComponent() {
   // Animasi loading (SplashScreen) DIHAPUS total atas permintaan user,
   // website langsung tampil tanpa intro apa pun.
-  // Popup pengumuman & penjaga maintenance baru dipasang saat browser idle
-  // (atau maks 2,5 detik): keduanya tidak dibutuhkan untuk render/LCP, dan
-  // chunk-nya tidak perlu bersaing dengan muatan awal. Popup memang baru
-  // tampil 2,2 detik setelah komponennya terpasang, jadi totalnya sedikit
-  // lebih lambat dari sebelumnya; halaman maintenance untuk pengunjung baru
-  // tetap dijawab server (503), guard ini hanya untuk tab yang sudah terbuka.
+  // Popup pengumuman baru dipasang saat browser idle (maks 2,5 detik).
   const [Extras, setExtras] = useState<{
     AnnouncementModal: ComponentType;
-    MaintenanceGuard: ComponentType;
   } | null>(null);
   useEffect(() => {
     let done = false;
@@ -241,12 +235,10 @@ function RootComponent() {
       done = true;
       Promise.all([
         import("../components/AnnouncementModal"),
-        import("../components/MaintenanceGuard"),
       ])
-        .then(([a, m]) =>
+        .then(([a]) =>
           setExtras({
             AnnouncementModal: a.AnnouncementModal,
-            MaintenanceGuard: m.MaintenanceGuard,
           }),
         )
         .catch(() => {
@@ -280,7 +272,6 @@ function RootComponent() {
         {Extras && (
           <>
             <Extras.AnnouncementModal />
-            <Extras.MaintenanceGuard />
           </>
         )}
         </MotionConfig>

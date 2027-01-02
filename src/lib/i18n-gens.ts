@@ -17,6 +17,6 @@ export const gens = {
       body: "Generasi creator anime, manhwa, & manhua. Lagi naik level pelan-pelan.",
     },
     { subtitle: "Gen sider - full sider 😔", body: "Generasi sider 🤭" },
-    { subtitle: "Gen anomali - isinya orang stress semua 😂", body: "Generasi creator anime, manhwa, & manhua, lagi naik pelan-pelan" },
+    { subtitle: "Gen baru", body: "Generasi keempat, segera dibuka." },
   ],
 } as const;

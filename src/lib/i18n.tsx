@@ -53,7 +53,7 @@ const dictionaries = {
         {
           title: "Five Fail Gen 4",
           tag: "Gen baru",
-          desc: "Open Member",
+          desc: "Segera dibuka.",
         },
       ],
       flowTitle: "Alur Seleksi",

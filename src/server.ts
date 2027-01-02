@@ -2,8 +2,6 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
-import { isBypassPath, isMaintenance, msUntilOnline } from "./lib/maintenance";
-import { renderMaintenancePage } from "./lib/maintenance-page";
 // CSS utama sebagai string, HANYA di bundle server (file ini tidak pernah
 // masuk bundle client). Dipakai inlineCss() di bawah.
 import appCss from "./styles.css?inline";
@@ -51,7 +49,7 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
  * sehingga CSS tidak dimuat ulang. File CSS-nya sendiri tetap terbit di
  * /assets untuk kebutuhan lain.
  *
- * Hanya respons HTML 200 yang diubah; API/server function/maintenance/
+ * Hanya respons HTML 200 yang diubah; API/server function/
  * halaman error tidak disentuh. Kalau pola link tidak ditemukan (mis.
  * format head berubah), HTML dikirim apa adanya.
  */
@@ -132,24 +130,6 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
-    // Maintenance otomatis 00.00-01.00 WIB (lihat src/lib/maintenance.ts)
-    const now = Date.now();
-    if (isMaintenance(now)) {
-      const { pathname } = new URL(request.url);
-      if (!isBypassPath(pathname)) {
-        const retryAfter = String(Math.ceil(msUntilOnline(now) / 1000));
-        const headers = { "retry-after": retryAfter, "cache-control": "no-store" };
-        // API dan server function dijawab JSON, halaman biasa dijawab HTML
-        if (pathname.startsWith("/api/") || pathname.startsWith("/_serverFn")) {
-          return Response.json({ ok: false, error: "Sedang maintenance" }, { status: 503, headers });
-        }
-        return new Response(renderMaintenancePage(now), {
-          status: 503,
-          headers: { ...headers, "content-type": "text/html; charset=utf-8" },
-        });
-      }
-    }
-
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

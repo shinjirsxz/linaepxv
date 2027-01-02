@@ -3,7 +3,7 @@ import type { SyntheticEvent } from "react";
 export const DEFAULT_IMAGE = "https://cdn.zass.in/EAlDjLOhD2.jpeg";
 
 /** Foto Gen 1–3: disimpan lokal di public/gen/ (tetap tampil walau hosting luar down). */
-export const GEN_IMAGES = ["/gen/gen-1.jpg", "/gen/gen-2.jpg", "/gen/gen-3.jpg", "/gen/gen-4.jpg"];
+export const GEN_IMAGES = ["/gen/gen-1.jpg", "/gen/gen-2.jpg", "/gen/gen-3.jpg", "/gen/gen-4.png"];
 
 export const FALLBACK_IMAGE =
   "data:image/svg+xml;utf8," +

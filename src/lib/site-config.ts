@@ -2,28 +2,17 @@ export const FAVICON_URL = "https://cdn.nekohime.site/file/pyle84wm.jpeg";
 
 export const WA_URL_SELECTION = "https://chat.whatsapp.com/GSSOd6AmeiE8576CXgsxCt?s=cl&p=a&iam=2";
 
-/**
- * Link grup WhatsApp tujuan setelah dinyatakan LOLOS seleksi,
- * berbeda per generasi karena tiap gen punya grup WA sendiri.
- */
-export const WA_URL_BY_GEN: Record<"Gen 1" | "Gen 2" | "Gen 3" | "Gen 4", string> = {
-  "Gen 1": "https://chat.whatsapp.com/FXLKx8b5QWK6bBgCptRDmI?s=cl&p=a&iam=2",
-  "Gen 2": "https://chat.whatsapp.com/HxYPx1jhVVXDrjHL2YMDmt?s=cl&p=a&iam=2",
-  "Gen 3": "https://chat.whatsapp.com/CO86TktXunUFoiwFIgj00k?s=cl&p=a&mlu=4&ilr=4",
-  "Gen 4": "", // TODO: isi link grup WA Gen 4
-};
-
 export const GEN_MEMBER_COUNTS = [
   { gen: "Gen 1", count: 330 },
   { gen: "Gen 2", count: 97 },
   { gen: "Gen 3", count: 146 },
-  { gen: "Gen 4", count: 31 }, // TODO: isi jumlah member
+  { gen: "Gen 4", count: 0 }, // TODO: isi jumlah member
 ];
 
 /** followers = syarat MINIMAL. Gen 2 tidak punya minimal, tapi MAKSIMAL 500. */
 export const GEN_FOLLOWER_REQUIREMENTS = [
   { gen: "Gen 1", followers: 500 },
-  { gen: "Gen 2", followers: 500 },
+  { gen: "Gen 2", followers: 0 },
   { gen: "Gen 3", followers: 0 },
   { gen: "Gen 4", followers: 0 },
 ];
